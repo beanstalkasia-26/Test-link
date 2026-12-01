@@ -98,7 +98,6 @@ $prog-max: 1280px;
 }
 
 .nt-prog__block + .nt-prog__block,
-.nt-prog__block + .nt-clubs,
 .nt-clubs + .nt-prog__block {
     margin-top: calc(var(--nt-section-y) * 2);
 }
@@ -1130,19 +1129,31 @@ $prog-max: 1280px;
 
 .nt-recruiter-quotes {
     &__desktop {
-        gap: 1.5rem;
+        gap: 1.625rem;
         margin-inline: calc(-1 * var(--nt-edge));
         grid-template-columns: minmax(0, 1fr);
+    }
 
-        .nt-carousel__track {
-            margin-inline: 0;
-            padding-inline-end: 0;
-            scroll-padding-inline-end: 0;
+    // The rows run edge to edge, the second one set half a card along from the first.
+    &__row.nt-marquee {
+        mask-image: none;
+
+        .nt-marquee__track {
+            margin-left: -10.5rem;
+            padding-block: 0;
+            > li {
+                flex: 0 0 25rem;
+                padding-inline-end: 1.5rem;
+            }
         }
-
-        .nt-carousel:nth-child(2) .nt-carousel__track {
-            padding-inline-start: 2rem;
-            scroll-padding-inline-start: 2rem;
+        & + .nt-marquee .nt-marquee__track {
+            margin-left: -23.125rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nt-marquee__track,
+            & + .nt-marquee .nt-marquee__track {
+                margin-left: 0;
+            }
         }
     }
 
@@ -1155,13 +1166,27 @@ $prog-max: 1280px;
     .nt-quote-card {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
         min-height: 18.25rem;
         padding: clamp(1.25rem, 3.15vw, 3rem);
 
         &__top {
-            align-items: center;
+            align-items: flex-start;
+            min-height: 4rem;
             margin-bottom: 2.75rem;
+
+            strong {
+                align-self: center;
+                color: $nt-text;
+                font-size: 1.125rem;
+                font-weight: 600;
+                line-height: 1.4;
+            }
+        }
+
+        blockquote {
+            color: #55555f;
+            line-height: 1.47;
         }
 
         &__logo {
@@ -1500,6 +1525,20 @@ $prog-max: 1280px;
             margin: 0;
             font-size: 0.875rem;
         }
+        li {
+            position: relative;
+            padding-left: 1rem;
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0.55em;
+                width: 0.35rem;
+                height: 0.35rem;
+                border-radius: 50%;
+                background: currentColor;
+            }
+        }
     }
     &__link {
         align-self: flex-end;
@@ -1657,4 +1696,25 @@ $prog-max: 1280px;
 
 .nt-prog:has(> .container > .nt-labs-mod:last-child) + .nt-prog {
     padding-top: calc(var(--nt-section-y) * 2);
+}
+
+// A partner with a logo shows just the logo, without the square tile behind it.
+.nt-prog-card .nt-prog-card__media.nt-prog-card__placeholder:has(img) {
+    background: #fff;
+    aspect-ratio: 672 / 272;
+    padding: 0;
+    margin-bottom: 1rem;
+    outline: 1px solid $nt-border;
+    outline-offset: -1px;
+
+    // The logo sits at three quarters of the tile, leaving the tile itself the same size.
+    > .nt-media,
+    > picture,
+    > img {
+        transform: scale(0.75);
+        background: #fff;
+    }
+    img {
+        background: #fff;
+    }
 }

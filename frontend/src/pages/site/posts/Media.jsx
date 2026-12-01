@@ -28,7 +28,7 @@ export default function MediaIndex({ title, sections, breadcrumbs, tabs, tab, fe
     const hasFilters = (tab === 'news' && Object.keys(categories).length) || years.length;
 
     return (
-        <ListingShell title={title} sections={sections} breadcrumbs={breadcrumbs}>
+        <ListingShell title={title} sections={sections} breadcrumbs={breadcrumbs} intro="SAMPLE – Short introduction to NAMTECH media coverage.">
             <FilterTabs label="Media type" items={Object.entries(tabs)} active={tab} href={(key) => `/media?tab=${key}`} />
             <div className="row g-5 mt-1">
                 {hasFilters ? (

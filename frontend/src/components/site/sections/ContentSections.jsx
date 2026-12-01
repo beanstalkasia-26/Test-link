@@ -2,12 +2,14 @@ import usePage from '../../../hooks/usePage';
 import { useId, useState } from 'react';
 import Carousel from '../../Carousel';
 import Icon, { ArrowDot } from '../../Icon';
+import LogoImage from '../../LogoImage';
 import { Media } from '../../ResponsiveImage';
 import SmartLink from '../../SmartLink';
 import Tabs from '../../Tabs';
 import { FacultyGrid, IconCard, PersonCard, PostCard, ProgramCard, SimpleCard } from '../Cards';
 import { Cta, RichText, SectionHeading } from '../Common';
 import EnquiryForm from '../EnquiryForm';
+import { CardCarousel } from '../ProgramModules';
 import { SplitHead, toneClass } from './InnerSections';
 import { GalleryGrid, TourEmbed, VideoEmbed } from './MediaEmbeds';
 
@@ -84,8 +86,8 @@ export function PageHero({ data, page, first }) {
                     <Heading className="nt-hero-in" style={{ '--d': 1 }}>{title}</Heading>
                     {data.body ? <p className="nt-page-hero__body nt-hero-in" style={{ '--d': 2 }}>{data.body}</p> : null}
                     <HeroMeta items={data.meta} />
-                    {buttons}
                     <HeroStats statistics={data.statistics} />
+                    {buttons}
                 </div>
                 {data.image ? (
                     <div className="nt-page-hero__media">
@@ -98,6 +100,18 @@ export function PageHero({ data, page, first }) {
 }
 
 export function Intro({ data }) {
+    if (data.align === 'columns' || data.align === 'stacked') {
+        return (
+            <section className={`nt-section ${toneClass(data.tone)}`}>
+                <div className="container">
+                    {data.icon ? <Icon name={data.icon} strokeWidth={1} className="nt-intro__icon" /> : null}
+                    <SectionHeading eyebrow={data.eyebrow} heading={data.heading} className="mb-0" />
+                    {data.body ? <RichText html={data.body} className={data.align === 'columns' ? 'nt-intro__columns' : 'nt-intro__stacked'} /> : null}
+                    <Cta label={data.cta_label} url={data.cta_url} variant={data.tone === 'purple' ? 'light' : ''} className="mt-4" />
+                </div>
+            </section>
+        );
+    }
     if (data.align === 'statement') {
         return (
             <section className={`nt-section ${toneClass(data.tone)}`}>
@@ -132,7 +146,7 @@ export function Intro({ data }) {
         );
     }
     return (
-        <section className={`nt-section ${toneClass(data.tone)}`}>
+        <section className={`nt-section ${toneClass(data.tone)}${data.heading?.startsWith('About the Founder') ? ' nt-section--founder' : ''}`}>
             <div className="container">
                 <div className="row g-4 g-lg-5">
                     <div className="col-lg-5">
@@ -253,6 +267,20 @@ export function CardGrid({ data, anchor }) {
         </div>
     ));
 
+    // A purple panel with the heading and its introduction, no cards.
+    if (style === 'banner') {
+        return (
+            <section className="nt-section nt-banner-panel">
+                <div className="container">
+                    <div className="nt-banner-panel__box on-dark">
+                        <h2>{data.heading}</h2>
+                        {data.body ? <p>{data.body}</p> : null}
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     if (style === 'lines' || style === 'numbered') {
         const numbered = style === 'numbered';
         return (
@@ -291,11 +319,9 @@ export function CardGrid({ data, anchor }) {
                         {joinedCards}
                     </div>
                 ) : (
-                    <div className={`row g-4 row-cols-1 row-cols-md-2 row-cols-lg-${columns} nt-stagger`}>
+                    <div className="nt-box-grid nt-stagger" style={{ '--cols': columns }}>
                         {cards.map((card, i) => (
-                            <div className="col" key={i}>
-                                <IconCard icon={card.icon} title={card.title} body={card.body} url={card.link_url} outlined={style === 'outlined'} />
-                            </div>
+                            <IconCard key={i} icon={card.icon} title={card.title} body={card.body} url={card.link_url} outlined={style === 'outlined'} />
                         ))}
                     </div>
                 )}
@@ -350,7 +376,7 @@ export function StatsBand({ data }) {
     );
 }
 
-function MediaCard({ item, layout, linkLabel }) {
+function MediaCard({ item, layout, linkLabel, linkStyle }) {
     const label = linkLabel || 'Read';
     const link = item.link_url ? (
         <SmartLink href={item.link_url} className="nt-link-arrow">
@@ -415,10 +441,9 @@ function MediaCard({ item, layout, linkLabel }) {
                         ) : null}
                         {item.metrics?.length ? (
                             <div>
-                                {item.sample_metrics ? <p className="nt-partnership-figures__label">Sample figures</p> : null}
                                 <dl className="nt-partnership-figures">
                                     {item.metrics.map((metric) => (
-                                        <div key={metric.label}>
+                                        <div key={`${metric.value}-${metric.label}`}>
                                             <dt>{metric.label}</dt>
                                             <dd>{metric.value}</dd>
                                         </div>
@@ -426,7 +451,15 @@ function MediaCard({ item, layout, linkLabel }) {
                                 </dl>
                             </div>
                         ) : null}
-                        {link}
+                        {item.link_url ? (
+                            linkStyle === 'arrow' ? link : (
+                                <SmartLink href={item.link_url} className="nt-btn nt-story-panel__btn">
+                                    {label}
+                                    <span className="visually-hidden">: {item.title}</span>
+                                </SmartLink>
+                            )
+                        ) : null}
+                        {item.more_label && item.more_url ? <SmartLink href={item.more_url} className="nt-card-more">{item.more_label}</SmartLink> : null}
                     </div>
                 </article>
             );
@@ -490,6 +523,7 @@ function MediaCard({ item, layout, linkLabel }) {
                                 {linkLabel} <ArrowDot />
                             </span>
                         ) : null}
+                        {item.more_label && item.more_url ? <SmartLink href={item.more_url} className="nt-card-more">{item.more_label}</SmartLink> : null}
                     </div>
                 </article>
             );
@@ -501,9 +535,49 @@ function MediaCard({ item, layout, linkLabel }) {
 export function MediaCards({ data, page }) {
     const layout = data.layout || 'cards';
     const items = data.items ?? [];
+
+    // Programs as on the school pages, for lists that are not one school's published programs.
+    if (layout === 'program_slides') {
+        return (
+            <section className={`nt-section ${toneClass(data.tone)}`}>
+                <div className="container">
+                    <div className="text-center mx-auto mb-5" style={{ maxWidth: '62rem' }}>
+                        {data.eyebrow ? <p className="nt-pill d-table mx-auto">{data.eyebrow}</p> : null}
+                        {data.heading ? <h2 className="nt-h2">{data.heading}</h2> : null}
+                        {data.body ? <p className="nt-lead mx-auto">{data.body}</p> : null}
+                    </div>
+                    <div className="nt-tabs-center">
+                        <Carousel label={data.heading || 'Programs'} slideWidth="min(58.75rem, 88%)">
+                            {items.map((item, i) => (
+                                <ProgramCard
+                                    key={i}
+                                    item={item.program ?? { id: i, title: item.title, url: item.link_url, summary: item.body, image: item.image }}
+                                    buttons={Boolean(item.program)}
+                                />
+                            ))}
+                        </Carousel>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    // Partner cards follow the program page design: logo tile, partner tag, name and text.
+    if (layout === 'partners') {
+        // With a tag or a button, the heading is set out as on the school designs: introduction and button beside it.
+        const split = Boolean(data.eyebrow || (data.cta_label && data.cta_url));
+        return (
+            <section className={`nt-section ${toneClass(data.tone)} nt-media-cards--partners`}>
+                <div className="container">
+                    {split ? <SplitHead data={data} /> : null}
+                    <CardCarousel heading={data.heading} intro={data.body} headless={split} lead items={items.map((item) => ({ ...item, text: item.body }))} />
+                </div>
+            </section>
+        );
+    }
     const widths = { cards: 'min(22rem, 82%)', showcase: 'min(56rem, 88%)', horizontal: 'min(60rem, 92%)', story: 'min(71.7rem, 92%)', logo: 'min(24rem, 85%)', tall: 'min(18rem, 75%)', tall_wide: 'min(36.5rem, 85%)', labs: 'min(32.1rem, 85%)', centers: 'min(62.5rem, 88%)', feature: 'min(75rem, 92%)', partnership_tiles: 'min(21rem, 78%)' };
     const stackOnMobile = layout === 'feature' && page?.path?.split('/')[0] === 'partnerships';
-    const cards = items.map((item, i) => <MediaCard key={i} item={item} layout={layout} linkLabel={data.card_link_label} />);
+    const cards = items.map((item, i) => <MediaCard key={i} item={item} layout={layout} linkLabel={data.card_link_label} linkStyle={data.link_style} />);
 
     return (
         <section className={`nt-section ${toneClass(data.tone)} nt-media-cards--${layout}${layout === 'centers' ? ' nt-divider' : ''}`}>
@@ -535,8 +609,54 @@ export function MediaCards({ data, page }) {
     );
 }
 
+// Heading beside its introduction, small tabs, each tab's text and a row of large photo cards.
+function CampusTabs({ data }) {
+    return (
+        <section className={`nt-section nt-campus-tabs ${toneClass(data.tone)}`}>
+            <div className="container">
+                <SplitHead data={data} />
+                <Tabs
+                    label={data.heading || 'Tabs'}
+                    tabs={data.tabs.map((tab, i) => ({
+                        key: i,
+                        label: tab.label,
+                        content: (
+                            <div className="nt-fade-in">
+                                <RichText html={tab.body} className="nt-campus-tabs__text" />
+                                {tab.cards?.length ? (
+                                    <Carousel label={tab.label} slideWidth="min(62.5rem, 84%)" gap="2.5rem" align="center" peek className="nt-carousel--stories nt-carousel--peek">
+                                        {tab.cards.map((card, c) => (
+                                            <article key={c} className="nt-campus-card">
+                                                <div className="nt-campus-card__visual">
+                                                    {card.image ? <Media image={card.image} sizes="(min-width: 992px) 62rem, 84vw" alt="" /> : null}
+                                                    {card.quote ? (
+                                                        <figure className="nt-campus-card__quote on-dark">
+                                                            <figcaption>
+                                                                <strong>{card.name}</strong>
+                                                                {card.role ? <span>{card.role}</span> : null}
+                                                            </figcaption>
+                                                            <blockquote>“{card.quote}”</blockquote>
+                                                        </figure>
+                                                    ) : null}
+                                                </div>
+                                                {card.title ? <h3>{card.title}</h3> : null}
+                                                {card.text ? <p>{card.text}</p> : null}
+                                            </article>
+                                        ))}
+                                    </Carousel>
+                                ) : null}
+                            </div>
+                        ),
+                    }))}
+                />
+            </div>
+        </section>
+    );
+}
+
 export function TabsSection({ data, panels }) {
     if (!data.tabs?.length) return null;
+    if (data.layout === 'campus') return <CampusTabs data={data} />;
     const centered = data.layout === 'centered';
     const sectionPanels = data.layout === 'section_panels';
     return (
@@ -608,13 +728,14 @@ export function FaqItems({ items, openFirst = false }) {
 
 export function Faq({ data }) {
     if (data.layout === 'centered') {
+        // Heading and introduction on the left, then the questions in a full-width lavender panel.
         return (
-            <section className="nt-section">
+            <section className="nt-section nt-faq-wide">
                 <div className="container">
-                    <div className="nt-faq-panel">
-                        <h2 className="nt-h2 text-center">{data.heading || 'Frequently Asked Questions'}</h2>
-                        {data.body ? <p className="text-center mb-4">{data.body}</p> : null}
-                        <FaqItems items={data.items} />
+                    <h2 className="nt-h2">{data.heading || 'Frequently Asked Questions'}</h2>
+                    {data.body ? <p className="nt-faq-wide__intro">{data.body}</p> : null}
+                    <div className="nt-prog-faq">
+                        <FaqItems items={data.items} openFirst />
                     </div>
                 </div>
             </section>
@@ -637,8 +758,36 @@ export function Faq({ data }) {
     );
 }
 
+// The admissions design: a photo beside a numbered timeline. The step being read is highlighted.
+function StepsTimeline({ data, items }) {
+    const [active, setActive] = useState(0);
+    return (
+        <section className="nt-section">
+            <div className="container">
+                <SplitHead data={data} />
+                <div className="nt-steps-timeline">
+                    {data.image ? <Media image={data.image} sizes="(min-width: 992px) 33vw, 100vw" className="nt-steps-timeline__media" /> : <div />}
+                    <div className="nt-steps-timeline__panel">
+                        {data.panel_title ? <p className="nt-steps-timeline__title">{data.panel_title}</p> : null}
+                        <ol>
+                            {items.map((item, i) => (
+                                <li key={i} className={i === active ? 'is-active' : i < active ? 'is-done' : ''} onMouseEnter={() => setActive(i)}>
+                                    <span>{String(i + 1).padStart(2, '0')}</span>
+                                    <h3>{item.title}</h3>
+                                    {item.body ? <p>{item.body}</p> : null}
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 export function Steps({ data }) {
     const items = data.items ?? [];
+    if (data.layout === 'timeline') return <StepsTimeline data={data} items={items} />;
     if (data.layout === 'panel') {
         return (
             <section className="nt-section">
@@ -767,6 +916,31 @@ export function ProgramsList({ data }) {
 
 export function PostList({ data }) {
     if (!data.posts?.length) return null;
+    // Wide photo and text slides; the link to the full list sits inside each one.
+    if (data.layout === 'features') {
+        return (
+            <section className="nt-section nt-post-features" aria-label={data.heading || 'Stories'}>
+                <div className="container">
+                    {data.heading ? <h2 className="visually-hidden">{data.heading}</h2> : null}
+                    <Carousel label={data.heading || 'Stories'} slideWidth="min(73rem, 90%)" gap="2rem">
+                        {data.posts.map((post) => (
+                            <article key={post.id} className="nt-post-feature">
+                                <Media image={post.image} sizes="(min-width: 992px) 36rem, 90vw" alt="" className="nt-post-feature__media" />
+                                <div className="nt-post-feature__body">
+                                    <h3>{post.title}</h3>
+                                    {post.excerpt ? <p>{post.excerpt}</p> : null}
+                                    <SmartLink href={post.url} newTab={post.external} className="nt-link-arrow stretched-link">
+                                        Read<span className="visually-hidden">: {post.title}</span> <ArrowDot />
+                                    </SmartLink>
+                                    {data.cta_label && data.cta_url ? <SmartLink href={data.cta_url} className="nt-post-feature__all">{data.cta_label}</SmartLink> : null}
+                                </div>
+                            </article>
+                        ))}
+                    </Carousel>
+                </div>
+            </section>
+        );
+    }
     return (
         <section className="nt-section">
             <div className="container">
@@ -795,15 +969,23 @@ export function PostList({ data }) {
 export function LogoStrip({ data }) {
     if (!data.logos?.length) return null;
     if (data.layout === 'band') {
+        // A running row, as on the home page: each half must be wider than the screen for a seamless loop.
+        const half = Array.from({ length: Math.ceil(12 / data.logos.length) }, () => data.logos).flat();
         return (
             <section className="nt-logo-band" aria-label={data.heading || 'Partners'}>
-                <ul className="nt-logos nt-logo-band__list list-unstyled m-0 nt-stagger">
-                    {data.logos.map((logo) => (
-                        <li key={logo.id}>
-                            {logo.logo ? <img src={logo.logo.src} width={logo.logo.width} height={logo.logo.height} alt={logo.name} loading="lazy" /> : <span>{logo.name}</span>}
-                        </li>
-                    ))}
-                </ul>
+                <div className="nt-marquee" style={{ '--nt-marquee-duration': `${half.length * 4}s` }}>
+                    <ul className="nt-logos nt-logo-band__list nt-marquee__track list-unstyled m-0">
+                        {[...half, ...half].map((logo, i) => {
+                            // Screen readers hear each partner once; the repeats only keep the row moving.
+                            const repeat = i >= data.logos.length;
+                            return (
+                                <li key={`${i}-${logo.id}`} aria-hidden={repeat || undefined}>
+                                    {logo.logo ? <LogoImage image={logo.logo} alt={logo.name} loading={i < half.length ? 'eager' : 'lazy'} /> : <span>{logo.name}</span>}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
             </section>
         );
     }
@@ -814,7 +996,7 @@ export function LogoStrip({ data }) {
                 <ul className="nt-logos list-unstyled m-0 justify-content-center flex-wrap nt-stagger" aria-label={data.heading || 'Partners'}>
                     {data.logos.map((logo) => (
                         <li key={logo.id}>
-                            <img src={logo.logo?.src} width={logo.logo?.width} height={logo.logo?.height} alt={logo.name} loading="lazy" />
+                            <LogoImage image={logo.logo} alt={logo.name} />
                         </li>
                     ))}
                 </ul>
@@ -907,6 +1089,25 @@ export function Testimonials({ data, page }) {
     let body;
     if (layout === 'spotlight' && items.length) {
         return <Spotlight data={data} items={items} responsive={page?.path?.split('/')[0] === 'partnerships'} />;
+    } else if (layout === 'photo_cards') {
+        // A large photograph with the quote in a purple box over its lower corner.
+        body = (
+            <Carousel label={data.heading || 'Testimonials'} slideWidth="min(45.75rem, 88%)" gap="0.75rem">
+                {items.map((item, i) => (
+                    <figure className="nt-photo-quote m-0" key={i}>
+                        {item.image ? <Media image={item.image} sizes="(min-width: 992px) 46rem, 90vw" alt="" className="nt-photo-quote__media" /> : null}
+                        <div className="nt-photo-quote__box on-dark">
+                            <Icon name="quoteClose" strokeWidth={0.8} />
+                            <figcaption>
+                                <strong>{item.name}</strong>
+                                {item.role ? <span>{item.role}</span> : null}
+                            </figcaption>
+                            <blockquote>“{item.quote}”</blockquote>
+                        </div>
+                    </figure>
+                ))}
+            </Carousel>
+        );
     } else if (layout === 'portrait') {
         body = (
             <Carousel label={data.heading || 'Testimonials'} slideWidth="min(60rem, 92%)">
@@ -1052,6 +1253,21 @@ export function Documents({ data }) {
 }
 
 export function CtaBand({ data }) {
+    // A wide photograph with the words in a purple box.
+    if (data.layout === 'photo') {
+        return (
+            <section className="nt-cta-photo">
+                {data.image ? <Media image={data.image} sizes="100vw" alt="" className="nt-cta-photo__media" /> : null}
+                <div className="container nt-cta-photo__inner">
+                    <div className="nt-cta-photo__box on-dark">
+                        <h2>{data.heading}</h2>
+                        {data.body ? <p>{data.body}</p> : null}
+                        <Cta label={data.cta_label} url={data.cta_url} variant="light" />
+                    </div>
+                </div>
+            </section>
+        );
+    }
     return (
         <section className={`nt-cta-band ${data.tone && data.tone !== 'purple' ? `nt-cta-band--${data.tone}` : ''}`}>
             <div className="container">

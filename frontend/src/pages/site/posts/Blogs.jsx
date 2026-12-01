@@ -1,40 +1,23 @@
 import { useState } from 'react';
 import Icon, { ArrowDot } from '../../../components/Icon';
-import { Media } from '../../../components/ResponsiveImage';
+import { Media, isBanner } from '../../../components/ResponsiveImage';
 import SmartLink from '../../../components/SmartLink';
 import { Pagination } from '../../../components/site/Common';
 import { visit } from '../../../components/site/Filters';
 import Layout from '../../../components/site/Layout';
 import ListingShell from '../../../components/site/ListingShell';
-
-const tagOf = (post) => post.category || post.type || 'Blog';
-
-function BlogCard({ post, headingLevel = 3 }) {
-    const Heading = `h${headingLevel}`;
-    return (
-        <article className="nt-blog-card">
-            <Media className="nt-blog-card__media" image={post.image} sizes="(min-width: 1200px) 400px, (min-width: 768px) 33vw, 90vw" alt="" />
-            <div className="nt-blog-card__meta">
-                <span className="nt-blog-card__tag">{tagOf(post)}</span>
-                {post.date ? <time dateTime={post.datetime}>{post.date}</time> : null}
-            </div>
-            <Heading className="nt-blog-card__title">
-                <SmartLink href={post.url} className="stretched-link">
-                    {post.title}
-                </SmartLink>
-            </Heading>
-            {post.excerpt ? <p className="nt-blog-card__excerpt">{post.excerpt}</p> : null}
-            <span className="nt-link-arrow mt-auto" aria-hidden="true">
-                View <ArrowDot />
-            </span>
-        </article>
-    );
-}
+import BlogCard, { tagOf } from '../../../components/site/BlogCard';
 
 function FeaturedBlog({ post }) {
     return (
-        <article className="nt-blog-feature">
-            <Media className="nt-blog-feature__media" image={post.image} sizes="(min-width: 1200px) 1280px, 100vw" alt="" />
+        <article className={`nt-blog-feature${isBanner(post.image) ? ' nt-blog-feature--banner' : ''}`}>
+            <Media
+                className="nt-blog-feature__media"
+                image={post.image}
+                sizes="(min-width: 1200px) 1280px, 100vw"
+                alt=""
+                style={isBanner(post.image) ? { aspectRatio: `${post.image.width} / ${post.image.height}` } : undefined}
+            />
             <div className="nt-blog-feature__panel on-dark">
                 <span className="nt-blog-feature__tag">{tagOf(post)}</span>
                 <p className="nt-blog-feature__meta">
@@ -68,7 +51,10 @@ function FeaturedBlog({ post }) {
 export default function Blogs({ title, sections, breadcrumbs, featured, posts, topics, filters }) {
     const [q, setQ] = useState(filters.q ?? '');
     const apply = (params) => visit('/blogs', { ...filters, q: q || undefined, ...params, page: undefined });
-    const [lead, ...highlights] = featured ?? [];
+    // The large card lays its words over the picture, so it leads with a photograph rather than a titled banner.
+    const stories = featured ?? [];
+    const lead = stories.find((post) => post.image && !isBanner(post.image) && post.image.width >= 1400) ?? stories[0];
+    const highlights = stories.filter((post) => post !== lead);
 
     return (
         <ListingShell title={title} sections={sections} breadcrumbs={breadcrumbs} bare>

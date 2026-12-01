@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Carousel from '../../Carousel';
 import Icon from '../../Icon';
+import LogoImage from '../../LogoImage';
 import { Media } from '../../ResponsiveImage';
 import { IconCard, PersonCard, PostCard, ProgramCard, StoryCard } from '../Cards';
 import { Cta, SectionHeading } from '../Common';
@@ -43,6 +44,70 @@ const homeAcademicsImages = {
     '/programs/master-in-data-analytics-and-artificial-intelligence': { src: dataAnalyticsProgramImage, width: 1600, height: 902 },
 };
 
+// How long after the page has loaded the banner video starts.
+const VIDEO_DELAY = 4000;
+
+/**
+ * The banner video: silent, looping and started automatically. Visitors who ask their device for less motion
+ * see the still picture instead. Phones load the smaller file.
+ */
+function HeroVideo({ slide, active }) {
+    const video = useRef(null);
+    const [source, setSource] = useState(null);
+
+    // The still picture shows at once; the video is fetched only when the rest of the page has arrived, so it
+    // never holds up the first view. Visitors saving data or asking for less motion keep the still picture.
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return undefined;
+        let timer;
+        const load = () => {
+            const narrow = window.matchMedia('(max-width: 767.98px)').matches;
+            setSource((narrow && slide.video_mobile_url) || slide.video_url);
+        };
+        const wait = () => (timer = window.setTimeout(load, VIDEO_DELAY));
+        if (document.readyState === 'complete') wait();
+        else window.addEventListener('load', wait, { once: true });
+        // A visitor who touches or scrolls the page gets the video straight away.
+        const signs = ['pointerdown', 'keydown', 'scroll'];
+        signs.forEach((name) => window.addEventListener(name, load, { once: true, passive: true }));
+        return () => {
+            window.clearTimeout(timer);
+            window.removeEventListener('load', wait);
+            signs.forEach((name) => window.removeEventListener(name, load));
+        };
+    }, [slide.video_url, slide.video_mobile_url]);
+
+    useEffect(() => {
+        const el = video.current;
+        if (!el || !source) return undefined;
+        // Browsers only start a video by itself when it is muted, and React does not set the attribute.
+        el.muted = true;
+        if (!active || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            el.pause();
+            return undefined;
+        }
+        // Some phones hold autoplay back (for example to save battery): start at the first touch instead.
+        const start = () => el.play().catch(() => {});
+        start();
+        window.addEventListener('pointerdown', start, { once: true });
+        return () => window.removeEventListener('pointerdown', start);
+    }, [source, active]);
+
+    return (
+        <video
+            ref={video}
+            className="nt-hero__video"
+            src={source ?? undefined}
+            poster={slide.video_poster_url || undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+        />
+    );
+}
+
 export function HomeHero({ data }) {
     const slides = data.slides ?? [];
     const [index, setIndex] = useState(0);
@@ -67,7 +132,11 @@ export function HomeHero({ data }) {
             {slides.map((slide, i) => (
                 <div key={i} className="nt-hero__slide" hidden={i !== index} role={multiple ? 'group' : undefined} aria-roledescription={multiple ? 'slide' : undefined} aria-label={multiple ? `${i + 1} of ${slides.length}` : undefined}>
                     <div className="nt-hero__media order-lg-2">
-                        <Media image={slide.image} sizes="(min-width: 992px) 50vw, 100vw" priority={i === 0} />
+                        {slide.video_url ? (
+                            <HeroVideo slide={slide} active={i === index} />
+                        ) : (
+                            <Media image={slide.image} sizes="(min-width: 992px) 50vw, 100vw" priority={i === 0} />
+                        )}
                     </div>
                     <div className="nt-hero__content order-lg-1">
                         {data.badges?.length ? (
@@ -180,7 +249,9 @@ export function AcademicsTabs({ data, page }) {
     ].filter((t) => t.items?.length || t.groups?.length);
     const initial = Math.max(0, tabs.findIndex((t) => t.key === (data.default_tab || 'programs')));
     const [active, setActive] = useState(initial);
-    const [group, setGroup] = useState(0);
+    // The programs tab opens on the first kind that has real programs.
+    const firstGroup = (t) => Math.max(0, t?.groups?.findIndex((g) => !g.sample) ?? 0);
+    const [group, setGroup] = useState(() => firstGroup(tabs[initial]));
     const id = useId();
     const refs = useRef([]);
     if (!tabs.length) return null;
@@ -191,7 +262,7 @@ export function AcademicsTabs({ data, page }) {
     const select = (i) => {
         const next = (i + tabs.length) % tabs.length;
         setActive(next);
-        setGroup(0);
+        setGroup(firstGroup(tabs[next]));
         refs.current[next]?.focus();
     };
 
@@ -248,7 +319,7 @@ export function AcademicsTabs({ data, page }) {
                                     {groups.map((g, i) => (
                                         <button key={g.key} type="button" aria-pressed={i === group} onClick={() => setGroup(i)}>
                                             {g.label}
-                                            <span className="nt-chips__count">{g.programs.length}</span>
+                                            {g.sample ? null : <span className="nt-chips__count">{g.programs.length}</span>}
                                         </button>
                                     ))}
                                 </div>
@@ -298,10 +369,10 @@ export function PartnersShowcase({ data, anchor }) {
                                 <li key={`${copy ? 'copy-' : ''}${logo.id}`} aria-hidden={copy || undefined}>
                                     {logo.url ? (
                                         <a href={logo.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
-                                            <img src={logo.logo?.src} width={logo.logo?.width} height={logo.logo?.height} alt={`${logo.name} (opens in a new tab)`} loading="lazy" />
+                                            <LogoImage image={logo.logo} alt={`${logo.name} (opens in a new tab)`} />
                                         </a>
                                     ) : (
-                                        <img src={logo.logo?.src} width={logo.logo?.width} height={logo.logo?.height} alt={logo.name} loading="lazy" />
+                                        <LogoImage image={logo.logo} alt={logo.name} />
                                     )}
                                 </li>
                             )),
@@ -317,10 +388,22 @@ export function PartnersShowcase({ data, anchor }) {
                                 <StoryCard key={story.id} item={story} textOnly />
                             ))}
                         </Carousel>
+                    ) : data.stories_layout === 'start' ? (
+                        <Carousel label="Partner stories" slideWidth="min(57.75rem, 86vw)" gap="3rem" className="nt-carousel--stories nt-carousel--peek nt-carousel--lead">
+                            {data.stories.map((story) => (
+                                <StoryCard key={story.id} item={story} linkLabel={data.story_link_label} fallbackUrl={data.stories_cta_url} fallbackHighlight={data.story_highlight} />
+                            ))}
+                        </Carousel>
+                    ) : data.stories_layout === 'peek' ? (
+                        <Carousel label="Partner stories" slideWidth="min(54.875rem, 86vw)" gap="3rem" align="center" peek className="nt-carousel--stories nt-carousel--peek">
+                            {data.stories.map((story) => (
+                                <StoryCard key={story.id} item={story} linkLabel={data.story_link_label} fallbackUrl={data.stories_cta_url} fallbackHighlight={data.story_highlight} />
+                            ))}
+                        </Carousel>
                     ) : (
                         <Carousel label="Partner stories" slideWidth={industry ? 'min(55rem, 84%)' : 'min(55rem, calc(100vw - 3rem))'} className="nt-carousel--stories">
                             {data.stories.map((story) => (
-                                <StoryCard key={story.id} item={story} />
+                                <StoryCard key={story.id} item={story} linkLabel={data.story_link_label} fallbackUrl={data.stories_cta_url} />
                             ))}
                         </Carousel>
                     )}

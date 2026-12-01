@@ -544,7 +544,9 @@ a {
 .nt-dropdown {
     @extend %nt-panel;
     left: 0;
+    width: max-content;
     min-width: 15.5rem;
+    max-width: 22rem;
     padding: 1.5rem 1.75rem;
     box-shadow: 0 18px 40px rgba($nt-ink, 0.12);
 
@@ -597,6 +599,10 @@ a {
     right: 0;
     border-top: 1px solid $nt-border;
     box-shadow: 0 24px 40px rgba($nt-ink, 0.1);
+    max-height: calc(100vh - var(--nt-panel-top, 10rem));
+    max-height: calc(100dvh - var(--nt-panel-top, 10rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
 
     &__inner {
         display: grid;
@@ -692,6 +698,25 @@ a {
                 text-decoration-thickness: 2px;
             }
         }
+    }
+}
+
+// Short laptop screens: tighten the mega menu so every link fits without scrolling.
+@media (max-height: 800px) {
+    .nt-mega {
+        &__groups {
+            padding-block: 1.5rem !important;
+            gap: 1.1rem;
+        }
+        &__links {
+            padding-block: 1.5rem;
+            ul {
+                gap: 1rem;
+            }
+        }
+    }
+    .nt-dropdown ul {
+        gap: 1.1rem;
     }
 }
 
@@ -1092,12 +1117,14 @@ a {
     &__badges {
         display: inline-flex;
         flex-wrap: wrap;
-        border: 1px solid rgba(#fff, 0.85);
+        border: 1px solid #fff;
         border-radius: 999px;
         padding: 0.3rem 0.4rem;
         margin-bottom: 1.75rem;
         font-size: 0.75rem;
         align-self: flex-start;
+        background: #fff;
+        color: #111;
 
         span {
             padding: 0 0.55rem;
@@ -1309,7 +1336,7 @@ a {
 }
 
 body:has(.nt-subnav) {
-    --nt-subnav-height: 3.76rem;
+    --nt-subnav-height: 4.7rem;
 }
 
 .nt-subnav {
@@ -1409,6 +1436,11 @@ body:has(.nt-subnav) {
     &__facts {
         margin-top: auto;
         display: grid;
+        // Columns hang from one top line, and the reserved height keeps that line
+        // in the same place on every card and tab, however long the detail text is.
+        align-items: start;
+        align-content: start;
+        min-height: 9rem;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
         font-size: 0.8125rem;
@@ -1564,6 +1596,17 @@ body:has(.nt-subnav) {
         display: flex;
         flex-direction: column;
         gap: 1rem;
+    }
+
+    &__tag {
+        align-self: flex-start;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid $nt-primary;
+        border-radius: 999px;
+        color: $nt-primary;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.2;
     }
 
     h3 {
@@ -2648,6 +2691,8 @@ $nt-lab-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 @import 'inner';
 @import 'program';
+@import 'impact-stories';
+@import 'figma';
 
 .nt-mobile-menu__row a {
     &.is-active,

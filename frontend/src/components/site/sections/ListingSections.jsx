@@ -10,31 +10,78 @@ import { EventCard, ProgramCard, PublicationCard } from '../Cards';
 
 import { SplitHead, toneClass } from './InnerSections';
 
+// One carousel of every program, with the underline following the card in view.
+function ProgramTrack({ levels, label, buttons }) {
+    const [active, setActive] = useState(0);
+    const [jump, setJump] = useState(null);
+    const row = useRef(null);
+
+    // On narrow screens the row scrolls, so the underlined name is kept in view.
+    useEffect(() => {
+        const tab = row.current?.children[active];
+        if (tab) row.current.scrollTo({ left: tab.offsetLeft - (row.current.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+    }, [active]);
+
+    return (
+        <>
+            <div className="nt-tabs" role="group" aria-label={label} ref={row}>
+                {levels.map((level, i) => (
+                    <button key={level.key} type="button" role="tab" aria-selected={i === active} onClick={() => setJump({ index: i })}>
+                        {level.label}
+                    </button>
+                ))}
+            </div>
+            <Carousel label={label} slideWidth="min(58.75rem, 88%)" jump={jump} onIndexChange={setActive}>
+                {levels[0].programs.map((p) => (
+                    <ProgramCard key={p.id} item={p} buttons={buttons} />
+                ))}
+            </Carousel>
+        </>
+    );
+}
+
+// "Explore all programs at School of …": the school or centre's name starts on its own line.
+function ProgramsHeading({ text }) {
+    const [, lead, name] = text.match(/^(.*?\bat)\s+((?:School|Cent(?:er|re)|Experiential)\b.*)$/s) ?? [];
+    return (
+        <h2 className="nt-h2">
+            {name ? <>{lead} <span className="d-block">{name}</span></> : text}
+        </h2>
+    );
+}
+
 export function ProgramsTabs({ data }) {
     const levels = data.levels ?? [];
     if (!levels.length) return null;
+    const label = data.heading || 'Programs';
     return (
         <section className={`nt-section nt-tone-${data.tone === 'white' ? 'white' : 'light'}`}>
             <div className="container">
-                <div className="text-center mx-auto mb-4" style={{ maxWidth: '62rem' }}>
+                <div className="text-center mx-auto mb-4" style={{ maxWidth: '72rem' }}>
                     {data.eyebrow ? <p className="nt-pill d-table mx-auto">{data.eyebrow}</p> : null}
-                    {data.heading ? <h2 className="nt-h2">{data.heading}</h2> : null}
+                    {data.heading ? <ProgramsHeading text={data.heading} /> : null}
                 </div>
-                <Tabs
-                    label={data.heading || 'Programs'}
-                    className="nt-tabs-center"
-                    tabs={levels.map((level) => ({
-                        key: level.key,
-                        label: level.label,
-                        content: (
-                            <Carousel label={level.label} slideWidth="min(58.75rem, 88%)">
-                                {level.programs.map((p) => (
-                                    <ProgramCard key={p.id} item={p} buttons={Boolean(data.card_buttons)} />
-                                ))}
-                            </Carousel>
-                        ),
-                    }))}
-                />
+                {data.tab_by === 'program' ? (
+                    <div className="nt-tabs-center">
+                        <ProgramTrack levels={levels} label={label} buttons={Boolean(data.card_buttons)} />
+                    </div>
+                ) : (
+                    <Tabs
+                        label={data.heading || 'Programs'}
+                        className="nt-tabs-center"
+                        tabs={levels.map((level) => ({
+                            key: level.key,
+                            label: level.label,
+                            content: (
+                                <Carousel label={level.label} slideWidth="min(58.75rem, 88%)">
+                                    {level.programs.map((p) => (
+                                        <ProgramCard key={p.id} item={p} buttons={Boolean(data.card_buttons)} />
+                                    ))}
+                                </Carousel>
+                            ),
+                        }))}
+                    />
+                )}
             </div>
         </section>
     );
@@ -47,6 +94,7 @@ function WideEventCard({ event }) {
             <Media image={event.image} sizes="(min-width: 992px) 450px, 90vw" className="nt-event-wide__media" alt="" />
             <div className="nt-event-wide__body">
                 <h3>{event.title}</h3>
+                {event.subtitle ? <p className="nt-event-wide__subtitle">{event.subtitle}</p> : null}
                 {event.summary ? <p className="nt-event-wide__summary">{event.summary}</p> : null}
                 <p className="nt-event-wide__meta">
                     {event.date ? (
@@ -59,6 +107,12 @@ function WideEventCard({ event }) {
                         <span>
                             <Icon name="pin" strokeWidth={1.5} />
                             {event.venue}
+                        </span>
+                    ) : null}
+                    {event.time ? (
+                        <span>
+                            <Icon name="clock" strokeWidth={1.5} />
+                            {event.time}
                         </span>
                     ) : null}
                 </p>
@@ -109,7 +163,7 @@ export function PublicationsCarousel({ data }) {
         <section className="nt-section">
             <div className="container">
                 <SplitHead data={data} />
-                <Carousel label={data.heading || 'Publications'} slideWidth="min(22rem, 85%)" gap="1.5rem">
+                <Carousel label={data.heading || 'Publications'} slideWidth="min(56.75rem, 90%)" gap="2rem" className="nt-carousel--publications">
                     {items.map((p) => (
                         <PublicationCard key={p.id} item={p} />
                     ))}
@@ -128,16 +182,6 @@ export function ProgramFinder({ data }) {
     const program = options.find((p) => String(p.id) === programId) ?? options[0];
     const uid = useId();
     if (!programs.length) return null;
-
-    const facts = program
-        ? [
-              ['pin', 'Location', program.location],
-              ['portfolio', 'Mode', program.mode],
-              ['calendar', 'Intake', program.intake],
-              ['clock', 'Application deadline', program.deadline],
-              ['cap', 'Duration', program.duration],
-          ].filter(([, , v]) => v)
-        : [];
 
     return (
         <section className={`nt-section nt-finder ${toneClass(data.tone, 'lavender')}`}>
@@ -165,25 +209,8 @@ export function ProgramFinder({ data }) {
                     </select>
                 </div>
                 {program ? (
-                    <div className="nt-finder__result nt-fade-in" key={program.id} aria-live="polite">
-                        <div>
-                            <h3>{program.title}</h3>
-                            {facts.length ? (
-                                <ul className="nt-meta-list nt-meta-list--row">
-                                    {facts.map(([icon, label, value]) => (
-                                        <li key={label}>
-                                            <Icon name={icon} strokeWidth={1.6} />
-                                            <span className="visually-hidden">{label}: </span>
-                                            {value}
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : null}
-                        </div>
-                        <div className="nt-finder__actions">
-                            {program.apply_url ? <SmartLink href={program.apply_url} className="nt-btn">Apply Now</SmartLink> : null}
-                            <SmartLink href={program.url} className="nt-btn nt-btn--outline">Learn more</SmartLink>
-                        </div>
+                    <div className="nt-finder__card nt-fade-in" key={program.id} aria-live="polite">
+                        <ProgramCard item={program} buttons />
                     </div>
                 ) : null}
             </div>

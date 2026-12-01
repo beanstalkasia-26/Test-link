@@ -4,6 +4,8 @@ import { Media } from '../../../components/ResponsiveImage';
 import SmartLink from '../../../components/SmartLink';
 import { blockSwitch, RichText } from '../../../components/site/Common';
 import SectionRenderer from '../../../components/site/sections/SectionRenderer';
+import { UnlockedKey } from '../../../components/site/sections/ImpactSections';
+import { useEffect, useState } from 'react';
 import './ImpactStoryShow.scss';
 
 const sampleIntroduction = 'Lorem ipsum dolor sit amet consectetur. Cursus faucibus non velit mauris. Eu at dui metus aenean gravida feugiat. Phasellus ac risus mattis rhoncus elit duis aliquet. Dui at purus pulvinar.';
@@ -101,7 +103,7 @@ function StoryBody({ post, caseStudy, show }) {
     return (
         <section className="nt-section">
             <div className={`nt-impact-detail__width${caseStudy && contents.length > 1 ? ' nt-impact-detail__article-grid' : ' nt-impact-detail__prose-width'}`}>
-                <Contents items={contents} collapsed={!caseStudy} />
+                {caseStudy ? <Contents items={contents} /> : null}
                 <div>
                     <RichText html={post.body} className="nt-article" />
                     {tags.length ? (
@@ -176,9 +178,24 @@ export default function ImpactStoryShow({ post, sections = [], related = [], hid
     const show = blockSwitch(hidden);
     const hero = sections.find((section) => section.type === 'page_hero');
     const image = hero?.data.image || post.image;
-    const articleSections = sampleBody
+    const allSections = sampleBody
         ? sampleSections(caseStudy, sampleImages, post.image || image)
         : sections.filter((section) => section !== hero);
+    // Sections after an unlock block stay closed until the form has been sent.
+    const [unlocked, setUnlocked] = useState(false);
+    useEffect(() => {
+        const open = () => setUnlocked(true);
+        try {
+            if (window.localStorage.getItem(UnlockedKey)) open();
+        } catch {
+            // Without storage the visitor unlocks again on each visit.
+        }
+        window.addEventListener(UnlockedKey, open);
+        return () => window.removeEventListener(UnlockedKey, open);
+    }, []);
+    const gate = allSections.findIndex((section) => section.type === 'unlock_gate');
+    const locked = gate >= 0 && !unlocked;
+    const articleSections = gate < 0 ? allSections : (locked ? allSections.slice(0, gate + 1) : allSections.filter((section) => section.type !== 'unlock_gate'));
     const introduction = articleSections.find((section) => section.type === 'rich_text' && section.anchor === 'introduction');
     const bodyAlreadyInIntroduction = introduction && introduction.data.body === post.body;
     const solutionsIndex = caseStudy ? articleSections.findIndex((section) => section.anchor === 'case-study-solutions') : -1;
@@ -192,7 +209,7 @@ export default function ImpactStoryShow({ post, sections = [], related = [], hid
             <article className="nt-impact-detail__sections" aria-label={post.title}>
                 {sampleBody ? <p className="nt-impact-detail__sample nt-impact-detail__width">Sample article content</p> : null}
                 <SectionRenderer sections={opening} page={page} />
-                <StoryBody post={bodyAlreadyInIntroduction ? { ...post, body: null, toc: [] } : post} caseStudy={caseStudy} show={show} />
+                {locked ? null : <StoryBody post={bodyAlreadyInIntroduction ? { ...post, body: null, toc: [] } : post} caseStudy={caseStudy} show={show} />}
                 {solutionsIndex < 0
                     ? <SectionRenderer sections={remaining} page={page} />
                     : <CaseStudySolutions sections={remaining} page={page} showContents={show('contents')} />}

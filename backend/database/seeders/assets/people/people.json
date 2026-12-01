@@ -1,0 +1,524 @@
+[
+  {
+    "group": "board",
+    "name": "Dr. Gauri Trivedi",
+    "file": "board-dr-gauri-trivedi.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Gauri-Trivedi-6.jpg"
+  },
+  {
+    "group": "board",
+    "name": "Mr. Sanjay Sharma",
+    "file": "board-mr-sanjay-sharma.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Mr.-Sanjay-Sharma-5.jpg"
+  },
+  {
+    "group": "board",
+    "name": "Mr. Kedar Tambe",
+    "file": "board-mr-kedar-tambe.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Mr.-Kedar-Tambe-2.jpg"
+  },
+  {
+    "group": "board",
+    "name": "Mr. Maulik Bhagat",
+    "file": "board-mr-maulik-bhagat.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Mr.-Maulik-Bhagat-1.jpg"
+  },
+  {
+    "group": "board",
+    "name": "Mr. Brad Davey",
+    "file": "board-mr-brad-davey.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Mr.-Brad-Davey-6.jpg"
+  },
+  {
+    "group": "board",
+    "name": "Mr. Hiroshi Ebina",
+    "file": "board-mr-hiroshi-ebina.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/04/mr-hiroshi-ebina-profile.webp"
+  },
+  {
+    "group": "advisory",
+    "name": "Dr. Ashish Nanda",
+    "file": "advisory-dr-ashish-nanda.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Ashish-Nanda.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Mr. Bruce Poh",
+    "file": "advisory-mr-bruce-poh.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Mr.-Bruce-Poh.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Ms. Debjani Ghosh",
+    "file": "advisory-ms-debjani-ghosh.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/Debjani-Ghosh-1-1.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Dr. Krishnan Balasubramanian",
+    "file": "advisory-dr-krishnan-balasubramanian.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Krishnan-Balasubramanian.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Dr. Leena Srivastava",
+    "file": "advisory-dr-leena-srivastava.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Leena-Srivastava.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Dr. Pinakin Chaubal",
+    "file": "advisory-dr-pinakin-chaubal.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Pinakin-Chaubal-1.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Mr. Puneet Chandok",
+    "file": "advisory-mr-puneet-chandok.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Puneet-Chandok.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Dr. Vijay Kumar Saraswat",
+    "file": "advisory-dr-vijay-kumar-saraswat.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Vijay-Kumar-Saraswat.png"
+  },
+  {
+    "group": "advisory",
+    "name": "Mr. Shirish Sankhe",
+    "file": "advisory-mr-shirish-sankhe.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-13-at-2.15.27-PM.jpeg"
+  },
+  {
+    "group": "management",
+    "name": "Dr. Ibrahim Hafeezur Rehman",
+    "file": "management-dr-ibrahim-hafeezur-rehman.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/HAfeez-Sir.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Dr. Andallib Tariq",
+    "file": "management-dr-andallib-tariq.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Tareeq-Sir.webp"
+  },
+  {
+    "group": "management",
+    "name": "Dr. Devang Joshi",
+    "file": "management-dr-devang-joshi.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/Devang-Sir.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Sandeep Achantani",
+    "file": "management-mr-sandeep-achantani.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/Sandeep-Sir.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Ms. Nandini Dasgupta",
+    "file": "management-ms-nandini-dasgupta.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/Nandini-Maam.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Sachin Mardikar",
+    "file": "management-mr-sachin-mardikar.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/03/CFO_Sachin-Sir.png"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Kuldeep Koul",
+    "file": "management-mr-kuldeep-koul.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/03/Kuldeep-Kaul.png"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Azad Ali",
+    "file": "management-mr-azad-ali.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/09/Mr.-Azad-Ali.webp"
+  },
+  {
+    "group": "management",
+    "name": "Ms. Poonam Sapra",
+    "file": "management-ms-poonam-sapra.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/Poonam-Maam.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Bibek Chattopadhyay",
+    "file": "management-mr-bibek-chattopadhyay.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/10/Bibek-Sir.jpg"
+  },
+  {
+    "group": "management",
+    "name": "Mr. Umesh Nayak",
+    "file": "management-mr-umesh-nayak.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/07/Umesh-Sir.jpg"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Ibrahim Hafeezur Rehman",
+    "file": "faculty-dr-ibrahim-hafeezur-rehman.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/10/HAfeez-sir.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Andallib Tariq",
+    "file": "faculty-dr-andallib-tariq.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Tareeq-Sir.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Sanjeev Gupta",
+    "file": "faculty-dr-sanjeev-gupta.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/05/Sanjeev-Gupta.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Amit Patel",
+    "file": "faculty-dr-amit-patel.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/05/Amit-Patel.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Ekta Singla",
+    "file": "faculty-dr-ekta-singla.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/06/Dr.-Ekta.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Anupam Kumar Singh",
+    "file": "faculty-dr-anupam-kumar-singh.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Anupam-Sir.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Sunil Pathak",
+    "file": "faculty-dr-sunil-pathak.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Sunil-pathak-1.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Rajagopalan Pandey",
+    "file": "faculty-dr-rajagopalan-pandey.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Rajagopalan.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Ashish Kumar Shukla",
+    "file": "faculty-dr-ashish-kumar-shukla.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Asish-Shukla.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Rohit Singh Lather",
+    "file": "faculty-dr-rohit-singh-lather.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/09/rohit.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Litton Bhandari",
+    "file": "faculty-dr-litton-bhandari.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/10/Litton-Bhandari.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Umangi Hemant Mehta",
+    "file": "faculty-dr-umangi-hemant-mehta.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/Ms.-Umangi-Mehta.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Srishti Paliwal",
+    "file": "faculty-dr-srishti-paliwal.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Srishthi.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Rishi Parvanda",
+    "file": "faculty-dr-rishi-parvanda.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/04/Rishi.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Soumya Sangita Nayak",
+    "file": "faculty-dr-soumya-sangita-nayak.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/05/Saumya.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Hardik Arvindbhai Patel",
+    "file": "faculty-dr-hardik-arvindbhai-patel.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/08/Hardik-Patel.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Preeti Lata Mahpatra",
+    "file": "faculty-dr-preeti-lata-mahpatra.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Preeti.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Siddhartha Suman",
+    "file": "faculty-dr-siddhartha-suman.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/08/Dr.-Siddhartha-Suman.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Gavax Bhawanishanker Joshi",
+    "file": "faculty-mr-gavax-bhawanishanker-joshi.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/08/Dr.-Gavax-Joshi.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Shuchi Sharma",
+    "file": "faculty-dr-shuchi-sharma.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/08/Dr.-Shuchi-Sharma.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Abhisek Parida",
+    "file": "faculty-dr-abhisek-parida.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Dr.-Abhisek-Parida.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Sankata Tiwari",
+    "file": "faculty-dr-sankata-tiwari.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/Sankata-Tiwari.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Dishank Upadhyay",
+    "file": "faculty-mr-dishank-upadhyay.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Dishank-1.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Anand Gaurav",
+    "file": "faculty-dr-anand-gaurav.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/05/Anand-Gaurav.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Mohit Pandey",
+    "file": "faculty-dr-mohit-pandey.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/04/Dr.-Mohit.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Deepak Kumar",
+    "file": "faculty-dr-deepak-kumar.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/07/deepak-img.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Darshan Pandya",
+    "file": "faculty-darshan-pandya.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/07/Image-1.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Divya Mishra",
+    "file": "faculty-dr-divya-mishra.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Dr.-Divya-Mishra.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Sonia Kataria",
+    "file": "faculty-dr-sonia-kataria.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/soniya.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Prasad J Palakar",
+    "file": "faculty-mr-prasad-j-palakar.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Prasad-Palkar.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Prashant Parmar",
+    "file": "faculty-mr-prashant-parmar.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Prashant-Parmar.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Mukesh Kumar Singh",
+    "file": "faculty-mr-mukesh-kumar-singh.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/Mr.-Mukesh-Kumar.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Lalit Kumar Yadav",
+    "file": "faculty-mr-lalit-kumar-yadav.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/Mr.-Lalit-Kumar.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Gajanan Zumbarlal Jadhav",
+    "file": "faculty-mr-gajanan-zumbarlal-jadhav.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Gajanand-Jadhav.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Keyur Kantibhai Surati",
+    "file": "faculty-mr-keyur-kantibhai-surati.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Keyur-Surati.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Udayan Trivedi",
+    "file": "faculty-mr-udayan-trivedi.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Udayan-Trivedi.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Ujjaval Modi",
+    "file": "faculty-mr-ujjaval-modi.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Ujjaval-Modi.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Yashkumar Nanjibhai Tank",
+    "file": "faculty-mr-yashkumar-nanjibhai-tank.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Yash-Tank.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Suraj Kamal",
+    "file": "faculty-mr-suraj-kamal.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/03/Suraj-1.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Ketu Antani",
+    "file": "faculty-mr-ketu-antani.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/04/Ketu-ID-Card.jpg"
+  },
+  {
+    "group": "faculty",
+    "name": "Ms. Priya Singh",
+    "file": "faculty-ms-priya-singh.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Priya-Singh.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Jay Supat",
+    "file": "faculty-mr-jay-supat.png",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/02/Jay-Supat.png"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Shreyash Arun Dakave",
+    "file": "faculty-mr-shreyash-arun-dakave.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/05/Suyash-Dakave.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Kadali Mani Sankar",
+    "file": "faculty-kadali-mani-sankar.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-29-at-4.18.16-PM.jpeg"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Vivek",
+    "file": "faculty-mr-vivek.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/vivek-1.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Aashish Taneja",
+    "file": "faculty-mr-aashish-taneja.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/aashish-1.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Abhishek Kar",
+    "file": "faculty-dr-abhishek-kar.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Dr.-Abhishek-Kar.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Ms. Namrata Rana",
+    "file": "faculty-ms-namrata-rana.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2025/08/namrata-1.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Maged Mikhail",
+    "file": "faculty-dr-maged-mikhail.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/04/Mikhail.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. – Ing. Ali Bawono",
+    "file": "faculty-dr-ing-ali-bawono.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr.-Ing.-Ali-Bawonos-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Eldhose Abraham",
+    "file": "faculty-dr-eldhose-abraham.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Eldhose-Abrahams-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Benjamin Moey",
+    "file": "faculty-mr-benjamin-moey.jpg",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Benjamin-Moey-3.jpg"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr Danqing Zhang",
+    "file": "faculty-dr-danqing-zhang.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Dr-Danqing-Zhang-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. R Ugesh",
+    "file": "faculty-mr-r-ugesh.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Ugesh-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Lim Bing Chen",
+    "file": "faculty-mr-lim-bing-chen.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Lim-Bing-Chen-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Joson Loh",
+    "file": "faculty-mr-joson-loh.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Joson-Loh-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Harold Clayton Hingada Gelilio",
+    "file": "faculty-mr-harold-clayton-hingada-gelilio.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Harold-Clayton-Hingada-Gelilio-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Fou Teck Kong",
+    "file": "faculty-mr-fou-teck-kong.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Fou-Teck-Kong-3.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Edward Gasper",
+    "file": "faculty-mr-edward-gasper.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2024/03/Edward-Gasper.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Mr. Neeraj Agarwal",
+    "file": "faculty-mr-neeraj-agarwal.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Mr.-Neeraj-Agarwal.webp"
+  },
+  {
+    "group": "faculty",
+    "name": "Dr. Arvind Bodhankar",
+    "file": "faculty-dr-arvind-bodhankar.webp",
+    "source": "https://www.namtech.ac/wp-content/uploads/2026/08/Dr-Arvind-Bodhankar-1.webp"
+  }
+]

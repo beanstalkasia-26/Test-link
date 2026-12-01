@@ -5,7 +5,7 @@ import Icon from '../Icon';
 
 const VARIANTS = {
     partnership: { title: 'Start a Partner Conversation', type: 'partnership', message: true, submit: 'Submit' },
-    'case-study': { title: 'Unlock Full Case Study', type: 'case_study', message: false, submit: 'Submit' },
+    'case-study': { title: 'Unlock Full Case Study', type: 'case_study', message: false, submit: 'Submit', unlock: true },
     brochure: { title: 'Download Brochure', type: 'brochure', message: false, brochure: true, submit: 'Submit' },
 };
 
@@ -33,7 +33,7 @@ export default function EnquiryModal() {
             setVariant(v);
             setCompleted(false);
             form.clearErrors();
-            form.setData((d) => ({ ...d, type: v.type, country: v.type === 'partnership' ? '' : '+91', program_id: v.brochure ? String(program?.id ?? '') : '' }));
+            form.setData((d) => ({ ...d, type: v.type, country: v.type === 'partnership' || v.unlock ? '' : '+91', program_id: v.brochure ? String(program?.id ?? '') : '' }));
             started.current = Date.now();
             requestAnimationFrame(() => dialog.current?.showModal());
         };
@@ -42,6 +42,8 @@ export default function EnquiryModal() {
     }, []);
 
     const partnership = variant?.type === 'partnership';
+    // The case study form shares the partnership form's look and country list.
+    const wide = partnership || variant?.unlock;
     const success = completed && flash?.form?.form === 'enquiry' && variant;
 
     const submit = (e) => {
@@ -64,6 +66,14 @@ export default function EnquiryModal() {
             onSuccess: () => {
                 setCompleted(true);
                 form.reset();
+                if (variant?.unlock) {
+                    try {
+                        window.localStorage.setItem('nt-case-study-unlocked', '1');
+                    } catch {
+                        // The page still opens for this visit.
+                    }
+                    window.dispatchEvent(new Event('nt-case-study-unlocked'));
+                }
             },
         });
     };
@@ -71,7 +81,7 @@ export default function EnquiryModal() {
     const err = (name) => form.errors[name];
 
     return (
-        <dialog ref={dialog} className={`nt-modal${partnership ? ' nt-modal--partnership' : ''}`} aria-labelledby="enquiry-modal-title" onClose={() => setVariant(null)}>
+        <dialog ref={dialog} className={`nt-modal${wide ? ' nt-modal--partnership' : ''}`} aria-labelledby="enquiry-modal-title" onClose={() => setVariant(null)}>
             <div className="nt-modal__head">
                 <h2 id="enquiry-modal-title">{variant?.title ?? 'Enquiry'}</h2>
                 <button type="button" className="nt-modal__close" aria-label="Close" onClick={() => dialog.current.close()}>
@@ -105,8 +115,8 @@ export default function EnquiryModal() {
                         <div className="nt-modal__phone">
                             <label className="visually-hidden" htmlFor="em-country">Country code</label>
                             <select id="em-country" className="form-select" value={form.data.country} onChange={(e) => form.setData('country', e.target.value)}>
-                                {partnership ? <option value="">Country</option> : null}
-                                {COUNTRIES.map(([code, name]) => <option key={code} value={code}>{partnership ? `${name} (${code})` : code}</option>)}
+                                {wide ? <option value="">Country</option> : null}
+                                {COUNTRIES.map(([code, name]) => <option key={code} value={code}>{wide ? `${name} (${code})` : code}</option>)}
                             </select>
                             <label className="visually-hidden" htmlFor="em-phone">Phone number</label>
                             <input id="em-phone" type="tel" className={`form-control ${err('phone') ? 'is-invalid' : ''}`} placeholder="Phone no." autoComplete="tel-national" value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />

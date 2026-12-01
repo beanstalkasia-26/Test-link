@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import * as Content from './ContentSections';
 import * as Home from './HomeSections';
+import * as Impact from './ImpactSections';
 import * as Inner from './InnerSections';
 import * as Listing from './ListingSections';
 
@@ -51,6 +52,9 @@ const components = {
     contact_cards: Inner.ContactCards,
     contact_band: Inner.ContactBand,
     accordion_media: Inner.AccordionMedia,
+    projects: Impact.Projects,
+    giving_channels: Impact.GivingChannels,
+    unlock_gate: Impact.UnlockGate,
     numbered_list: Inner.NumberedList,
     card_tabs: Inner.CardTabs,
     story_tabs: Inner.StoryTabs,

@@ -37,6 +37,7 @@ import json, os, sys
 b = sys.argv[1]; keep = set()
 for e in json.load(open(f'{b}/manifest.json')).values():
     keep.add(e['file']); keep.update(e.get('css', [])); keep.update(e.get('assets', []))
+keep |= {n + e for n in list(keep) for e in ('.br', '.gz')}  # ready-compressed copies
 for n in os.listdir(f'{b}/assets'):
     if f'assets/{n}' not in keep: os.remove(f'{b}/assets/{n}')
 PY

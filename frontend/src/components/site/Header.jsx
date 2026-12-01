@@ -117,7 +117,7 @@ function NavItem({ item, current, activeId, openId, setOpenId, scheduleClose, ca
 
     if (!hasChildren(item)) {
         return (
-            <li className="nt-nav-item" onMouseEnter={() => canHover() && setOpenId(null)}>
+            <li className="nt-nav-item" onMouseMove={() => canHover() && setOpenId(null)}>
                 <SmartLink className="nt-nav-link" href={item.url} newTab={item.newTab} aria-current={active ? 'page' : undefined}>
                     {item.label}
                 </SmartLink>
@@ -128,10 +128,10 @@ function NavItem({ item, current, activeId, openId, setOpenId, scheduleClose, ca
     return (
         <li
             className={`nt-nav-item ${mega ? 'nt-nav-item--mega' : ''}`}
-            onMouseEnter={() => {
+            onMouseMove={() => {
                 if (!canHover()) return;
                 cancelClose();
-                setOpenId(item.id, openId === null ? 90 : 0);
+                if (!open) setOpenId(item.id, openId === null ? 90 : 0);
             }}
             onMouseLeave={() => canHover() && scheduleClose()}
             onKeyDown={(e) => {
@@ -301,9 +301,13 @@ function Announcements({ items }) {
     );
 }
 
-function useHideOnScroll(headerRef, pinned) {
+// `reveal` shows the whole header (search, keyboard focus). `hold` keeps it exactly where it is while a menu
+// is open: sliding it then would move another menu under a pointer that has not moved.
+function useHideOnScroll(headerRef, reveal, hold) {
     const [hidden, setHidden] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const holdRef = useRef(hold);
+    holdRef.current = hold;
 
     useEffect(() => {
         let last = window.scrollY;
@@ -322,8 +326,11 @@ function useHideOnScroll(headerRef, pinned) {
                 const height = headerRef.current?.offsetHeight ?? 150;
                 setScrolled(y > 8);
                 if (y < height) setHidden(false);
-                else if (y > last + 6) setHidden(true);
-                else if (y < last - 6) setHidden(false);
+                else if (!holdRef.current) {
+                    if (y > last + 6) setHidden(true);
+                    else if (y < last - 6) setHidden(false);
+                }
+                // Track the position even while held, so the next scroll is judged from where the page really is.
                 last = y;
             });
         };
@@ -336,7 +343,11 @@ function useHideOnScroll(headerRef, pinned) {
         };
     }, [headerRef]);
 
-    return { hidden: hidden && !pinned, scrolled };
+    useEffect(() => {
+        if (reveal) setHidden(false);
+    }, [reveal]);
+
+    return { hidden: hidden && !reveal, scrolled };
 }
 
 export default function Header() {
@@ -350,22 +361,30 @@ export default function Header() {
     const [focusWithin, setFocusWithin] = useState(false);
     const headerRef = useRef(null);
     const searchRef = useRef(null);
-    const timers = useRef({ open: 0, close: 0 });
+    const timers = useRef({ open: 0, close: 0, pending: null });
 
     const cancelClose = useCallback(() => clearTimeout(timers.current.close), []);
     const setOpenId = useCallback((id, delay = 0) => {
-        clearTimeout(timers.current.open);
         clearTimeout(timers.current.close);
-        if (delay) timers.current.open = setTimeout(() => setOpenIdState(id), delay);
-        else setOpenIdState(id);
+        // Further pointer movement over the same item must not restart its opening delay.
+        if (delay && timers.current.pending === id) return;
+        clearTimeout(timers.current.open);
+        timers.current.pending = delay ? id : null;
+        if (delay) {
+            timers.current.open = setTimeout(() => {
+                timers.current.pending = null;
+                setOpenIdState(id);
+            }, delay);
+        } else setOpenIdState(id);
     }, []);
     const scheduleClose = useCallback(() => {
         clearTimeout(timers.current.open);
         clearTimeout(timers.current.close);
+        timers.current.pending = null;
         timers.current.close = setTimeout(() => setOpenIdState(null), 220);
     }, []);
 
-    const { hidden, scrolled } = useHideOnScroll(headerRef, openId !== null || searchOpen || focusWithin);
+    const { hidden, scrolled } = useHideOnScroll(headerRef, searchOpen || focusWithin, openId !== null);
     useStickyBars(headerRef, hidden);
 
     useEffect(() => {
@@ -391,6 +410,26 @@ export default function Header() {
         return () => {
             document.removeEventListener('keydown', onKey);
             document.removeEventListener('pointerdown', onDown);
+        };
+    }, [openId]);
+
+    // Tell the CSS where the mega panel starts, so it can stop at the bottom of the screen and scroll inside.
+    useEffect(() => {
+        if (openId === null) return undefined;
+        const measure = () => {
+            const header = headerRef.current;
+            const bar = header?.querySelector('.nt-mainbar');
+            if (bar) header.style.setProperty('--nt-panel-top', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
+        };
+        measure();
+        // Re-measure once the header has finished sliding back into view.
+        const settled = setTimeout(measure, 380);
+        window.addEventListener('resize', measure);
+        window.addEventListener('scroll', measure, { passive: true });
+        return () => {
+            clearTimeout(settled);
+            window.removeEventListener('resize', measure);
+            window.removeEventListener('scroll', measure);
         };
     }, [openId]);
 

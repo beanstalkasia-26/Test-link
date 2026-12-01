@@ -78,6 +78,7 @@
 
 .nt-impact-detail__sections {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
     gap: var(--nt-section-y);
     padding-block: var(--nt-section-y);

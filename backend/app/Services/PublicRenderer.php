@@ -152,7 +152,10 @@ class PublicRenderer
                 $match = $library->first(fn (Partner $p) => str_contains($plain($item['title'] ?? ''), $plain($p->name)));
                 if ($match) {
                     $item['logo'] ??= $match->logo?->toImage($match->name);
-                    $item['image'] ??= $match->image?->toImage($match->name);
+                    // A card with a logo shows the logo; the partner's photo only stands in when there is none.
+                    if (empty($item['logo'])) {
+                        $item['image'] ??= $match->image?->toImage($match->name);
+                    }
                 }
 
                 return $item;
@@ -272,7 +275,7 @@ class PublicRenderer
             $caseCategories = fn ($query) => $query->whereRaw('lower(name) like ?', ['%case stud%']);
             $caseStudy ? $related->whereHas('category', $caseCategories) : $related->whereDoesntHave('category', $caseCategories);
         }
-        $related = $related->latest('published_at')->limit(3)->get()->map(Presenters::postCard(...));
+        $related = $related->latest('published_at')->limit($post->type === 'blog' ? 6 : 3)->get()->map(Presenters::postCard(...));
         $sampleImages = [];
         if ($isStory && ($sampleBody || $related->count() < 3)) {
             $names = $sampleBody ? ['p028', 'p033', 'p050', 'p114', 'p120', 'p127', 'p136', 'p139'] : ['p139'];
@@ -470,6 +473,13 @@ class PublicRenderer
         }
 
         $first = $props['sections'][0] ?? null;
+
+        // A banner video shows its still picture first: that is the file to fetch early, not the banner image.
+        $slide = ($first['type'] ?? null) === 'home_hero' ? ($first['data']['slides'][0] ?? []) : [];
+        if (! empty($slide['video_url'])) {
+            return empty($slide['video_poster_url']) ? null : ['href' => $slide['video_poster_url']];
+        }
+
         $image = match (true) {
             ($first['type'] ?? null) === 'home_hero' => $first['data']['slides'][0]['image'] ?? null,
             ($first['type'] ?? null) === 'page_hero' => $first['data']['image'] ?? null,

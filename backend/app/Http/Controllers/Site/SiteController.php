@@ -232,7 +232,7 @@ class SiteController extends Controller
             ->when($search !== '', fn (Builder $q) => $q->where(fn (Builder $q) => $q->where('title', 'like', "%{$search}%")->orWhere('excerpt', 'like', "%{$search}%")))
             ->when(is_string($topic) && $topic !== '', fn (Builder $q) => $q->whereHas('category', fn (Builder $c) => $c->where('slug', $topic)))
             ->orderBy('published_at', $sort === 'oldest' ? 'asc' : 'desc')
-            ->paginate(9)->withQueryString()->through(Presenters::postCard(...));
+            ->paginate(6)->withQueryString()->through(Presenters::postCard(...));
 
         $featured = Post::query()->published()->with('image', 'category')->where('type', 'blog')->where('is_featured', true)
             ->latest('published_at')->limit(4)->get();

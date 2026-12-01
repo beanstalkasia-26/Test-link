@@ -1,0 +1,888 @@
+[
+ {
+  "group": "Smart Manufacturing",
+  "name": "Additive Manufacturing and Precision Engineering Lab",
+  "intro": [
+   "The Additive Manufacturing and Precision Engineering Lab turns digital concepts into physical reality. Offering the flexibility of 'social manufacturing', this lab gives you the freedom to transition seamlessly from virtual CAD environments to high-precision physical models."
+  ],
+  "features": [
+   "STPL - INFD 600 FDM Printer.",
+   "Ultimaker S5 FDM Printer.",
+   "Industrial-grade D4K Pro DLP 3D printer.",
+   "Meltio M-450 Metal 3D Printer (DED Technology).",
+   "Einscan HD Pro 3D Scanner.",
+   "CNC Milling Machines (Fanuc and Siemens Controllers).",
+   "CNC Lathe Machines (Fanuc and Siemens Controllers)."
+  ],
+  "why": [
+   {
+    "title": "Accelerated Prototyping",
+    "text": "Facilitates the swift construction of prototypes, allowing engineers to refine designs and evaluate functionality rapidly."
+   },
+   {
+    "title": "Tailored Mass Production",
+    "text": "Makes it cost-effective to manufacture custom components built for unique specifications without incurring extra expenses, a crucial advantage for sectors like healthcare (personalized prosthetics, dental appliances) and fashion."
+   },
+   {
+    "title": "Minimizing Material Waste",
+    "text": "Builds components layer by layer, consuming only the precise amount of material required for the final product."
+   },
+   {
+    "title": "Academic & Research Advancement",
+    "text": "Provides students with direct hands-on experience in rapid prototyping and modern production techniques, helping them understand their capabilities and constraints."
+   },
+   {
+    "title": "Eco-friendly Manufacturing",
+    "text": "Incorporating recycled input materials helps lessen overall environmental impact."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "Hydraulic Lab",
+  "intro": [
+   "Developed in collaboration with Festo, the Hydraulic Lab provides state-of-the-art training across ten dedicated workstations. You will master hydraulic actuators, fluid power measurement, filtration, and system design optimization using professional hardware and simulation software."
+  ],
+  "features": [
+   "10 Festo Hydraulic & Electro-Hydraulic Workstations.",
+   "Industrial Hydraulic Actuators and Valves.",
+   "Hydraulic Power Units and Accumulators.",
+   "Programmable Logic Controllers (PLCs).",
+   "FluidSIM 6 Simulation Software."
+  ],
+  "why": [
+   {
+    "title": "Efficient Automation",
+    "text": "Mastering hydraulic systems is crucial for developing efficient, reliable, and precise automated solutions across various industries."
+   },
+   {
+    "title": "Comprehensive Skillset",
+    "text": "By understanding fundamental principles, exploring components, and integrating control technologies, you effectively harness the power of hydraulics."
+   },
+   {
+    "title": "System Optimization",
+    "text": "Practical experience and simulation tools enable the design and implementation of sophisticated systems, ensuring their optimal performance and reliability in real-world applications."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "Pneumatic Lab",
+  "intro": [
+   "Powered by Festo, the Pneumatic Lab equips you with hands-on expertise in compressed air automation. Across ten specialized workstations, you will design and optimize pneumatic circuits for stamping, forming, material handling, and automated assembly lines."
+  ],
+  "features": [
+   "10 Festo pneumatics and electro-pneumatics workstations.",
+   "Industrial Air Preparation Units, Valves, and Actuators.",
+   "Siemens Programmable Logic Controllers (PLCs).",
+   "FluidSIM 6 Circuit Design & Simulation Software."
+  ],
+  "why": [
+   {
+    "title": "Industrial Impact",
+    "text": "Pneumatic systems serve as the backbone of countless industries, driving essential productivity, reliability, and innovation across manufacturing floors."
+   },
+   {
+    "title": "Practical Skill Development",
+    "text": "The lab empowers students with the necessary skills to design, implement, and optimize pneumatic systems for diverse industrial applications."
+   },
+   {
+    "title": "Real-World Problem Solving",
+    "text": "Through immersive projects and collaborations, students are prepared to tackle real-world challenges and develop robust automation solutions."
+   },
+   {
+    "title": "Technical Proficiency",
+    "text": "Hands-on experience with Festo pneumatic systems provides deep expertise in developing industry-grade pneumatic circuits."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "Industrial Automation Lab",
+  "intro": [
+   "Partnering with Schneider Electric, the Industrial Automation Lab immerses you in cutting-edge Industry 4.0 technologies. From IIoT benchtop kits and Lexium Cobots to EcoStruxure XR operator advisors and industrial cybersecurity, you will master connected manufacturing environments."
+  ],
+  "features": [
+   "IIoT Benchtop Kits with Wireless Measurement Sensors.",
+   "Schneider Lexium Collaborative Robots (Cobots).",
+   "EcoStruxure® XR Operator Advisor (AR/VR/MR Platform).",
+   "Advanced Motion Control Workstations (SoMove Software).",
+   "Industrial Firewalls and Cybersecurity Simulation Tools."
+  ],
+  "why": [
+   {
+    "title": "Immersive Experience",
+    "text": "Provides hands-on exposure to IIoT, Cobots, motion control, cybersecurity, and extended reality, showcasing how these technologies transform industrial environments."
+   },
+   {
+    "title": "Enhanced Application",
+    "text": "Demonstrates practical use cases for improving efficiency, safety, and innovation in modern manufacturing."
+   },
+   {
+    "title": "Future Readiness",
+    "text": "Offers critical insights into the potential of automation, underscoring its pivotal role in future industrial operations."
+   },
+   {
+    "title": "Operational Optimization",
+    "text": "Equips students with the mastery of IIoT, cobots, and cybersecurity needed to secure and optimize next-generation industrial systems."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "PLC and SCADA Systems Lab",
+  "intro": [
+   "Equipped by Schneider Electric, this lab provides an immersive environment bridging theoretical PLC programming with real-world industrial control. You will design HMI screens, program control logic, and command virtual plant operations via Ethernet and Modbus protocols."
+  ],
+  "features": [
+   "PLC Submodule Kits (Bottle Filling, Conveyor, Elevator, Traffic Control, etc.).",
+   "SCADA Monitoring and Control Workstations.",
+   "Human-Machine Interface (HMI) Touch Screens.",
+   "Variable Frequency Drives (VFDs) for AC/DC Motor Control.",
+   "Ethernet and Modbus communication modules."
+  ],
+  "why": [
+   {
+    "title": "Digital Nervous System",
+    "text": "PLC and SCADA systems serve as the digital nervous system of industrial plants, enabling precise control and monitoring of manufacturing processes."
+   },
+   {
+    "title": "Technical Proficiency",
+    "text": "Students master industrial programming, data collection, and motor control, gaining essential skills for managing complex control logic."
+   },
+   {
+    "title": "Career Impact",
+    "text": "This hands-on experience bridging theoretical knowledge with real-world applications prepares students for immediate, meaningful contributions in automation engineering careers."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "Cyber-Physical System (CPS) Lab",
+  "intro": [
+   "Powered by Festo, the Cyber-Physical System Lab intertwines physical machinery with advanced software control. Featuring fixed automation lines for bulk production and modular systems for flexible batch manufacturing, you will manage complete automated lifecycles."
+  ],
+  "features": [
+   "Festo CPS-410 (10-Station Fixed Automation Line for Bulk Production).",
+   "Festo MPS-404-1R (4-Station Modular Production System for Batch Production).",
+   "Integrated Laser Sensors, Drilling Units, and Pressing Stations.",
+   "Automated Sorting, Labeling, and Quality Inspection Modules."
+  ],
+  "why": [
+   {
+    "title": "Cyber-Physical Integration",
+    "text": "Vital for the Industry 4.0 revolution, emphasizing the seamless intertwining of physical machinery with advanced software control."
+   },
+   {
+    "title": "Operational Mastery",
+    "text": "Provides hands-on experience in managing automated sorting, assembly, and quality verification processes."
+   },
+   {
+    "title": "Digital Transformation",
+    "text": "Empowers students to drive transformations in digital manufacturing by managing complete automated lifecycles."
+   }
+  ]
+ },
+ {
+  "group": "Smart Manufacturing",
+  "name": "CAD Lab",
+  "intro": [
+   "The CAD Lab is equipped with high-performance workstations running industry-leading software, empowering you to move beyond basic drafting into turning intricate mechanical designs and complex simulations into reality."
+  ],
+  "features": [
+   "SolidWorks & Autodesk Inventor.",
+   "AutoCAD & Fusion 360.",
+   "Ansys Simulation Suite.",
+   "MATLAB & OriginPro.",
+   "CIROS & TIA Portal."
+  ],
+  "why": [
+   {
+    "title": "Engineering Foundation",
+    "text": "Serves as the starting point of all engineering innovation, enabling users to move beyond basic drafting into complex design."
+   },
+   {
+    "title": "Technical Proficiency",
+    "text": "Enables mastery of 3D visualization, structural analysis, and digital prototyping using industry-standard software."
+   },
+   {
+    "title": "Industry Readiness",
+    "text": "Builds the foundational skills required for modern product design and manufacturing, bridging the gap between concepts and reality."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Green Technology Park (Living Lab)",
+  "intro": [
+   "The Green Technology Park is a first-of-its-kind living laboratory engineered to provide hands-on immersion in integrated renewable energy systems. This facility features solar photovoltaics, hybrid configurations, green hydrogen production, advanced energy storage, and SCADA-enabled monitoring within a unified operational ecosystem.",
+   "Rather than studying isolated components, learners engineer a fully functioning power grid utilizing green technology, enhancing its performance through real-time evaluation and system optimization, forming a blueprint that can be scaled in the global energy sector."
+  ],
+  "features": [
+   "100 kWp On-Grid Solar PV System",
+   "100 kWp Hybrid Solar System (Bifacial Modules)",
+   "100 kWp Hybrid Solar System (Monofacial Modules)",
+   "100 kW Hybrid Inverters",
+   "Green Hydrogen Microgrid",
+   "Electrolyzer System",
+   "Hydrogen Storage System",
+   "Hydrogen Fuel Cells",
+   "Battery Energy Storage System",
+   "SCADA-based Monitoring and Control Platform"
+  ],
+  "why": [
+   {
+    "title": "Hands-On Proving Ground",
+    "text": "Provides a hands-on proving ground for mastering solar generation, hydrogen utilization, storage dynamics, and digital grid synchronization."
+   },
+   {
+    "title": "Career Advancement in Clean Energy",
+    "text": "Prepares graduates for direct entry into high-impact roles across renewable energy enterprises, top-tier utilities, EPC firms, and smart grid initiatives."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Wastewater Recycling and Resource Recovery Technology Lab (Living Lab)",
+  "intro": [
+   "The Wastewater Recycling and Resource Recovery Technology Lab redefines urban and industrial resilience. Dedicated to circular resource utilization, this living facility deploys advanced treatment architecture to transform waste liability into valuable resources.",
+   "Students operate, monitor, and optimize biological treatment units, membrane systems, and waste-to-energy pathways. By bridging academic inquiry with municipal-scale industrial practices, students gain strong proficiency in modern environmental engineering."
+  ],
+  "features": [
+   "50 KLD (kiloliters per day) MBR-based STP",
+   "50 KLD Constructed Wetland STP",
+   "50 KLD Johkasou Treatment System",
+   "Portable Bioreactors",
+   "Waste Plastic-to-Fuel Demonstration Unit",
+   "Carbon Sequestration Experimental Facility",
+   "Resource Recovery Technology Park"
+  ],
+  "why": [
+   {
+    "title": "Process Optimization and Water Security",
+    "text": "Enables students to master process design, membrane filtration, and resource valorization to address critical water security challenges."
+   },
+   {
+    "title": "Infrastructure and Environmental Leadership",
+    "text": "Positions graduates for key roles in water utilities, municipal infrastructure planning, environmental consulting, and industrial sustainability engineering."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Sustainable Energy Lab (Experiential Learning Lab)",
+  "intro": [
+   "The Sustainable Energy Lab delivers targeted and performance-oriented training at the intersection of energy efficiency and smart infrastructure. Integrating solar production, EV charging infrastructure, and IoT-driven analytics, this environment simulates the most demanding commercial and industrial power applications.",
+   "Students run rigorous energy audits, evaluate real-world power quality, and optimize efficiency across complex electrical architectures."
+  ],
+  "features": [
+   "Hybrid Solar Home System",
+   "Solar AC Microgrid",
+   "Solar Water Pumping Bench",
+   "AC EV Charging Station (22 kW)",
+   "DC Fast EV Charger (120 kW)",
+   "Magnetic Protection Module",
+   "Thermal Relay Module",
+   "Anti-Harmonic Filter"
+  ],
+  "why": [
+   {
+    "title": "Demand-Side Management and Smart Infrastructure",
+    "text": "Builds essential expertise in demand-side management and smart infrastructure necessary for modern electrical grids."
+   },
+   {
+    "title": "Smart Urban Planning Leadership",
+    "text": "Prepares learners to lead projects in smart urban planning, renewable development, and commercial energy optimization."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Wind Energy Lab (Experiential Learning Lab)",
+  "intro": [
+   "NAMTECH’s Wind Energy Lab provides uncompromised practical insight into large-scale wind power generation, hybrid renewable energy systems, and turbine mechanics.",
+   "Utilizing professional-grade training systems, future engineers dissect wind resource assessment, dynamic turbine control, and power conversion efficiencies and use that data to understand and implement improvements in energy efficiency."
+  ],
+  "features": [
+   "Wind Turbine Generator and Controller",
+   "Four-Quadrant Dynamometer",
+   "Power Supply System",
+   "Lead Acid Battery Pack",
+   "Power Inverter",
+   "Variable Resistive Load"
+  ],
+  "why": [
+   {
+    "title": "Clean Electricity and Wind Generation",
+    "text": "Supports the global transition to clean electricity by building proficiency in wind power generation."
+   },
+   {
+    "title": "Turbine Mechanics and Microgrid Integration",
+    "text": "Equips graduates with hands-on skills in turbine operation and microgrid integration for careers in renewable project engineering and power systems design."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Solar Lab (Experiential Learning Lab)",
+  "intro": [
+   "The Solar Lab empowers students to architect, commission, and evaluate utility-grade and distributed photovoltaic arrays. From MPPT tracking algorithms to grid-tied inverter logic, learners command the complete lifecycle of solar energy production."
+  ],
+  "features": [
+   "PV Modules",
+   "Solar Charge Controller",
+   "Power Inverter",
+   "Lead Acid Battery Pack",
+   "MPPT System",
+   "Resistive Load Bank"
+  ],
+  "why": [
+   {
+    "title": "Precision Solar Engineering",
+    "text": "The lab develops precision engineering capabilities in students required for the execution and scaling of solar technologies."
+   },
+   {
+    "title": "Solar Project Lifecycle Mastery",
+    "text": "Imparts technical mastery in installation, performance analytics, and grid integration for careers in solar EPC, independent power development, and system commissioning."
+   },
+   {
+    "title": "Deep Hands-On Expertise",
+    "text": "Students gain hands-on skills in solar system design, installation, performance analysis, battery integration, and grid connectivity"
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "360° Hydrogen Lab (Experiential Learning Lab)",
+  "intro": [
+   "The 360° Hydrogen Lab provides comprehensive practical exposure to the complete green hydrogen value chain. From renewable electrolysis and compression to advanced fuel cell deployment, this facility equips students with practical skills aligned with India's National Green Hydrogen Mission."
+  ],
+  "features": [
+   "PEM Fuel Cell",
+   "AEM Electrolyzer",
+   "Hydrogen Storage Cylinders",
+   "Lithium-ion Battery",
+   "Solar PV System",
+   "MPPT Controller",
+   "Power Electronics",
+   "Gas Analyzer",
+   "Hydrogen Compressor"
+  ],
+  "why": [
+   {
+    "title": "Industrial Decarbonization via Hydrogen",
+    "text": "A dedicated hydrogen lab helps address heavy industrial decarbonization through practical applications of green hydrogen technologies."
+   },
+   {
+    "title": "End-to-End Hydrogen Expertise",
+    "text": "Provides end-to-end expertise in hydrogen production, storage, safety protocols, fuel cell systems, and power electronics aligned with global clean energy mandates."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "ESG Software Lab (Experiential Learning Lab)",
+  "intro": [
+   "The ESG Software Lab is a high-performance digital learning ecosystem dedicated to sustainability analytics. Here, learners leverage elite enterprise software platforms used globally to track carbon footprints, conduct environmental impact assessments, and enforce corporate ESG compliance."
+  ],
+  "features": [
+   "SimaPro",
+   "PVSOL",
+   "IBM Envizi",
+   "SAP Sustainability Control Tower",
+   "Homer Grid",
+   "Aspen Suite",
+   "Energy Elephant",
+   "Autodesk Revit",
+   "ENVI-met",
+   "VISUM",
+   "Effivity"
+  ],
+  "why": [
+   {
+    "title": "Data-Driven Corporate Governance",
+    "text": "Aligns technical skills with corporate demand for data-driven accountability and sustainability governance."
+   },
+   {
+    "title": "Global ESG Framework Compliance",
+    "text": "Develops proficiency in life cycle assessment and digital modeling across major frameworks such as GRI, SASB, and BRSR for global ESG compliance leadership."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Water Management Lab (Experiential Learning Lab)",
+  "intro": [
+   "The Water Management Lab provides live industry training in water purification, membrane filtration, and automated process engineering. Students manage the complete water treatment life cycle, from intake to distribution, using modular industrial-scale process stations."
+  ],
+  "features": [
+   "Water Storage Station",
+   "Distribution Station",
+   "Wastewater Treatment Station",
+   "Membrane Filtration Unit",
+   "Solid Filtration Unit",
+   "Mixing Reactor",
+   "Process Reactor",
+   "Bottling Station"
+  ],
+  "why": [
+   {
+    "title": "Clean Water Infrastructure Management",
+    "text": "Builds operational competence necessary to manage modern clean water infrastructure."
+   },
+   {
+    "title": "Process Engineering Expertise",
+    "text": "Imparts technical skills needed to oversee municipal water utilities, industrial processing plants, and advanced environmental systems."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Sustainable Urban Infrastructure Lab (Experiential Learning Lab)",
+  "intro": [
+   "The Sustainable Urban Infrastructure Lab focuses on urban climate resilience, environmental monitoring, and sustainable city planning. Students use cutting-edge field instruments to study urban heat islands, air quality, microclimate, thermal comfort, and energy-efficient urban design."
+  ],
+  "features": [
+   "Thermal Imaging Camera",
+   "Digital Plant Canopy Imager",
+   "Lux Meter",
+   "Air Temperature and Humidity Sensors",
+   "Wind Speed Sensor",
+   "Handheld Air Quality Monitor",
+   "Infrared Thermometer",
+   "Anemometer"
+  ],
+  "why": [
+   {
+    "title": "Climate-Resilient Urban Infrastructure",
+    "text": "The lab allows students to learn precise environmental monitoring capabilities that are essential for building climate-resilient urban environments."
+   },
+   {
+    "title": "Smart City Environmental Analytics",
+    "text": "The lab fosters specialized expertise in thermal analysis and air quality evaluation to drive innovations in smart city design and urban climate adaptation."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "Smart Factory Lab (Experiential Learning Lab)",
+  "intro": [
+   "The Smart Factory Lab replicates a modern Industry 4.0 manufacturing environment, bridging traditional production methods with intelligent automation. Students gain hands-on expertise in digital manufacturing, CNC machining, robotics, machine vision, and automated system programming, preparing them to integrate robotic assembly cells and oversee high-precision, machine-vision inspection systems."
+  ],
+  "features": [
+   "CNC Milling Machine",
+   "CNC Turning Machine",
+   "6-Axis Industrial Robot",
+   "Vision Inspection Station"
+  ],
+  "why": [
+   {
+    "title": "Industry 4.0 Digital Fluency",
+    "text": "Meets industry demand for digital fluency and automated system management in modern production environments."
+   },
+   {
+    "title": "Robotics and Automation Engineering",
+    "text": "Prepares learners in CNC programming and robotic automation for high-value engineering roles in smart factories and automated sectors."
+   }
+  ]
+ },
+ {
+  "group": "Sustainability & Energy",
+  "name": "EV Lab (Experiential Learning Lab)",
+  "intro": [
+   "The EV Lab provides comprehensive, hands-on learning in electric vehicle technologies, drivetrain design, battery systems, power electronics, and performance evaluation. By working with real vehicle platforms, dynamometers, and advanced simulation tools, students gain deep exposure to electric vehicle architecture and battery management systems, preparing them to command the future of green transportation."
+  ],
+  "features": [
+   "Real Electric Vehicle Platform",
+   "45 kW Electric Motor",
+   "2WD Dynamometer (130 km/h)",
+   "High-Power Electric Drive Test Bench",
+   "Battery Testing System",
+   "Battery Management System (BMS)",
+   "EV Design and Simulation Software",
+   "Inverters and DC–DC Converters"
+  ],
+  "why": [
+   {
+    "title": "Electric Mobility and Powertrain R&D",
+    "text": "Addresses the rapid scaling of electric mobility across global transportation sectors."
+   },
+   {
+    "title": "Automotive R&D Mastery",
+    "text": "Provides hands-on mastery of drivetrain optimization, BMS testing, and power electronics for leadership roles in automotive R&D and EV manufacturing."
+   }
+  ]
+ },
+ {
+  "group": "Robotics",
+  "name": "Industrial Robotics Lab",
+  "intro": [
+   "Equipped with Mitsubishi and FANUC robots, the lab enables students to explore industrial robotic applications across the manufacturing process."
+  ],
+  "features": [
+   "Industrial Robots",
+   "Robotic Welding Cell",
+   "Automated Material Handling System",
+   "Human–Robot Collaborative Assembly",
+   "AMR-Assisted Assembly Cell",
+   "Seven-Axis Robotic Assembly Cell",
+   "SCARA Robot and Nut Runner",
+   "Robotic Deburring, Polishing and Engraving",
+   "AI-Based Inspection System"
+  ],
+  "why": [
+   {
+    "title": "",
+    "text": "Industrial robotics plays a critical role in improving manufacturing productivity, precision, and consistency. This lab helps students understand how robots support different stages of the manufacturing process and how these systems work together on an industrial shop floor."
+   },
+   {
+    "title": "Industry-Relevant Skills",
+    "text": "Develop competencies in robotic welding, material handling, assembly, and surface finishing."
+   },
+   {
+    "title": "Automation Integration",
+    "text": "Understand integrated robotic manufacturing systems."
+   },
+   {
+    "title": "Human–Robot Collaboration",
+    "text": "Explore collaborative production environments."
+   },
+   {
+    "title": "Problem-Solving and Innovation",
+    "text": "Develop proof-of-concept solutions for industrial challenges."
+   },
+   {
+    "title": "Career Readiness",
+    "text": "Build skills relevant to industrial robotics and smart manufacturing."
+   }
+  ]
+ },
+ {
+  "group": "Robotics",
+  "name": "Warehouse Automation Lab",
+  "intro": [
+   "Developed with support from Addverb, the Warehouse Automation Lab introduces students to technologies transforming modern warehousing and intralogistics. The lab brings together mobile robots, robotic sortation systems, shuttle-based storage, collaborative robots, and conveyor infrastructure."
+  ],
+  "features": [
+   "SortIE – Vertical Sortation Robot",
+   "Zippy – Mobile Robotic Sorter",
+   "Dynamo – Autonomous Mobile Robot",
+   "Quadron – Carton Shuttle System",
+   "Syncro – Collaborative Robot",
+   "Trakr – Quadruped Robot",
+   "Conveyor Station",
+   "Automated Storage and Retrieval Systems (AS/RS)"
+  ],
+  "why": [
+   {
+    "title": "",
+    "text": "As warehouses evolve toward intelligent and automated operations, engineers need to understand how robotics and material-handling systems work together. The lab provides exposure to these technologies and helps students explore integrated warehouse workflows."
+   },
+   {
+    "title": "Industry-Relevant Skills",
+    "text": "Gain exposure to robotic platforms and material-handling technologies."
+   },
+   {
+    "title": "System Integration",
+    "text": "Understand how mobile robots, manipulators, and conveyors work together."
+   },
+   {
+    "title": "Experiential Project Development",
+    "text": "Explore projects involving transportation, sorting, navigation, and robotic manipulation."
+   },
+   {
+    "title": "Industry–Academia Collaboration",
+    "text": "Learn through technologies and systems developed with Addverb."
+   },
+   {
+    "title": "Career Readiness",
+    "text": "Build competencies relevant to robotics, intralogistics, and warehouse automation."
+   }
+  ]
+ },
+ {
+  "group": "Robotics",
+  "name": "Robot Design and Development Lab",
+  "intro": [
+   "Developed with support from ABB, the Robot Design and Development Lab focuses on collaborative robotics and flexible automation. Equipped with ten ABB collaborative robot workstations, the lab gives students opportunities to program, configure, and test robotic applications."
+  ],
+  "features": [
+   "10 ABB Collaborative Robots",
+   "Mobile Cobot Workstations",
+   "Robot Teach Pendants",
+   "Robot Programming Interface",
+   "Electric Grippers and End-of-Arm Tooling",
+   "Work Plates and Part-Presentation Fixtures",
+   "Interactive Display",
+   "Collaborative Learning Space"
+  ],
+  "why": [
+   {
+    "title": "",
+    "text": "Collaborative robots are enabling more flexible forms of automation across manufacturing, logistics, and research environments. This lab allows students to move beyond operating robots to designing applications, programming movements, and developing robotic workflows."
+   },
+   {
+    "title": "Industry-Relevant Skills",
+    "text": "Gain practical experience with ABB cobots and robot programming."
+   },
+   {
+    "title": "Robot Design Thinking",
+    "text": "Learn to select grippers, design fixtures, and plan robot movements."
+   },
+   {
+    "title": "Safe Human–Robot Collaboration",
+    "text": "Understand how robots operate alongside people."
+   },
+   {
+    "title": "Experiential Project Development",
+    "text": "Develop applications involving pick-and-place, sorting, stacking, and workcell automation."
+   },
+   {
+    "title": "Career Readiness",
+    "text": "Build competencies relevant to robotics, automation, and system integration."
+   }
+  ]
+ },
+ {
+  "group": "Robotics",
+  "name": "Robot System Engineering Lab",
+  "intro": [
+   "The Robot System Engineering Lab is a multidisciplinary facility where students design, build, program, and test robotic and drone systems. Bringing together embedded electronics, mechanical prototyping, sensors, actuators, and control engineering, the lab enables students to understand how individual components work together to create functional robotic systems."
+  ],
+  "features": [
+   "Arduino, ESP32, STM32, PIC and Raspberry Pi Platforms",
+   "IMU, Ultrasonic, LiDAR and Camera Sensors",
+   "Motors, Servos, Stepper Motors and ESCs",
+   "Bambu Lab H2D and P1S 3D Printers",
+   "ADUZA INVERTA-8 Parallel Robot Training Cell",
+   "6-RSS Parallel Robot Prototype",
+   "Six Camera-Equipped Quadrotor UAVs",
+   "Pixhawk 6 Mini Flight Controllers",
+   "Fixed-Wing Drone Platforms",
+   "Electronics Assembly and Testing Workstations"
+  ],
+  "why": [
+   {
+    "title": "",
+    "text": "Developing a functional robot requires an understanding of how mechanics, electronics, programming, and control systems interact. The lab gives students opportunities to work with real hardware, integrate different subsystems, and refine their designs through testing and experimentation."
+   },
+   {
+    "title": "System Integration Skills",
+    "text": "Learn to combine controllers, sensors, actuators, and mechanical components."
+   },
+   {
+    "title": "Practical Embedded Engineering",
+    "text": "Develop skills in hardware interfacing and embedded programming."
+   },
+   {
+    "title": "Control, Guidance, and Navigation",
+    "text": "Apply engineering concepts to robotic motion and UAV navigation."
+   },
+   {
+    "title": "Experiential Project Development",
+    "text": "Build and test prototypes using robotics platforms and 3D printing facilities."
+   },
+   {
+    "title": "Engineering Design Thinking",
+    "text": "Test ideas, troubleshoot challenges, and improve designs."
+   },
+   {
+    "title": "Career Readiness",
+    "text": "Develop competencies relevant to robotics, embedded systems, UAV development, and automation."
+   }
+  ]
+ },
+ {
+  "group": "Manufacturing Design & AI",
+  "name": "Fabrication & Characterization Laboratory",
+  "intro": [
+   "The Fabrication & Characterization Laboratory offers hands-on experience in semiconductor device manufacturing, from wafer fabrication and thin-film deposition to lithography and device testing. Students learn to fabricate, analyze, and optimize semiconductor devices using specialized equipment and industry-relevant processes."
+  ],
+  "features": [
+   "Thin-Film Deposition System (Sputtering).",
+   "Chemical Vapor Deposition (CVD) for Doping.",
+   "Plasma Cleaner and Asher for Surface Preparation and Etching.",
+   "Spin Coater and Precision Hot Plate.",
+   "Direct Laser Writer for Mask-Free Lithography.",
+   "High-End Microscope and Probe Station.",
+   "Source-Measure Unit for Electrical Characterization.",
+   "Fume Hoods for Cleaning and Etching.",
+   "Dedicated Utility Infrastructure: Nitrogen Plant, DI Water Plant, Gas Manifold, Chiller, and Compressed Dry Air Systems."
+  ],
+  "why": [
+   {
+    "title": "End-to-End Fabrication",
+    "text": "Provides practical exposure to wafer-level semiconductor fabrication, from deposition and lithography to device characterization."
+   },
+   {
+    "title": "Process Optimization",
+    "text": "Helps students understand material properties, process parameters, and device performance through experimentation."
+   },
+   {
+    "title": "Industry-Relevant Skills",
+    "text": "Develops competencies in semiconductor process development, electrical and optical testing, and failure analysis."
+   },
+   {
+    "title": "Utility Engineering",
+    "text": "Introduces the critical infrastructure and contamination-control systems essential to semiconductor manufacturing."
+   }
+  ]
+ },
+ {
+  "group": "Manufacturing Design & AI",
+  "name": "ATMP Laboratory (Assembly, Testing, Marking & Packaging)",
+  "intro": [
+   "The ATMP Laboratory provides hands-on exposure to the critical back-end processes of semiconductor manufacturing, where chips are assembled, interconnected, tested, and packaged. Students work with advanced packaging and testing technologies to understand the journey from fabricated wafers to functional semiconductor devices."
+  ],
+  "features": [
+   "12-inch-Capable Wafer Dicing System.",
+   "Die Attach System.",
+   "Manual Wire Bonder.",
+   "Accelerated Thermal Chamber.",
+   "Functional and Parametric Testing Bench.",
+   "Drona Analog, Digital, and Mixed-Signal Testing Kits.",
+   "Note: Micron-donated equipment transfer is in process."
+  ],
+  "why": [
+   {
+    "title": "Advanced Packaging",
+    "text": "Provides practical exposure to wafer singulation, die attachment, and wire bonding."
+   },
+   {
+    "title": "Testing & Reliability",
+    "text": "Introduces semiconductor testing, accelerated ageing, and device reliability assessment."
+   },
+   {
+    "title": "Industry-Relevant Skills",
+    "text": "Builds competencies in chip-on-substrate and chip-on-board assembly and interconnection."
+   },
+   {
+    "title": "End-to-End Understanding",
+    "text": "Connects wafer fabrication with final chip packaging, testing, and product integration."
+   }
+  ]
+ },
+ {
+  "group": "Manufacturing Design & AI",
+  "name": "Allied Systems Laboratory",
+  "intro": [
+   "The Allied Systems Laboratory extends semiconductor learning into electronics assembly, vacuum-based processes, and supporting manufacturing technologies. Students gain practical experience in equipment integration, electronics troubleshooting, and specialized engineering applications."
+  ],
+  "features": [
+   "Thermal Evaporation Deposition System.",
+   "Vacuum Systems and Accessories.",
+   "BGA Rework Station.",
+   "Electronic Workbench.",
+   "Solar Experimentation Kit.",
+   "ESD-Protected Workstations for Sensitive Electronic Devices."
+  ],
+  "why": [
+   {
+    "title": "Electronics Integration",
+    "text": "Develops practical skills in electronics assembly, debugging, and board-level rework."
+   },
+   {
+    "title": "Specialized Processes",
+    "text": "Introduces vacuum-based deposition and supporting manufacturing technologies."
+   },
+   {
+    "title": "Applied Learning",
+    "text": "Provides exposure to photovoltaic studies and solar module assembly."
+   },
+   {
+    "title": "Technical Proficiency",
+    "text": "Strengthens capabilities in troubleshooting, system integration, and handling sensitive electronic components."
+   }
+  ]
+ },
+ {
+  "group": "Manufacturing Design & AI",
+  "name": "CAD Laboratory – Design & Simulation",
+  "intro": [
+   "The CAD & Simulation Laboratory enables students to digitally design, simulate, and optimize semiconductor devices, packages, and systems before fabrication. Through advanced engineering software, students explore device performance, thermal management, reliability, and manufacturing optimization."
+  ],
+  "features": [
+   "Mechanical Design: SolidWorks.",
+   "Multiphysics Simulation: ANSYS Workbench.",
+   "Thermal Analysis: ANSYS Icepak.",
+   "PCB Reliability Analysis: ANSYS Sherlock.",
+   "Statistical Process Control & Design of Experiments: JMP.",
+   "Solar Cell Device Simulation: SCAPS-1D.",
+   "Advanced Simulation Tools: ACE+ and MolFlow+.",
+   "Programming & Automation: Python, MATLAB, Google AI Tools, and TIA Portal."
+  ],
+  "why": [
+   {
+    "title": "Digital Design & Simulation",
+    "text": "Enables students to model and simulate semiconductor devices and systems before physical fabrication."
+   },
+   {
+    "title": "Thermal & Reliability Analysis",
+    "text": "Develops skills in package thermal management, multiphysics simulation, and PCB reliability assessment."
+   },
+   {
+    "title": "Process Optimization",
+    "text": "Introduces statistical analysis and design of experiments for improving manufacturing processes."
+   },
+   {
+    "title": "Computational Engineering",
+    "text": "Builds proficiency in industry-standard tools used in semiconductor design, simulation, and engineering analysis."
+   }
+  ]
+ },
+ {
+  "group": "Data Analytics & AI",
+  "name": "NAMTECH Data Analytics and AI Lab",
+  "intro": [
+   "The NAMTECH Data Analytics and AI Lab is a professional-grade computing environment built specifically for GPU-intensive AI tasks. Featuring professional NVIDIA GPUs based on the Ada architecture with dedicated Tensor Core acceleration, large pools of high-speed VRAM, and substantial system memory available on every node, it manages the full arc of modern intelligence engineering.",
+   "Rather than relying on constrained cloud resources, you will train models from scratch, fine-tune massive open-weight language models, execute real-time computer vision pipelines, and deploy production-ready multimodal systems. The lab offers flexible resource allocation that’s capable of running concurrent experimental workloads side-by-side or pooling resources into a single distributed cluster for large-scale training."
+  ],
+  "features": [
+   "Professional NVIDIA -Grade AI Compute",
+   "Large GPU Memory Capacity (VRAM)",
+   "Robust CPU & System Memory"
+  ],
+  "why": [
+   {
+    "title": "Academic-to-Enterprise Bridge",
+    "text": "By integrating advanced industrial software, machine learning, deep learning, MLOps, and real-world datasets into the curriculum, we ensure students transition seamlessly from theoretical machine learning to production-ready enterprise environments."
+   },
+   {
+    "title": "Applied Industrial Problem Solving",
+    "text": "Our curriculum focuses on high-stakes, real-world challenges, ranging from predictive maintenance and defect detection in manufacturing to enterprise-grade LLM fine-tuning."
+   },
+   {
+    "title": "Workforce Readiness",
+    "text": "Graduates leave NAMTECH with deep technical fluency in modern AI and data engineering, positioning them as 'Day-Zero' professionals ready to solve complex business problems from day one of employment."
+   }
+  ]
+ },
+ {
+  "group": "Automotive Engineering",
+  "name": "Experience Center",
+  "intro": [
+   "The Experience Center serves as a living testament to the evolution of industry, showcasing the transition from the mechanized world of Industry 1.0 to the digital frontier of Industry 4.0.",
+   "Witness the genesis of mechanization with our working miniature handloom, then leap into the digital era with our exploded Mini Cooper S (2016) integrated with cutting-edge augmented reality (AR). This center bridges tradition and technology to offer an immersive gateway into modern engineering."
+  ],
+  "features": [
+   "Miniature Working Handloom.",
+   "Disassembled Mini Cooper S (2016) Model.",
+   "Cutting-edge augmented reality (AR) integration platform.",
+   "Interactive Multimedia Display Terminals."
+  ],
+  "why": [
+   {
+    "title": "Historical Context",
+    "text": "Understanding industrial evolution highlights the innovations shaping modern manufacturing, showing a comprehensive transition from Industry 1.0 to Industry 4.0."
+   },
+   {
+    "title": "Educational Value",
+    "text": "The Experience Center is an educational platform using immersive, interactive exhibits to foster appreciation for technological tradition and innovation."
+   },
+   {
+    "title": "Gateway to Excellence",
+    "text": "It offers prospective students a glimpse of future opportunities, inspiring them through hands-on experience with technology and tradition."
+   }
+  ]
+ }
+]

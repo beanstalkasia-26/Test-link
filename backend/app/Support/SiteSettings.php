@@ -22,6 +22,8 @@ class SiteSettings
                 ['name' => 'number', 'type' => 'text', 'label' => 'Number', 'max' => 30, 'required' => true],
             ]],
             ['name' => 'email', 'type' => 'email', 'label' => 'Public email', 'group' => 'Contact'],
+            ['name' => 'registered_office', 'type' => 'textarea', 'label' => 'Registered office', 'max' => 400, 'group' => 'Contact'],
+            ['name' => 'cin', 'type' => 'text', 'label' => 'Corporate Identity Number (CIN)', 'max' => 40, 'group' => 'Contact'],
             ['name' => 'map_url', 'type' => 'url', 'label' => 'Map link', 'group' => 'Contact'],
             ['name' => 'call_url', 'type' => 'url', 'label' => 'Floating "contact us" button link', 'group' => 'Contact', 'help' => 'e.g. tel:+917923277000 or /contact'],
 
@@ -118,7 +120,7 @@ class SiteSettings
     public static function public(): array
     {
         $values = self::values();
-        $only = ['site_name', 'site_tagline', 'virtual_tour_url', 'address_title', 'address', 'phones', 'email', 'map_url', 'call_url',
+        $only = ['site_name', 'site_tagline', 'virtual_tour_url', 'address_title', 'address', 'phones', 'email', 'registered_office', 'cin', 'map_url', 'call_url',
             'linkedin_url', 'x_url', 'youtube_url', 'instagram_url', 'facebook_url', 'newsletter_heading', 'newsletter_consent', 'enquiry_consent', 'copyright',
             'footer_programs_title', 'footer_schools_title', 'footer_partnerships_title', 'footer_quick_links_title', 'footer_contact_title',
             'schools_listing_heading', 'centres_listing_heading', ...array_column(self::Toggles, 'name'),

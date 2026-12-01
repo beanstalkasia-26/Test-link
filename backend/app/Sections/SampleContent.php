@@ -49,7 +49,8 @@ class SampleContent
         $item = [];
         foreach ($fields as $field) {
             $item[$field['name']] = match ($field['type']) {
-                'text' => "SAMPLE – {$field['label']} {$i}",
+                // Short fields are figures set in large type, where a long label would break the layout.
+                'text' => ($field['max'] ?? 100) <= 20 ? 'SAMPLE' : "SAMPLE – {$field['label']} {$i}",
                 'textarea' => self::Text,
                 'richtext' => '<p>'.self::Text.'</p>',
                 'image' => $this->image(),
@@ -109,6 +110,12 @@ class SampleContent
     private function leader(int $i): array
     {
         return ['id' => "sample-{$i}", 'name' => "SAMPLE – Name {$i}", 'url' => null, 'designation' => 'SAMPLE – Designation', 'summary' => null, 'email' => null, 'photo' => $this->image()];
+    }
+
+    /** Stand-in cards for a kind of program that has nothing published yet. */
+    public function programs(string $kind): array
+    {
+        return $this->many(fn (int $i) => [...$this->program($i), 'id' => "sample-{$kind}-{$i}", 'title' => "SAMPLE – {$kind} {$i}", 'level' => $kind], 2);
     }
 
     private function program(int $i): array

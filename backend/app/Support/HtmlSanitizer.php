@@ -56,13 +56,15 @@ class HtmlSanitizer
 
     public static function withHeadingAnchors(?string $html): array
     {
-        if (! $html || ! str_contains($html, '<h2')) {
+        // Articles written with H3 headings only still get section navigation.
+        $tag = str_contains((string) $html, '<h2') ? 'h2' : 'h3';
+        if (! $html || ! str_contains($html, '<'.$tag)) {
             return ['html' => $html, 'toc' => []];
         }
 
         $toc = [];
         $used = [];
-        $html = preg_replace_callback('#<h2(\s[^>]*)?>(.*?)</h2>#si', function (array $m) use (&$toc, &$used): string {
+        $html = preg_replace_callback("#<{$tag}(\\s[^>]*)?>(.*?)</{$tag}>#si", function (array $m) use (&$toc, &$used, $tag): string {
             $text = trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES | ENT_HTML5));
             $id = Str::slug($text) ?: 'section';
             $base = $id;
@@ -73,7 +75,7 @@ class HtmlSanitizer
             $used[$id] = true;
             $toc[] = ['id' => $id, 'text' => $text];
 
-            return '<h2 id="'.$id.'">'.$m[2].'</h2>';
+            return '<'.$tag.' id="'.$id.'">'.$m[2].'</'.$tag.'>';
         }, $html);
 
         return ['html' => $html, 'toc' => $toc];

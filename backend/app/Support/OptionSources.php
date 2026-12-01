@@ -28,6 +28,8 @@ class OptionSources
     {
         return self::$cache[$source] ??= match ($source) {
             'school_slugs' => School::query()->orderBy('sort_order')->pluck('name', 'slug')->all(),
+            'partner_slugs' => \App\Models\Partner::query()->orderBy('name')->pluck('name', 'slug')->all(),
+            'program_slugs' => Program::query()->orderBy('title')->pluck('title', 'slug')->all(),
             'faculty_slugs' => Faculty::query()->orderBy('name')->pluck('name', 'slug')->all(),
             'gallery_slugs' => Gallery::query()->orderBy('title')->pluck('title', 'slug')->all(),
             'partnership_category_slugs' => PartnershipCategory::query()->orderBy('sort_order')->pluck('name', 'slug')->all(),

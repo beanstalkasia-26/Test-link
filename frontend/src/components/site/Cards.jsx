@@ -4,11 +4,21 @@ import SmartLink from '../SmartLink';
 
 export function ProgramCard({ item, headingLevel = 3, buttons = false }) {
     const Heading = `h${headingLevel}`;
-    const facts = [
-        ['Mode', item.location || item.mode, item.location ? item.mode : null],
-        ['Intake', item.intake, item.deadline ? `Deadline ${item.deadline}` : null],
-        ['Duration', item.duration, item.duration_detail],
-    ].filter(([, value]) => value);
+    // iPTP boxes give one short value under each label: how it is taught, when it starts and how long it takes.
+    const short = item.award === 'iPTP';
+    const facts = (short
+        ? [
+            ['Mode', item.mode?.replace(/^on[- ]campus$/i, 'On Campus'), null],
+            ['Intake', item.intake, null],
+            ['Duration', item.duration, null],
+        ]
+        : [
+            ['Mode', item.location || item.mode, item.location ? item.mode : null],
+            ['Intake', item.intake, null],
+            // Cards carry the short note ("4 Semesters"); what is in brackets after it stays on the program page.
+            ['Duration', item.duration, item.duration_detail?.replace(/\s*\([^)]*\)\s*$/, '')],
+        ]
+    ).filter(([, value]) => value);
 
     return (
         <article className="nt-program-card">
@@ -53,22 +63,26 @@ export function ProgramCard({ item, headingLevel = 3, buttons = false }) {
     );
 }
 
-export function StoryCard({ item, textOnly = false }) {
+export function StoryCard({ item, textOnly = false, linkLabel, fallbackUrl, fallbackHighlight }) {
+    const highlight = item.highlight || fallbackHighlight;
+    // A partner without a story page of its own leads to the partnerships overview.
+    const href = item.url || fallbackUrl;
     return (
         <article className={`nt-story-card${textOnly ? ' nt-story-card--text' : ''}`}>
             {textOnly ? null : <Media className="nt-story-card__media" image={item.image} sizes="(min-width: 1200px) 400px, (min-width: 768px) 40vw, 90vw" alt="" />}
             <div className="nt-story-card__body">
+                {item.tag ? <span className="nt-story-card__tag">{item.tag}</span> : null}
                 <h3>{item.name}</h3>
                 {item.summary ? <p>{item.summary}</p> : null}
-                {item.url ? (
-                    <SmartLink href={item.url} className="nt-link-arrow">
-                        Read story<span className="visually-hidden">: {item.name}</span> <ArrowDot />
+                {linkLabel && href ? (
+                    <SmartLink href={href} className="nt-link-arrow stretched-link" aria-label={`${linkLabel}: ${item.name}`}>
+                        {linkLabel} <ArrowDot />
                     </SmartLink>
                 ) : null}
-                {item.highlight ? (
+                {highlight ? (
                     <p className="nt-story-card__highlight">
                         <Icon name="trend" />
-                        {item.highlight}
+                        {highlight}
                     </p>
                 ) : null}
             </div>
@@ -81,6 +95,8 @@ export function PersonCard({ person, headingLevel = 3 }) {
     return (
         <article className="nt-person-card">
             <Media image={person.photo} sizes="(min-width: 1200px) 290px, (min-width: 576px) 45vw, 80vw" alt="" />
+            {/* The photograph opens the profile too; keyboards use the name below. */}
+            <SmartLink href={person.url} className="nt-photo-link" tabIndex={-1} aria-hidden="true" />
             <div className="nt-person-card__info">
                 <Heading>
                     <SmartLink href={person.url} className="stretched-link">
@@ -186,18 +202,33 @@ export function EventCard({ event, headingLevel = 3 }) {
 
 export function PublicationCard({ item, headingLevel = 3 }) {
     const Heading = `h${headingLevel}`;
+    const meta = [item.authors, item.publisher, item.date].filter(Boolean);
     return (
         <article className="nt-pub-card">
-            <Media className="nt-pub-card__media" image={item.image} sizes="(min-width: 1200px) 360px, (min-width: 768px) 40vw, 85vw" alt="" />
+            <Media className="nt-pub-card__media" image={item.image} sizes="(min-width: 992px) 620px, 90vw" alt="" />
             <div className="nt-pub-card__body">
-                {item.school || item.topic ? <span className="nt-tag align-self-start">{item.topic || item.school}</span> : null}
+                {item.school || item.topic ? (
+                    <p className="nt-pub-card__tags">
+                        {item.school ? <span className="nt-tag">{item.school}</span> : null}
+                        {item.topic ? <span className="nt-tag">{item.topic}</span> : null}
+                    </p>
+                ) : null}
                 <Heading>
                     <SmartLink href={item.url} className="stretched-link">
                         {item.title}
                     </SmartLink>
                 </Heading>
-                {item.authors ? <p className="nt-pub-card__authors">{item.authors}</p> : null}
-                <p className="nt-pub-card__meta">{[item.publisher, item.date].filter(Boolean).join(' · ')}</p>
+                {meta.length ? (
+                    <ul className="nt-pub-card__meta">
+                        {meta.map((text, i) => (
+                            <li key={i}>{text}</li>
+                        ))}
+                    </ul>
+                ) : null}
+                <p className="nt-pub-card__summary">{item.summary || 'SAMPLE – Short summary of this publication.'}</p>
+                <span className="nt-link-arrow" aria-hidden="true">
+                    Read <ArrowDot />
+                </span>
             </div>
         </article>
     );

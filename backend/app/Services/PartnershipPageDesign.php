@@ -285,12 +285,6 @@ class PartnershipPageDesign
             if (str_contains($item['title'] ?? '', 'TUM ASIA') || str_contains($item['title'] ?? '', 'TUM Asia')) {
                 $item['image'] = $this->photo('p044');
                 $item['link_url'] ??= 'https://tum-asia.edu.sg/';
-                $item['sample_metrics'] = empty($item['metrics']) || ($item['sample_metrics'] ?? false);
-                $item['metrics'] = ($item['metrics'] ?? []) ?: [
-                    ['value' => '14', 'label' => 'Joint learning activities'],
-                    ['value' => '93%', 'label' => 'Participant feedback'],
-                    ['value' => '879+', 'label' => 'Learners reached'],
-                ];
                 unset($items[$index]);
                 array_unshift($items, $item);
                 break;

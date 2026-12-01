@@ -88,11 +88,23 @@ class Presenters
         ];
     }
 
+    /** Short label shown on partner cards, taken from the partner's category. */
+    private static function partnerTag(Partner $partner): ?string
+    {
+        $category = $partner->loadMissing('category')->category;
+        if (! $category) {
+            return null;
+        }
+
+        return ($category->slug === 'industry' ? 'Corporate' : trim((string) preg_replace('/\s+partners?(hips?)?$/i', '', $category->name))).' Partnership';
+    }
+
     public static function partnerCard(Partner $partner): array
     {
         return [
             'id' => $partner->id,
             'name' => $partner->name,
+            'tag' => self::partnerTag($partner),
             'summary' => $partner->summary,
             'highlight' => $partner->highlight,
             'url' => $partner->publicPath(),

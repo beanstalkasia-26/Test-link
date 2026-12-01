@@ -62,8 +62,8 @@ export default function FacultyShow({ person, breadcrumbs, hidden }) {
                 <section className="nt-section">
                     <div className="container">
                         <div className="row g-5">
-                            <div className="col-lg-4"><h2 className="nt-h2">{show('biography') ? 'Biography' : 'Profile'}</h2></div>
-                            <div className="col-lg-8">
+                            <div className="col-lg-11 mx-auto nt-profile-body">
+                                <h2 className="nt-h2">{show('biography') ? 'Biography' : 'Profile'}</h2>
                                 {show('biography') ? (person.bio ? <ReadMore html={person.bio} /> : person.summary ? <p className="nt-lead">{person.summary}</p> : <p className="text-muted">A full biography will be published soon.</p>) : null}
                                 {panels.length && show('details') ? (
                                     <div className={`nt-faq nt-profile-acc ${show('biography') ? 'mt-5' : ''}`}>

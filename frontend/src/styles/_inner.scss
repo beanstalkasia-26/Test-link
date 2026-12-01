@@ -1387,48 +1387,50 @@ $nt-lilac: #e9c7f1;
     }
 }
 .nt-acc-media {
-    border-top: 1px solid $nt-border;
+    --bar: 4rem;
+    display: grid;
+    gap: 1.25rem;
+
     &__item {
+        min-width: 0;
         background: #f9f8fd;
-        border-bottom: 1px solid $nt-border;
+        border-top: 1px solid $nt-border;
+
         h3 {
+            display: flex;
+            align-items: center;
+            min-height: var(--bar);
             margin: 0;
-        }
-        button {
-            width: 100%;
-            text-align: left;
-            background: none;
-            border: 0;
-            padding: 1.5rem 1.5rem;
-            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 1.125rem;
             font-weight: 600;
             color: $nt-ink;
-            @include media-breakpoint-up(md) {
-                padding-left: 50%;
+            @include media-breakpoint-up(lg) {
+                padding-left: calc(43.6% + clamp(2rem, 8%, 5.125rem));
+                font-size: 1.25rem;
             }
-            &:hover,
-            &:focus-visible {
-                color: $nt-primary;
-            }
-        }
-        &.is-open {
-            border-bottom: 0;
         }
     }
     &__panel {
         display: grid;
-        animation: nt-rise 0.5s $nt-ease both;
         @include media-breakpoint-up(md) {
             grid-template-columns: 43.6% 1fr;
-            min-height: 22.75rem;
         }
         .nt-media {
             aspect-ratio: 558 / 363;
             border-radius: 0;
             @include media-breakpoint-up(md) {
+                position: relative;
                 aspect-ratio: auto;
-                align-self: stretch;
-                min-height: 22.75rem;
+                min-height: 100%;
+
+                img {
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
             }
         }
         > div:not(.nt-media) {
@@ -1438,20 +1440,30 @@ $nt-lilac: #e9c7f1;
             justify-content: center;
             padding: 2rem 1.5rem;
             @include media-breakpoint-up(md) {
-                padding: 2.5rem clamp(2rem, 14%, 5.125rem);
+                padding: 2.5rem clamp(2rem, 8%, 5.125rem);
             }
         }
         p {
-            max-width: 28.5rem;
-            font-size: 0.9375rem;
-            line-height: 1.5;
+            max-width: 30rem;
+            font-size: 1.0625rem;
+            line-height: 1.65;
         }
     }
-    .nt-acc-media__panel &__title {
-        max-width: none;
-        font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-        color: $nt-ink;
-        margin-bottom: 1rem;
+
+    // Each card stops one title bar lower than the one before. The bottom margins let them all leave together.
+    @include media-breakpoint-up(lg) {
+        gap: 2rem;
+
+        &__item {
+            position: sticky;
+            top: calc(var(--nt-header-offset, 6rem) + 1rem + var(--i) * var(--bar));
+            margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--bar));
+            box-shadow: 0 -12px 30px -18px rgba(26, 16, 64, 0.28);
+        }
+        &__panel {
+            // Short enough for the last card to fit below the stacked titles.
+            height: clamp(15rem, calc(100vh - var(--nt-header-offset, 6rem) - 2rem - var(--n) * var(--bar)), 23rem);
+        }
     }
 }
 
@@ -1783,7 +1795,7 @@ $nt-card-line: #b05df7;
         margin: 0 0 2rem;
         border-left: 1px solid $nt-border;
     }
-    li a {
+    nav li a {
         display: block;
         padding: 0.45rem 1rem;
         margin-left: -1px;
@@ -4483,10 +4495,13 @@ img {
             padding: clamp(1.5rem, 2.3vw, 2rem);
         }
         h3 {
-            font-size: clamp(1.375rem, 1rem + 0.9vw, 1.75rem);
+            font-size: clamp(1.375rem, 1rem + 0.9vw, 1.625rem);
             font-weight: 400;
             line-height: 1.25;
             color: #111;
+            // Titles fit two lines; the reserved height keeps the body text level on every card.
+            text-wrap: wrap;
+            min-height: 3.19em;
         }
         p {
             font-size: 0.9375rem;
@@ -5257,9 +5272,9 @@ img {
 }
 
 @include media-breakpoint-up(lg) {
-    .nt-achievements--ranks li {
+    .nt-achievements--stack li {
         position: sticky;
-        top: calc(var(--nt-header-offset, 6rem) + 2rem + var(--i, 0) * 1rem);
+        top: calc(var(--nt-header-offset, 6rem) + var(--nt-subnav-height, 0px) + 2rem + var(--i, 0) * 1rem);
         margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
         padding-inline: 1.5rem;
         background: #f1ecfb;
@@ -5279,7 +5294,7 @@ img {
             padding-bottom: 4rem;
         }
     }
-    .nt-achievements--ranks::after {
+    .nt-achievements--stack::after {
         content: '';
         display: block;
         height: 1.5rem;
@@ -5289,6 +5304,367 @@ img {
 @include media-breakpoint-up(lg) {
     .nt-achievements__head {
         position: sticky;
-        top: calc(var(--nt-header-offset, 6rem) + 2rem);
+        top: calc(var(--nt-header-offset, 6rem) + var(--nt-subnav-height, 0px) + 2rem);
+    }
+}
+
+// About Us, matched to the Figma desktop frame (1440px).
+.nt-page--about {
+    @include media-breakpoint-up(lg) {
+        .nt-page-hero__grid {
+            min-height: 45rem;
+        }
+        .nt-page-hero h1 {
+            font-size: 2.875rem;
+            line-height: 1.15;
+        }
+    }
+
+    // Purpose and Vision: tall photograph, copy set straight on the image, bottom right.
+    // The panels stack: each one holds under the header while the next slides up over it.
+    .nt-statement {
+        --nt-stack-top: calc(var(--nt-header-offset, 0px) + var(--nt-subnav-height, 0px));
+        position: sticky;
+        top: var(--nt-stack-top);
+        height: calc(100vh - var(--nt-stack-top));
+        height: calc(100svh - var(--nt-stack-top));
+        min-height: 28rem;
+        align-items: center;
+        box-shadow: 0 -12px 30px rgba(#000, 0.18);
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            // Darkest behind the copy: the right side on wide screens, the whole photo on phones.
+            background: rgba(#000, 0.5);
+            @include media-breakpoint-up(lg) {
+                background: linear-gradient(90deg, rgba(#000, 0.15) 35%, rgba(#000, 0.6) 65%, rgba(#000, 0.72));
+            }
+            pointer-events: none;
+        }
+        .container {
+            z-index: 1;
+        }
+        &__box {
+            background: none;
+            backdrop-filter: none;
+            border-radius: 0;
+            padding: 0;
+            width: min(100%, 26rem);
+            h2 {
+                font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+            }
+        }
+        .nt-pill {
+            display: inline-block;
+        }
+    }
+
+    // Everything after the stack scrolls over the last panel.
+    .nt-statement ~ section:not(.nt-statement),
+    .nt-statement ~ .nt-section {
+        position: relative;
+        z-index: 1;
+    }
+    :where(.nt-statement ~ section:not(.nt-statement)) {
+        background-color: #fff;
+    }
+
+    .nt-value-list {
+        li:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+        li:last-child {
+            border-bottom: 0;
+        }
+        h3 {
+            font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+            margin-bottom: 1.25rem;
+        }
+        p {
+            color: $nt-ink;
+        }
+    }
+
+    .nt-split-head > div:first-child:last-child {
+        grid-column: 1 / -1;
+        max-width: 76rem;
+    }
+
+    .nt-timeline {
+        &__text h3 {
+            color: $nt-primary;
+        }
+        &__media {
+            aspect-ratio: 16 / 9;
+            border-radius: 0;
+        }
+        // Years sit above the progress line.
+        &__axis {
+            padding: 0 0 2rem;
+            &::before,
+            &::after {
+                top: auto;
+                bottom: 0.55rem;
+            }
+            button {
+                padding-inline: 0;
+                &::before {
+                    top: auto;
+                    bottom: -1.9rem;
+                }
+            }
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        .nt-feature {
+            grid-template-columns: 1fr 1fr;
+            min-height: clamp(26rem, 36vw, 34rem);
+        }
+    }
+
+    // Founder: one centred reading column, tabs then the AM/NS India story.
+    .nt-section:has([role='tablist']) > .container,
+    .nt-section--founder > .container {
+        max-width: 46.25rem;
+    }
+    .nt-section:has([role='tablist']) [role='tablist'] > * {
+        flex: 1;
+    }
+    .nt-section--founder .row > * {
+        width: 100%;
+    }
+}
+
+
+// About Us: type, colour and grid measured from the Figma 1440px frame. Section padding stays on --nt-section-y.
+.nt-page--about {
+    h2 {
+        font-weight: 500;
+    }
+
+    // Our Story: the pink to lavender wash.
+    .nt-timeline.nt-tone-gradient {
+        background: linear-gradient(180deg, #fcf3f8 0%, #f3ecf7 40%, #e6e2f7 70%, #d5d1f6 100%);
+        .nt-timeline__text {
+            h3 {
+                font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+                font-weight: 500;
+                margin-bottom: 2rem;
+            }
+            p {
+                max-width: 28.5rem;
+                font-size: 0.875rem;
+                line-height: 1.375rem;
+                color: #333;
+            }
+        }
+        .nt-lead {
+            line-height: 1.625rem;
+        }
+        .nt-timeline__axis {
+            &::before {
+                background: #cfc4f4;
+            }
+            // The solid line already reaches past the first year, as drawn.
+            &::after {
+                width: calc(14.6% + var(--progress, 0) * 85.4%);
+            }
+            button {
+                font-size: 1.25rem;
+                font-weight: 500;
+                color: #77718a;
+                &::before {
+                    width: 0.5rem;
+                    height: 0.5rem;
+                    bottom: -1.635rem;
+                    border: 1px solid $nt-primary;
+                }
+                &[aria-current] {
+                    color: $nt-primary;
+                    &::before {
+                        width: 0.75rem;
+                        height: 0.75rem;
+                        bottom: -1.76rem;
+                        transform: translateX(-50%);
+                    }
+                }
+            }
+            li:first-child button::before {
+                left: 0.375rem;
+            }
+            li:last-child button::before {
+                left: calc(100% - 0.375rem);
+            }
+        }
+    }
+
+    .nt-statement__box {
+        width: min(100%, 27rem);
+        h2 {
+            font-size: clamp(1.5rem, 1.95vw, 1.75rem);
+            line-height: 1.43;
+        }
+        p {
+            line-height: 1.625rem;
+        }
+    }
+
+    .nt-value-list {
+        li {
+            grid-template-columns: 2.5rem 1fr;
+            gap: 2.75rem;
+        }
+        h3 {
+            font-size: clamp(1.5rem, 3.05vw, 2.75rem);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        p {
+            font-size: clamp(1rem, 1.25vw, 1.125rem);
+            line-height: 1.75rem;
+        }
+    }
+
+    .nt-joined-card {
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.75rem;
+            color: #111;
+        }
+        p {
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+            color: #333;
+        }
+    }
+
+    .nt-feature__panel {
+        h2 {
+            font-size: clamp(2rem, 3.75vw, 3.375rem);
+            line-height: 1.185;
+        }
+        p {
+            font-size: clamp(1rem, 1.4vw, 1.25rem);
+            line-height: 1.6;
+        }
+    }
+
+    [role='tab'][aria-selected='false'] {
+        color: $nt-ink;
+    }
+    .nt-section:has([role='tablist']),
+    .nt-section--founder {
+        p {
+            line-height: 1.625rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        .row:has(.nt-value-list) {
+            > .col-lg-5 {
+                width: 44%;
+                p {
+                    max-width: 27rem;
+                    font-size: 1rem;
+                    line-height: 1.625rem;
+                }
+            }
+            > .col-lg-7 {
+                width: 56%;
+            }
+        }
+        .nt-value-list li {
+            padding-block: 4.25rem;
+            &:first-child {
+                padding-top: 0;
+            }
+            &:last-child {
+                padding-bottom: 0;
+            }
+        }
+        .nt-value-list h3 {
+            margin-bottom: 2.25rem;
+        }
+        .nt-joined-card {
+            padding: 2rem 2rem 2rem;
+            h3 {
+                min-height: 5.25rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        .nt-timeline {
+            .nt-split-head {
+                grid-template-columns: 55% 45%;
+                gap: 0;
+                align-items: center;
+                margin-bottom: 5rem;
+            }
+            .nt-timeline__panel {
+                grid-template-columns: 51.4% 48.6%;
+                gap: 0;
+            }
+            .nt-timeline__media {
+                aspect-ratio: 622 / 350;
+            }
+            .nt-timeline__axis {
+                margin-top: 5rem;
+            }
+        }
+        .nt-feature__panel {
+            padding-inline: clamp(2rem, 6.7vw, 6rem);
+        }
+    }
+
+    // 80px side margins on the 1440px frame.
+    @media (min-width: 1400px) {
+        .container {
+            max-width: 80rem;
+            padding-inline: 0;
+        }
+        .nt-section:has([role='tablist']) > .container,
+        .nt-section--founder > .container {
+            max-width: 43.75rem;
+        }
+    }
+}
+
+// Hero copy lines up with the 80px content margin.
+@media (min-width: 1400px) {
+    .nt-page--about .nt-page-hero .nt-page-hero__content {
+        padding-left: 5rem;
+    }
+}
+
+// With figures above them, the buttons stay put and the figures keep to the bottom of the card,
+// so Mode, Intake and Duration sit at the same height on every program.
+.nt-program-card__facts + .nt-program-card__buttons {
+    margin-top: 0;
+}
+
+// One height for every program slide, tall enough for the longest summary and duration note,
+// so the figures start on the same line in every tab. The class is doubled to outrank page styles.
+@include media-breakpoint-up(md) {
+    main .nt-carousel .nt-program-card.nt-program-card {
+        min-height: 52rem;
+    }
+}
+// Narrower panels wrap the duration note onto more lines.
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    main .nt-carousel .nt-program-card .nt-program-card__facts.nt-program-card__facts {
+        min-height: 11.5rem;
+    }
+}
+@include media-breakpoint-up(xl) {
+    main .nt-carousel .nt-program-card.nt-program-card {
+        min-height: 42rem;
     }
 }

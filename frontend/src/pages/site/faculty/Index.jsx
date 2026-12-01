@@ -15,7 +15,7 @@ export default function FacultyIndex({ title, sections, breadcrumbs, people, sch
     return (
         <ListingShell title={title} sections={sections} breadcrumbs={breadcrumbs}>
             {tabs.length > 2 ? <FilterTabs label="School" items={tabs} active={filters.school ?? ''} href={(key) => (key ? `/faculty?school=${key}` : '/faculty')} /> : null}
-            <div className="d-flex flex-wrap gap-3 justify-content-end">
+            <div className="nt-faculty-filters">
                 <div>
                     <label className="visually-hidden" htmlFor="faculty-type">Faculty type</label>
                     <select id="faculty-type" className="form-select" value={filters.type ?? ''} onChange={(e) => search({ type: e.target.value || undefined, page: undefined })}>

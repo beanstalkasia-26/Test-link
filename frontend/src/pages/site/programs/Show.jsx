@@ -31,7 +31,7 @@ export default function ProgramShow({ program, details = {}, tabs, faculty, sect
             )],
             ['why_choose', has(d.why_choose?.items) && !whyInOverview, () => <M.WhyChoose key="why" data={d.why_choose} />],
             ['class_profile', Boolean(d.class_profile?.image) || has(d.class_profile?.mix) || has(d.class_profile?.stats), () => <M.ClassProfile key="class" data={d.class_profile} />],
-            ['partners', has(d.partners?.items), (lead) => <M.CardCarousel key="partners" heading={d.partners.heading || 'Program Partners'} items={d.partners.items} lead={lead} />],
+            ['partners', has(d.partners?.items), (lead) => <M.CardCarousel key="partners" heading={d.partners.heading || 'Program Partners'} items={d.partners.items} lead={lead} variant="partners" />],
             ['faculty', has(faculty), () => (
                 <div key="faculty" className="nt-prog__block">
                     <h3 className="nt-prog__subtitle">Faculty</h3>
@@ -134,7 +134,7 @@ export default function ProgramShow({ program, details = {}, tabs, faculty, sect
     }, [active]);
 
     const listedUnderPrograms = program.url?.startsWith('/programs/') ?? true;
-    const eyebrow = [program.school?.title, listedUnderPrograms ? 'Programs' : null].filter(Boolean).join(' / ');
+    const eyebrow = program.school?.title ?? (listedUnderPrograms ? 'Programs' : '');
 
     return (
         <>
@@ -198,7 +198,7 @@ export default function ProgramShow({ program, details = {}, tabs, faculty, sect
                     {visibleTabs
                         .filter((tab) => tab.key === active)
                         .map((tab) => (
-                            <section className="nt-section nt-prog nt-fade-in" id={`${id}-${tab.key}`} role="tabpanel" aria-labelledby={`${id}-tab-${tab.key}`} key={tab.key}>
+                            <section className={`nt-section nt-prog nt-fade-in${program.url?.startsWith('/school-of-technical-education/iptp') ? ' nt-prog--iptp' : ''}`} id={`${id}-${tab.key}`} role="tabpanel" aria-labelledby={`${id}-tab-${tab.key}`} key={tab.key}>
                                 <div className="container">{tab.items.map(([, , render], i) => render(i === 0))}</div>
                             </section>
                         ))}

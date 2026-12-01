@@ -37,6 +37,9 @@ class SectionRegistry
                         ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 90, 'required' => true],
                         ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 400],
                         ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'required' => true],
+                        ['name' => 'video_url', 'type' => 'url', 'label' => 'Banner video (MP4 link, optional)', 'help' => 'Plays silently in place of the image. A square video fits best.'],
+                        ['name' => 'video_mobile_url', 'type' => 'url', 'label' => 'Smaller video for phones (optional)'],
+                        ['name' => 'video_poster_url', 'type' => 'url', 'label' => 'Still picture shown before the video plays (optional)'],
                         ...$cta('cta', 'Button'),
                     ]],
                 ],
@@ -61,15 +64,15 @@ class SectionRegistry
                 'description' => 'Tabbed carousels populated from published schools, centres and programs.',
                 'fields' => [
                     ...$heading,
-                    ['name' => 'schools_label', 'type' => 'text', 'label' => 'Schools tab label', 'max' => 40],
-                    ['name' => 'centres_label', 'type' => 'text', 'label' => 'Centres tab label', 'max' => 40],
-                    ['name' => 'programs_label', 'type' => 'text', 'label' => 'Programs tab label', 'max' => 40],
+                    ['name' => 'schools_label', 'type' => 'text', 'label' => 'Schools tab label', 'max' => 60],
+                    ['name' => 'centres_label', 'type' => 'text', 'label' => 'Centres tab label', 'max' => 60],
+                    ['name' => 'programs_label', 'type' => 'text', 'label' => 'Programs tab label', 'max' => 60],
                     ['name' => 'schools_heading', 'type' => 'text', 'label' => 'Schools tab: heading', 'max' => 160, 'help' => 'Replaces the section heading while this tab is open.'],
                     ['name' => 'schools_body', 'type' => 'textarea', 'label' => 'Schools tab: introduction', 'max' => 1000],
                     ['name' => 'centres_heading', 'type' => 'text', 'label' => 'Centres tab: heading', 'max' => 160],
                     ['name' => 'centres_body', 'type' => 'textarea', 'label' => 'Centres tab: introduction', 'max' => 1000],
                     ['name' => 'programs_heading', 'type' => 'text', 'label' => 'Programs tab: heading', 'max' => 160],
-                    ['name' => 'programs_body', 'type' => 'textarea', 'label' => 'Programs tab: introduction', 'max' => 1000, 'help' => 'Programs are grouped as UG Programs, PG Programs, Executive Education and iPTP.'],
+                    ['name' => 'programs_body', 'type' => 'textarea', 'label' => 'Programs tab: introduction', 'max' => 1000, 'help' => 'Programs are grouped as Bachelor Programs, Master Programs, iPTP and Executive Programs.'],
                     ['name' => 'default_tab', 'type' => 'select', 'label' => 'Tab shown first', 'options' => ['schools' => 'Schools', 'centres' => 'Centres', 'programs' => 'Programs']],
                     ['name' => 'featured_only', 'type' => 'boolean', 'label' => 'Only featured programs'],
                 ],
@@ -79,6 +82,11 @@ class SectionRegistry
                 'group' => 'Homepage',
                 'description' => 'Heading, partner logo strip and partner story carousel.',
                 'fields' => [
+                    ['name' => 'all_partners', 'type' => 'boolean', 'label' => 'Show every partner in the category as a card'],
+                    ['name' => 'only', 'type' => 'repeater', 'label' => 'Show only these partners (optional)', 'maxItems' => 20, 'fields' => [
+                        ['name' => 'partner', 'type' => 'reference', 'source' => 'partner_slugs', 'label' => 'Partner', 'required' => true],
+                    ]],
+                    ['name' => 'ordered', 'type' => 'boolean', 'label' => 'Show the cards in the order of that list'],
                     ...$heading,
                     ['name' => 'body', 'type' => 'textarea', 'label' => 'Introduction', 'max' => 600],
                     ...$cta('cta', 'Button'),
@@ -86,13 +94,24 @@ class SectionRegistry
                     ...$cta('cta3', 'Third button'),
                     ['name' => 'category', 'type' => 'reference', 'source' => 'partnership_category_slugs', 'label' => 'Limit to category'],
                     ['name' => 'show_stories', 'type' => 'boolean', 'label' => 'Show partner stories carousel'],
-                    ['name' => 'stories_layout', 'type' => 'select', 'label' => 'Partner story cards', 'options' => ['photo' => 'Photo and text', 'text' => 'Text only (narrow cards)']],
+                    ['name' => 'stories_layout', 'type' => 'select', 'label' => 'Partner story cards', 'options' => ['photo' => 'Photo and text', 'text' => 'Text only (narrow cards)', 'peek' => 'Photo and text, centred with the neighbouring cards showing', 'start' => 'Photo and text, first card at the left with the next showing']],
+                    ['name' => 'custom_stories', 'type' => 'repeater', 'label' => 'Write the story cards here (replaces the partner records)', 'maxItems' => 12, 'fields' => [
+                        ['name' => 'name', 'type' => 'text', 'label' => 'Title', 'max' => 140, 'required' => true],
+                        ['name' => 'summary', 'type' => 'textarea', 'label' => 'Text', 'max' => 1200],
+                        ['name' => 'image', 'type' => 'image', 'label' => 'Photo'],
+                        ['name' => 'url', 'type' => 'url', 'label' => 'Link'],
+                    ]],
+                    ['name' => 'story_highlight', 'type' => 'text', 'label' => 'Highlight line (centred style, for partners without one)', 'max' => 140],
+                    ['name' => 'logo_partners', 'type' => 'repeater', 'label' => 'Logo row: only these partners, in this order (optional)', 'maxItems' => 20, 'fields' => [
+                        ['name' => 'partner', 'type' => 'reference', 'source' => 'partner_slugs', 'label' => 'Partner', 'required' => true],
+                    ]],
                     ['name' => 'sample_image', 'type' => 'image', 'label' => 'Sample story image when no partner stories are available'],
-                    ['name' => 'story_images', 'type' => 'repeater', 'label' => 'Featured partners and cover images', 'maxItems' => 8, 'fields' => [
+                    ['name' => 'story_images', 'type' => 'repeater', 'label' => 'Featured partners and cover images', 'maxItems' => 20, 'fields' => [
                         ['name' => 'slug', 'type' => 'slug', 'label' => 'Partner slug', 'required' => true],
                         ['name' => 'image', 'type' => 'image', 'label' => 'Story cover', 'required' => true],
                     ]],
                     ['name' => 'hide_logos', 'type' => 'boolean', 'label' => 'Hide the partner logo row'],
+                    ['name' => 'story_link_label', 'type' => 'text', 'label' => 'Story card link text (optional)', 'max' => 30, 'help' => 'e.g. Read story. Links to the partner’s page.'],
                     ...$cta('stories_cta', 'Stories button'),
                 ],
             ],
@@ -219,7 +238,7 @@ class SectionRegistry
                     ['name' => 'tone', 'type' => 'select', 'label' => 'Background', 'options' => ['white' => 'White', 'lavender' => 'Lavender', 'gradient' => 'Lavender gradient', 'purple' => 'Purple']],
                     ['name' => 'cards', 'type' => 'repeater', 'label' => 'Cards', 'minItems' => 1, 'maxItems' => 12, 'fields' => [
                         ['name' => 'icon', 'type' => 'select', 'label' => 'Icon', 'options' => self::icons()],
-                        ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 80, 'required' => true],
+                        ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 140, 'required' => true],
                         ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 400],
                         ['name' => 'link_url', 'type' => 'url', 'label' => 'Link'],
                     ]],
@@ -242,16 +261,17 @@ class SectionRegistry
                     ...$heading,
                     ['name' => 'body', 'type' => 'textarea', 'label' => 'Introduction', 'max' => 600],
                     ['name' => 'items', 'type' => 'repeater', 'label' => 'Cards', 'minItems' => 1, 'maxItems' => 16, 'fields' => [
-                        ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'required' => true],
+                        ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'help' => 'Not used by the "Partner cards" style.'],
                         ['name' => 'logo', 'type' => 'image', 'label' => 'Partner logo (optional)'],
                         ['name' => 'icon', 'type' => 'select', 'label' => 'Icon (optional)', 'options' => self::icons()],
                         ['name' => 'tag', 'type' => 'text', 'label' => 'Tag', 'max' => 60, 'help' => 'Not shown on the "Large centred slides" or "Cards with partner logo" styles.'],
                         ['name' => 'date', 'type' => 'text', 'label' => 'Date', 'max' => 40, 'help' => 'Only shown on the "Image on top, lavender body" style.'],
                         ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 140, 'required' => true],
                         ['name' => 'subtitle', 'type' => 'text', 'label' => 'Subtitle', 'max' => 160, 'help' => 'Only shown on the "Icon, text and image", "Image with lavender story panel" and "Image on top, lavender body" styles.'],
-                        ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 800],
+                        ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 1200],
+                        ['name' => 'more_label', 'type' => 'text', 'label' => 'Second link, in the corner (text)', 'max' => 60, 'help' => 'Shown on the "Image with lavender story panel" and tall card styles.'],
+                        ['name' => 'more_url', 'type' => 'url', 'label' => 'Second link (address)'],
                         ['name' => 'meta', 'type' => 'text', 'label' => 'Highlight line', 'max' => 120, 'help' => 'Only shown on the "Image with lavender story panel" and "Cards with partner logo" styles.'],
-                        ['name' => 'sample_metrics', 'type' => 'boolean', 'label' => 'Label these figures as samples'],
                         ['name' => 'metrics', 'type' => 'repeater', 'label' => 'Story figures', 'maxItems' => 3, 'fields' => [
                             ['name' => 'value', 'type' => 'text', 'label' => 'Value', 'max' => 20, 'required' => true],
                             ['name' => 'label', 'type' => 'text', 'label' => 'Description', 'max' => 60, 'required' => true],
@@ -273,6 +293,14 @@ class SectionRegistry
                         ['name' => 'body', 'type' => 'richtext', 'label' => 'Text'],
                         ['name' => 'image', 'type' => 'image', 'label' => 'Image'],
                         ['name' => 'panel_anchor', 'type' => 'slug', 'label' => 'Section anchor for tab content'],
+                        ['name' => 'cards', 'type' => 'repeater', 'label' => 'Photo cards (campus style)', 'maxItems' => 8, 'fields' => [
+                            ['name' => 'image', 'type' => 'image', 'label' => 'Photo'],
+                            ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 120],
+                            ['name' => 'text', 'type' => 'textarea', 'label' => 'Text', 'max' => 400],
+                            ['name' => 'name', 'type' => 'text', 'label' => 'Quoted person', 'max' => 80],
+                            ['name' => 'role', 'type' => 'text', 'label' => 'Role / class', 'max' => 120],
+                            ['name' => 'quote', 'type' => 'textarea', 'label' => 'Quote over the photo', 'max' => 240],
+                        ]],
                     ]],
                 ],
             ],
@@ -310,7 +338,7 @@ class SectionRegistry
                 'fields' => [
                     ...$heading,
                     ['name' => 'body', 'type' => 'textarea', 'label' => 'Introduction', 'max' => 400],
-                    ['name' => 'members', 'type' => 'repeater', 'label' => 'Specific people, in this order', 'maxItems' => 48, 'help' => 'Leave empty to list everyone in the school chosen below.', 'fields' => [
+                    ['name' => 'members', 'type' => 'repeater', 'label' => 'Specific people, in this order', 'maxItems' => 60, 'help' => 'Leave empty to list everyone in the school chosen below.', 'fields' => [
                         ['name' => 'faculty', 'type' => 'reference', 'source' => 'faculty_slugs', 'label' => 'Faculty profile', 'required' => true],
                     ]],
                     ['name' => 'school', 'type' => 'reference', 'source' => 'school_slugs', 'label' => 'Limit to school'],
@@ -404,7 +432,7 @@ class SectionRegistry
                 'description' => 'Lavender band such as "Have questions? Get in touch".',
                 'fields' => [
                     ['name' => 'heading', 'type' => 'text', 'label' => 'Heading', 'max' => 120, 'required' => true],
-                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 400],
+                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 600],
                     ...$cta('cta', 'Button'),
                 ],
             ],
@@ -444,7 +472,7 @@ class SectionRegistry
             'intro' => [
                 ['name' => 'icon', 'type' => 'select', 'label' => 'Icon above heading', 'options' => self::icons()],
                 $tone,
-                ['name' => 'align', 'type' => 'select', 'label' => 'Layout', 'options' => ['split' => 'Heading left, text right', 'center' => 'Centred heading with text below', 'statement' => 'Centred large statement text']],
+                ['name' => 'align', 'type' => 'select', 'label' => 'Layout', 'options' => ['split' => 'Heading left, text right', 'center' => 'Centred heading with text below', 'statement' => 'Centred large statement text', 'columns' => 'Heading on top, text in two columns', 'stacked' => 'Heading on top, text across the full width']],
             ],
             'rich_text' => [
                 ['name' => 'toc', 'type' => 'boolean', 'label' => 'Show "Sections" navigation built from H2 headings'],
@@ -455,7 +483,7 @@ class SectionRegistry
                 $tone,
             ],
             'card_grid' => [
-                ['name' => 'style', 'type' => 'select', 'label' => 'Card style', 'options' => ['joined' => 'Joined outline grid', 'joined_light' => 'Joined grid with light lines and tall cards', 'outlined' => 'Separate outlined cards', 'filled' => 'Filled grey cards', 'lines' => 'Icon and title with a line above (no box)', 'numbered' => 'Numbered columns with a line above (01, 02…); button below']],
+                ['name' => 'style', 'type' => 'select', 'label' => 'Card style', 'options' => ['joined' => 'Joined outline grid', 'joined_light' => 'Joined grid with light lines and tall cards', 'outlined' => 'Separate outlined cards', 'filled' => 'Filled grey cards', 'lines' => 'Icon and title with a line above (no box)', 'numbered' => 'Numbered columns with a line above (01, 02…); button below', 'banner' => 'Purple panel with heading and text (no cards)']],
                 ['name' => 'list_label', 'type' => 'text', 'label' => 'Label above the cards', 'max' => 120],
                 ['name' => 'footer', 'type' => 'textarea', 'label' => 'Note below the cards (e.g. a disclaimer)', 'max' => 400],
                 ['name' => 'cta_label', 'type' => 'text', 'label' => 'Button label', 'max' => 40],
@@ -470,6 +498,8 @@ class SectionRegistry
                     'labs' => 'Photo cards with title and text, no box (e.g. Living Labs on a purple band)',
                     'centers' => 'Wide photo cards with partner logo, title, text and View link (e.g. Our Centers)',
                     'partnership_tiles' => 'Outlined icon cards for partnership models',
+                    'partners' => 'Partner cards: logo, tag, name and text',
+                    'program_slides' => 'Wide program slides: photo beside a purple panel, centred heading',
                 ]],
                 ['name' => 'head_align', 'type' => 'select', 'label' => 'Heading', 'options' => ['split' => 'Heading left, introduction right', 'center' => 'Centred heading']],
                 $tone,
@@ -478,16 +508,17 @@ class SectionRegistry
                 ['name' => 'footer_label', 'type' => 'text', 'label' => 'Link under cards label', 'max' => 60],
                 ['name' => 'footer_url', 'type' => 'url', 'label' => 'Link under cards'],
                 ['name' => 'card_link_label', 'type' => 'text', 'label' => 'Card link text', 'max' => 30, 'help' => 'e.g. Read, Know More, View'],
+                ['name' => 'link_style', 'type' => 'select', 'label' => 'Story panel link', 'options' => ['button' => 'Button', 'arrow' => 'Text with arrow']],
             ],
             'tabs' => [
-                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['standard' => 'Standard', 'centered' => 'Centred narrow text', 'section_panels' => 'Sections inside each tab']],
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['standard' => 'Standard', 'centered' => 'Centred narrow text', 'section_panels' => 'Sections inside each tab', 'campus' => 'Small tabs, text and large photo cards']],
                 $tone,
             ],
             'faq' => [
-                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['split' => 'Heading beside questions', 'centered' => 'Centred in a lavender panel']],
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['split' => 'Heading beside questions', 'centered' => 'Heading on top, full-width lavender panel']],
             ],
             'steps' => [
-                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['list' => 'Numbered list', 'panel' => 'Image beside a "Steps" panel']],
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['list' => 'Numbered list', 'panel' => 'Image beside a "Steps" panel', 'timeline' => 'Photo beside a numbered timeline (e.g. Admissions Process)']],
                 ['name' => 'panel_title', 'type' => 'text', 'label' => 'Panel title', 'max' => 40],
             ],
             'people' => [
@@ -495,7 +526,7 @@ class SectionRegistry
                 $tone,
             ],
             'testimonials' => [
-                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['quotes' => 'Quote cards', 'portrait' => 'Portrait with purple quote box', 'spotlight' => 'Name list with large portrait']],
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['quotes' => 'Quote cards', 'portrait' => 'Portrait with purple quote box', 'photo_cards' => 'Large photos with a purple quote box', 'spotlight' => 'Name list with large portrait']],
                 ['name' => 'body', 'type' => 'textarea', 'label' => 'Introduction', 'max' => 600],
                 $tone,
                 ['name' => 'image', 'type' => 'image', 'label' => 'Background photo (name list style)', 'help' => 'Shown behind the quote when the selected person has no photo.'],
@@ -509,12 +540,16 @@ class SectionRegistry
                 $tone,
             ],
             'post_list' => [
-                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['grid' => 'Card grid', 'carousel' => 'Carousel']],
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['grid' => 'Card grid', 'carousel' => 'Carousel', 'features' => 'Wide photo and text slides']],
             ],
             'stats_band' => [
                 ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['band' => 'Lavender band', 'dividers' => 'Large figures with dividers']],
             ],
-            'cta_band' => [$tone],
+            'cta_band' => [
+                ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['band' => 'Coloured band', 'photo' => 'Wide photo with a purple box']],
+                ['name' => 'image', 'type' => 'image', 'label' => 'Photo (wide photo style)'],
+                $tone,
+            ],
             'logo_strip' => [
                 $tone,
                 ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['centred' => 'Centred logos with heading', 'band' => 'Full-width row (under a hero, no heading)']],
@@ -551,7 +586,7 @@ class SectionRegistry
                 'description' => 'Large photo with a text overlay (e.g. Our Purpose, Our Vision).',
                 'fields' => [
                     ...$heading,
-                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 600],
+                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 1600],
                     ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'required' => true],
                     ['name' => 'position', 'type' => 'select', 'label' => 'Text position', 'options' => ['right' => 'Right', 'left' => 'Left']],
                 ],
@@ -574,7 +609,7 @@ class SectionRegistry
                 'group' => 'Cards',
                 'description' => 'Large figures in cards with icons (e.g. Outcomes, Why Employers Choose NAMTECH Talent). Only use verified figures.',
                 'fields' => [
-                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['cards' => 'White outlined cards', 'lavender' => 'Lavender cards, three then two (e.g. Scholarship Criteria)']],
+                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['cards' => 'White outlined cards', 'lavender' => 'Lavender cards, three then two (e.g. Scholarship Criteria)', 'dividers' => 'Large figures with a line beside each', 'panel' => 'Heading beside text, plain white cards']],
                     ...$heading, $body, $tone,
                     ['name' => 'items', 'type' => 'repeater', 'label' => 'Figures', 'minItems' => 1, 'maxItems' => 6, 'fields' => [
                         $icon,
@@ -604,8 +639,9 @@ class SectionRegistry
                 'description' => 'Photo or video beside a purple text panel, or a full-width photo with a quote (e.g. Here\'s What the Dean Says).',
                 'fields' => [
                     ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['split' => 'Image beside purple panel', 'overlay' => 'Full-width photo with quote']],
+                    ['name' => 'framing', 'type' => 'select', 'label' => 'Photo with quote', 'options' => ['auto' => 'Fit to the photo’s shape', 'full' => 'Always fill the full width']],
                     ...$heading,
-                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text or quote', 'max' => 1000],
+                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text or quote', 'max' => 1500],
                     ['name' => 'name', 'type' => 'text', 'label' => 'Quoted person', 'max' => 120],
                     ['name' => 'role', 'type' => 'text', 'label' => 'Their role', 'max' => 160],
                     ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'required' => true],
@@ -629,13 +665,13 @@ class SectionRegistry
                 'description' => 'Rows of rankings or awards with year/figure, title, text and icon.',
                 'fields' => [
                     ...$heading, $body, $tone,
-                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['awards' => 'Awards (year)', 'ranks' => 'Rankings (logo and rank)']],
+                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['awards' => 'Awards (year)', 'rows' => 'Ruled rows that stack while scrolling (e.g. School Awards)', 'ranks' => 'Rankings (logo and rank), stacking while scrolling']],
                     ['name' => 'items', 'type' => 'repeater', 'label' => 'Rows', 'minItems' => 1, 'maxItems' => 20, 'fields' => [
                         ['name' => 'logo', 'type' => 'image', 'label' => 'Logo (rankings)'],
                         ['name' => 'value', 'type' => 'text', 'label' => 'Year or rank', 'max' => 20, 'required' => true],
                         ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 120, 'required' => true],
                         ['name' => 'text', 'type' => 'textarea', 'label' => 'Text', 'max' => 300],
-                        ['name' => 'icon', 'type' => 'select', 'label' => 'Icon', 'options' => ['award' => 'Trophy', 'sparkle' => 'Sparkle']],
+                        ['name' => 'icon', 'type' => 'select', 'label' => 'Icon', 'options' => ['trophy' => 'Trophy', 'award' => 'Ribbon', 'sparkle' => 'Sparkle']],
                     ]],
                 ],
             ],
@@ -664,6 +700,10 @@ class SectionRegistry
                     ['name' => 'tone', 'type' => 'select', 'label' => 'Background', 'options' => ['light' => 'Light grey', 'white' => 'White']],
                     ['name' => 'tab_by', 'type' => 'select', 'label' => 'Tabs', 'options' => ['level' => 'One tab per level', 'program' => 'One tab per program']],
                     ['name' => 'card_buttons', 'type' => 'boolean', 'label' => 'Show Apply now / Learn more buttons on the cards'],
+                    ['name' => 'summaries', 'type' => 'repeater', 'label' => 'Card text for this page (optional)', 'maxItems' => 12, 'fields' => [
+                        ['name' => 'program', 'type' => 'reference', 'source' => 'program_slugs', 'label' => 'Program', 'required' => true],
+                        ['name' => 'text', 'type' => 'textarea', 'label' => 'Card text', 'max' => 500, 'required' => true],
+                    ]],
                 ],
             ],
             'events_carousel' => [
@@ -790,7 +830,8 @@ class SectionRegistry
                 'description' => 'Two-column icon list in a lavender panel, optionally in tabs (e.g. Education Loan Assistance, Why Partner with NAMTECH?).',
                 'fields' => [
                     ...$heading, $body,
-                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['panel' => 'Icon list in a lavender panel', 'band' => 'Names in a full-width grey row (like a logo strip, first tab only)']],
+                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['panel' => 'Icon list in a lavender panel', 'band' => 'Names in a full-width grey row (like a logo strip, first tab only)', 'tiles' => 'White tiles on lavender, three then two (first tab only)']],
+                    ['name' => 'footer', 'type' => 'textarea', 'label' => 'Note below the tiles', 'max' => 300],
                     ['name' => 'tabs', 'type' => 'repeater', 'label' => 'Tabs (one tab = no tab bar)', 'minItems' => 1, 'maxItems' => 8, 'fields' => [
                         ['name' => 'label', 'type' => 'text', 'label' => 'Tab label', 'max' => 40],
                         ['name' => 'items', 'type' => 'repeater', 'label' => 'Items', 'maxItems' => 16, 'fields' => [
@@ -831,10 +872,65 @@ class SectionRegistry
                     ]],
                 ],
             ],
+            'projects' => [
+                'label' => 'Projects with side list',
+                'group' => 'Cards',
+                'description' => 'Initiatives one after another, with their names listed beside them (e.g. Areas to Support).',
+                'fields' => [
+                    ['name' => 'list_label', 'type' => 'text', 'label' => 'Side list title', 'max' => 40],
+                    ['name' => 'items', 'type' => 'repeater', 'label' => 'Projects', 'minItems' => 1, 'maxItems' => 8, 'fields' => [
+                        ['name' => 'title', 'type' => 'text', 'label' => 'Name', 'max' => 120, 'required' => true],
+                        ['name' => 'anchor', 'type' => 'slug', 'label' => 'Link anchor'],
+                        ['name' => 'image', 'type' => 'image', 'label' => 'Photo'],
+                        ['name' => 'body', 'type' => 'richtext', 'label' => 'Text (use headings for parts such as "The Initiative")'],
+                        ['name' => 'aims_heading', 'type' => 'text', 'label' => 'Aims heading', 'max' => 120],
+                        ['name' => 'aims', 'type' => 'repeater', 'label' => 'Aims', 'maxItems' => 8, 'fields' => [
+                            $icon,
+                            ['name' => 'text', 'type' => 'text', 'label' => 'Aim', 'max' => 200, 'required' => true],
+                        ]],
+                        ['name' => 'goals_heading', 'type' => 'text', 'label' => 'Supported goals heading', 'max' => 120],
+                        ['name' => 'goals', 'type' => 'repeater', 'label' => 'Supported goals', 'maxItems' => 3, 'fields' => [
+                            $icon,
+                            ['name' => 'title', 'type' => 'text', 'label' => 'Goal', 'max' => 40, 'required' => true],
+                            ['name' => 'text', 'type' => 'textarea', 'label' => 'Text', 'max' => 240],
+                        ]],
+                        ['name' => 'note', 'type' => 'textarea', 'label' => 'Closing note', 'max' => 400],
+                    ]],
+                ],
+            ],
+            'giving_channels' => [
+                'label' => 'Giving channels',
+                'group' => 'Cards',
+                'description' => 'Text and a contact beside the logos and links of giving platforms.',
+                'fields' => [
+                    ...$heading,
+                    ['name' => 'body', 'type' => 'richtext', 'label' => 'Text'],
+                    ['name' => 'contact_name', 'type' => 'text', 'label' => 'Contact name', 'max' => 120],
+                    ['name' => 'contact_role', 'type' => 'text', 'label' => 'Contact role', 'max' => 120],
+                    ['name' => 'contact_email', 'type' => 'email', 'label' => 'Contact email'],
+                    ['name' => 'cta_label', 'type' => 'text', 'label' => 'Button label', 'max' => 40],
+                    ['name' => 'cta_url', 'type' => 'url', 'label' => 'Button link'],
+                    ['name' => 'channels', 'type' => 'repeater', 'label' => 'Platforms', 'maxItems' => 4, 'fields' => [
+                        ['name' => 'name', 'type' => 'text', 'label' => 'Name', 'max' => 80, 'required' => true],
+                        ['name' => 'logo', 'type' => 'image', 'label' => 'Logo'],
+                        ['name' => 'url', 'type' => 'url', 'label' => 'Link'],
+                    ]],
+                ],
+            ],
+            'unlock_gate' => [
+                'label' => 'Unlock form (case studies)',
+                'group' => 'Forms',
+                'description' => 'Sections placed after this one open only once the visitor sends the "Unlock Full Case Study" form. Remove it to show everything.',
+                'fields' => [
+                    ['name' => 'heading', 'type' => 'text', 'label' => 'Heading', 'max' => 120],
+                    ['name' => 'body', 'type' => 'textarea', 'label' => 'Text', 'max' => 300],
+                    ['name' => 'cta_label', 'type' => 'text', 'label' => 'Button label', 'max' => 40],
+                ],
+            ],
             'accordion_media' => [
-                'label' => 'Expanding rows with image',
+                'label' => 'Stacking cards with image',
                 'group' => 'Text',
-                'description' => 'Centred heading and rows that expand to show an image and text (e.g. Current Gaps in Tech-Vocational Education).',
+                'description' => 'Centred heading and photo-and-text cards that stack while scrolling (e.g. Current Gaps in Tech-Vocational Education).',
                 'fields' => [
                     ...$heading,
                     ['name' => 'items', 'type' => 'repeater', 'label' => 'Rows', 'minItems' => 1, 'maxItems' => 8, 'fields' => [
@@ -871,7 +967,7 @@ class SectionRegistry
                             ['name' => 'date', 'type' => 'text', 'label' => 'Date (optional)', 'max' => 40],
                             ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 120, 'required' => true],
                             ['name' => 'subtitle', 'type' => 'text', 'label' => 'Highlighted item', 'max' => 140, 'help' => 'With a highlighted item, the text sits between two lines under it.'],
-                            ['name' => 'text', 'type' => 'textarea', 'label' => 'Text', 'max' => 400],
+                            ['name' => 'text', 'type' => 'textarea', 'label' => 'Text', 'max' => 700],
                             ['name' => 'link_url', 'type' => 'url', 'label' => 'Link'],
                         ]],
                     ]],
@@ -883,7 +979,8 @@ class SectionRegistry
                 'description' => 'Tabs, each containing a row of outlined icon cards (e.g. Hubs and Spokes Model).',
                 'fields' => [
                     ...$heading, $body, ...$cta('cta', 'Button'), $tone,
-                    ['name' => 'tabs', 'type' => 'repeater', 'label' => 'Tabs', 'minItems' => 1, 'maxItems' => 6, 'fields' => [
+                    ['name' => 'layout', 'type' => 'select', 'label' => 'Style', 'options' => ['joined' => 'Joined icon cards', 'carousel' => 'Scrolling tabs over a carousel of outlined cards (no icons or button)']],
+                    ['name' => 'tabs', 'type' => 'repeater', 'label' => 'Tabs', 'minItems' => 1, 'maxItems' => 8, 'fields' => [
                         ['name' => 'label', 'type' => 'text', 'label' => 'Tab label', 'max' => 40, 'required' => true],
                         ['name' => 'cards', 'type' => 'repeater', 'label' => 'Cards', 'maxItems' => 8, 'fields' => [
                             $icon,
@@ -972,6 +1069,9 @@ class SectionRegistry
                 'description' => 'Choose a level and program to see its placement figures, report and recruiters.',
                 'fields' => [
                     ['name' => 'heading', 'type' => 'text', 'label' => 'Heading', 'max' => 120],
+                    ['name' => 'logo_partners', 'type' => 'repeater', 'label' => 'Recruiter logos: only these partners, in this order (optional)', 'maxItems' => 12, 'fields' => [
+                        ['name' => 'partner', 'type' => 'reference', 'source' => 'partner_slugs', 'label' => 'Partner', 'required' => true],
+                    ]],
                     ['name' => 'items', 'type' => 'repeater', 'label' => 'Programs', 'minItems' => 1, 'maxItems' => 30, 'fields' => [
                         ['name' => 'level', 'type' => 'text', 'label' => 'Level label (first dropdown)', 'max' => 60, 'required' => true],
                         ['name' => 'program', 'type' => 'text', 'label' => 'Program name', 'max' => 160, 'required' => true],
@@ -998,6 +1098,8 @@ class SectionRegistry
             'document' => 'Document', 'building' => 'Building', 'calendar' => 'Calendar', 'clock' => 'Clock', 'pin' => 'Location',
             'check' => 'Check', 'bank' => 'Bank', 'rupee' => 'Rupee', 'id' => 'ID card', 'portfolio' => 'Portfolio', 'trend' => 'Trend',
             'sparkle' => 'Sparkle', 'cap' => 'Mortar board', 'bolt' => 'Energy', 'drone' => 'Drone', 'magnet' => 'Magnet', 'code' => 'Code',
+            'plant' => 'Factory (rounded)', 'pencilRuler' => 'Pencil and ruler', 'globeCap' => 'Globe and cap', 'cubeCap' => 'Cap (outline)',
+            'ideaFlow' => 'Idea to shapes', 'ideaBolt' => 'Idea bulb',
         ];
     }
 

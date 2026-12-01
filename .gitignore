@@ -27,3 +27,4 @@ backend/.phpunit.result.cache
 
 # Live settings for the Bluehost zip (contains secrets)
 deploy/bluehost.env
+deploy/.last-push.json

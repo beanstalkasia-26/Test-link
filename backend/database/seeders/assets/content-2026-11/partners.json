@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Siemens",
+  "text": "NAMTECH’s strategic partnership with Siemens strengthens learning in smart manufacturing, automation, and technical education. The collaboration focuses on experiential learning, hands-on training, co-developed curricula, and advanced learning infrastructure to prepare learners for Industry 4.0.",
+  "academic": false
+ },
+ {
+  "name": "ABB",
+  "text": "In collaboration with ABB, NAMTECH advances robotics education and supports India’s transition towards automation. The collaboration bridges the skills gap through industry-grade equipment, experiential learning, knowledge sharing via ABB’s experts, applied research, and immersive industry exposure, equipping learners with practical expertise in robotics and automation.",
+  "academic": false
+ },
+ {
+  "name": "AM/NS INDIA",
+  "text": "A strategic partnership advancing India's manufacturing and materials ecosystem through industry-aligned education, experiential learning, co-developed curricula, and applied research, leveraging AM/NS India's expertise in advanced manufacturing and sustainable steelmaking to nurture future-ready engineering talent.",
+  "academic": false
+ },
+ {
+  "name": "Schneider Electric, Global / India",
+  "text": "Through its partnership with Schneider Electric, NAMTECH advances smart manufacturing education through industry-grade infrastructure, advanced training labs, and experiential learning",
+  "academic": false
+ },
+ {
+  "name": "Festo",
+  "text": "This collaboration brings together Festo's expertise in automation technology and industrial didactics with NAMTECH's vision for advanced manufacturing education through development of state-of-the-art laboratories, industry-aligned curricula, and immersive Industry 4.0 learning experiences.",
+  "academic": false
+ },
+ {
+  "name": "Micron",
+  "text": "NAMTECH’s partnership with Micron helps address semiconductor education and industry requirements through curriculum development, infrastructure enhancement, experiential training, and industry exposure, connecting students with emerging opportunities in India's expanding semiconductor ecosystem.",
+  "academic": false
+ },
+ {
+  "name": "Cisco",
+  "text": "NAMTECH’s collaboration with Cisco is helping advance digital capabilities in manufacturing through industry-co-created curricula, enhanced learning infrastructure, and hands-on training in cybersecurity and networking, to prepare future-ready professionals.",
+  "academic": false
+ },
+ {
+  "name": "ASDC",
+  "text": "A collaboration strengthening India's automotive skilling ecosystem through industry-aligned curriculum design, content development, and delivery of vocational upskilling programmes, leveraging ASDC's sectoral expertise to advance technical education and workforce readiness under NAMTECH's School of Technical Education.",
+  "academic": false
+ },
+ {
+  "name": "ICICI Foundation",
+  "text": "NAMTECH’s collaboration with ICICI Foundation is a catalyst for inclusive workforce development, bringing together technical education, digital infrastructure, and grassroots engagement to extend quality skilling opportunities to underserved communities and create pathways to sustainable livelihoods.",
+  "academic": false
+ },
+ {
+  "name": "Rockwell Automation",
+  "text": "NAMTECH’s partnership with Rockwell Automation is advancing smart manufacturing and industrial automation education through co-developed curriculum electives, specialised training facilities equipped with proprietary technologies, and hands-on industry exposure. The collaboration leverages Rockwell Automation's expertise in automation to prepare future-ready professionals for Industry 4.0 and sustainable manufacturing.",
+  "academic": false
+ },
+ {
+  "name": "Analog Devices",
+  "text": "A bridge between semiconductor research, academic learning, and industry application, bringing Analog Devices' technological expertise into curriculum development, advanced laboratory creation, and practical talent development initiatives.",
+  "academic": false
+ },
+ {
+  "name": "FANUC",
+  "text": "A collaboration advancing robotics and precision engineering education through co-developed curriculum electives, the establishment of a Centre of Excellence in Robotics, and expanded ITI outreach initiatives, leveraging FANUC's global expertise in CNC and robotics technology to strengthen India's smart manufacturing talent ecosystem.",
+  "academic": false
+ },
+ {
+  "name": "L&T Heavy Engineering",
+  "text": "NAMTECH’s partnership with L&T Heavy Engineering is helping build a platform for experiential learning in advanced manufacturing, bringing real-world industrial challenges such as drone-based surveillance into academic projects while building capabilities in AI/ML, automation, and emerging manufacturing technologies.",
+  "academic": false
+ },
+ {
+  "name": "Hi-Tech Pipes",
+  "text": "A collaboration strengthening India's smart manufacturing talent ecosystem through industry-supported campus infrastructure development and mutually identified projects, combining HITECH PIPES' manufacturing expertise with NAMTECH's focus on industrial AI, advanced automation, and future-ready engineering education.",
+  "academic": false
+ },
+ {
+  "name": "Surya Roshni",
+  "text": "NAMTECH’s partnership with Surya Roshni is an enabler of advanced manufacturing education, supporting campus development through targeted financial grants and industry-funded initiatives to strengthen learning infrastructure and build capabilities across industrial AI and advanced automation.",
+  "academic": false
+ },
+ {
+  "name": "KPMG in India",
+  "text": "The collaboration is advancing sustainability education and responsible manufacturing through industry-aligned learning, global ESG perspectives, and practical exposure to sustainable business practices, leveraging KPMG in India's expertise in sustainability advisory to prepare future-ready professionals for India's green industrial transition.",
+  "academic": false
+ },
+ {
+  "name": "NTPC",
+  "text": "NTPC is supporting the establishment of the Experiential Learning Center for Sustainable Energy and Circularity (ELC:SEC) through its Corporate Social Responsibility (CSR) initiative, enabling the development of experiential learning infrastructure, capacity-building programmes and outreach initiatives focused on sustainable energy and circularity.",
+  "academic": true
+ },
+ {
+  "name": "ArcelorMittal Design and Engineering Centre",
+  "text": "NAMTECH’s pioneering collaboration with ArcelorMittal Design and Engineering Centre (AMDEC) is advancing heavy industry education through an industry-embedded postgraduate programme, integrating academic rigour with live projects, assured industry internships, and direct engagement with engineering experts to develop future-ready leaders equipped for industrial transformation.",
+  "academic": false
+ },
+ {
+  "name": "Massachusetts Institute of Technology Department of Mechanical Engineering, United States",
+  "text": "In collaboration with MIT’s Department of Mechanical Engineering, NAMTECH brings the renowned MIT 2.008 Manufacturing course to India — combining core manufacturing principles with hands-on application, from product design and process planning to production systems and optimization.",
+  "academic": true
+ },
+ {
+  "name": "Carnegie Mellon University, United States",
+  "text": "Through its collaboration with Carnegie Mellon University, NAMTECH leverages CMU’s expertise in learning science, digital education, and technology-enabled learning to develop and share advanced learning resources and methodologies with ITIs, strengthening the quality and reach of technical education. The collaboration also supports faculty training and learning science research.",
+  "academic": true
+ },
+ {
+  "name": "Indian Institute of Technology (IIT), Roorkee",
+  "text": "Together with IIT Roorkee, and supported by National Thermal Power Corporation (NTPC), NAMTECH has established the Experiential Learning Center for Sustainable Energy & Circularity (ELC:SEC) to advance applied research, industry-focused learning, and technology-led solutions for a more energy-efficient and resource-resilient industrial future.",
+  "academic": true
+ },
+ {
+  "name": "ITEES, Singapore",
+  "text": "NAMTECH’s collaboration with ITE Education Services is helping advance Industry 4.0 education to ITI and Diploma holders through globally benchmarked, co-developed curricula, and a strengthened trainer ecosystem. Over the last two years, the partnership has trained more than 100 trainers and impacted over 3,600 learners.",
+  "academic": true
+ },
+ {
+  "name": "Technical University of Munich (TUM ASIA), Singapore",
+  "text": "NAMTECH’s partnership with Technical University of Munich (TUM Asia) is enabling globally benchmarked Industry 4.0 education, embedding evolving industrial standards into NAMTECH's programmes through curriculum enhancement, innovative pedagogy, international training, and joint academic certification.",
+  "academic": true
+ },
+ {
+  "name": "Purdue University Northwest (PNW), United States",
+  "text": "The NAMTECH-PNW collaboration seeks to advance smart manufacturing education through customised, experiential engineering programmes, international faculty engagement, and specialised academic modules, complemented by an exclusive 1+1 pathway enabling NAMTECH students to pursue a Master of Science in Mechanical Engineering at Purdue University Northwest, Indiana.",
+  "academic": true
+ }
+]

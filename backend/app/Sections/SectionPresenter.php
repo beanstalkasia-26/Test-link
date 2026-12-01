@@ -19,6 +19,7 @@ use App\Models\School;
 use App\Models\Statistic;
 use App\Support\Fields;
 use App\Support\HtmlSanitizer;
+use App\Support\LogoMark;
 use App\Support\Presenters;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -65,23 +66,35 @@ class SectionPresenter
         return $data;
     }
 
+    /** A wide program slide that links to a published program also shows that program's mode, intake and duration. */
+    private function programSlides(array $items): array
+    {
+        $slug = fn (array $item): ?string => str_starts_with($item['link_url'] ?? '', '/programs/') ? basename($item['link_url']) : null;
+        $programs = Program::query()->published()->with('image')
+            ->whereIn('slug', array_filter(array_map($slug, $items)))->get()->keyBy('slug');
+
+        return array_map(function (array $item) use ($programs, $slug): array {
+            $program = $programs->get($slug($item));
+
+            return $program
+                ? $item + ['program' => array_merge(Presenters::programCard($program), array_filter(['summary' => $item['body'] ?? null]))]
+                : $item;
+        }, $items);
+    }
+
     private function resolve(string $type, array $data): array
     {
         return match ($type) {
+            'media_cards' => ($data['layout'] ?? null) === 'program_slides'
+                ? array_merge($data, ['items' => $this->programSlides($data['items'] ?? [])])
+                : $data,
             'academics_tabs' => array_merge($data, [
                 'schools' => School::query()->published()->with('image')->orderBy('sort_order')->get()->map(Presenters::schoolCard(...))->all(),
                 'centres' => Centre::query()->published()->with('image')->orderBy('sort_order')->get()->map(Presenters::centreCard(...))->all(),
                 'programs' => Program::query()->published()->with('image')
                     ->when($data['featured_only'] ?? false, fn ($q) => $q->where('is_featured', true))
                     ->orderBy('sort_order')->limit(12)->get()->map(Presenters::programCard(...))->all(),
-                'program_groups' => collect(['undergraduate' => 'UG Programs', 'postgraduate' => 'PG Programs', 'executive' => 'Executive Education', 'technical' => 'iPTP'])
-                    ->map(fn (string $label, string $level) => [
-                        'key' => $level,
-                        'label' => $label,
-                        'programs' => Program::query()->published()->with('image')->where('level', $level)
-                            ->when($data['featured_only'] ?? false, fn ($q) => $q->where('is_featured', true))
-                            ->orderBy('sort_order')->get()->map(Presenters::programCard(...))->all(),
-                    ])->filter(fn (array $group) => $group['programs'] !== [])->values()->all(),
+                'program_groups' => $this->homeProgramGroups($data),
             ]),
             'program_levels' => array_merge($data, [
                 'items' => array_map(fn (array $item) => $item + [
@@ -90,7 +103,7 @@ class SectionPresenter
                 ], $data['items'] ?? []),
             ]),
             'partners_showcase' => array_merge($data, [
-                'logos' => $this->partners($data['category'] ?? null)->filter(fn (Partner $p) => $p->logo)->map(Presenters::partnerLogo(...))->values()->all(),
+                'logos' => $this->showcaseLogos($data),
                 'stories' => $this->partnerStories($data),
             ]),
             'logo_strip' => array_merge($data, [
@@ -147,7 +160,10 @@ class SectionPresenter
                     ->latest('published_on')->limit(8)->get()->map(Presenters::publicationCard(...))->all(),
             ]),
             'program_finder' => array_merge($data, [
-                'schools' => School::query()->published()->orderBy('sort_order')->get(['id', 'name'])->toArray(),
+                // Only schools that have a program at this level can narrow the list to something.
+                'schools' => School::query()->published()
+                    ->whereHas('programs', fn ($q) => $q->published()->when($data['level'] ?? null, fn ($p, $level) => $p->where('level', $level)))
+                    ->orderBy('sort_order')->get(['id', 'name'])->toArray(),
                 'programs' => Program::query()->published()->with('image')
                     ->when($data['level'] ?? null, fn ($q, $level) => $q->where('level', $level))
                     ->orderBy('sort_order')->get()->map(fn (Program $p) => Presenters::programCard($p) + ['school_id' => $p->school_id, 'apply_url' => $p->apply_url])->all(),
@@ -158,7 +174,8 @@ class SectionPresenter
                     ->orderBy('sort_order')->orderBy('closes_on')->get()->map(Presenters::jobCard(...))->all(),
             ]),
             'placement_trends' => array_merge($data, [
-                'logos' => ($data['show_logos'] ?? false) ? $this->partners(null)->filter(fn (Partner $p) => $p->logo)->take(6)->map(Presenters::partnerLogo(...))->values()->all() : [],
+                // Recruiter logos keep their own colours.
+                'logos' => ($data['show_logos'] ?? false) ? $this->recruiterLogos($data) : [],
             ]),
             'rich_text' => ($data['toc'] ?? false)
                 ? (fn (array $anchored) => array_merge($data, ['body' => $anchored['html'], 'toc_items' => $anchored['toc']]))(HtmlSanitizer::withHeadingAnchors($data['body'] ?? null))
@@ -172,11 +189,55 @@ class SectionPresenter
         };
     }
 
+    /** The home page always offers all four kinds of program; a kind with none published shows marked sample cards. */
+    private function homeProgramGroups(array $data): array
+    {
+        $samples = new SampleContent;
+
+        return collect(['undergraduate' => 'Bachelor Programs', 'postgraduate' => 'Master Programs', 'technical' => 'iPTP', 'executive' => 'Executive Programs'])
+            ->map(function (string $label, string $level) use ($data, $samples): array {
+                $programs = Program::query()->published()->with('image')->where('level', $level)
+                    ->when($data['featured_only'] ?? false, fn ($q) => $q->where('is_featured', true))
+                    ->orderBy('sort_order')->get()->map(Presenters::programCard(...))->all();
+
+                return [
+                    'key' => $level,
+                    'label' => $label,
+                    'sample' => $programs === [],
+                    'programs' => $programs ?: $samples->programs($label),
+                ];
+            })->values()->all();
+    }
+
     private function partners(?string $category): Collection
     {
-        return Partner::query()->published()->with('logo', 'image')
+        return Partner::query()->published()->with('logo', 'image', 'category')
             ->when($category, fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $category)))
             ->orderBy('sort_order')->get();
+    }
+
+    private function recruiterLogos(array $data): array
+    {
+        $chosen = collect($data['logo_partners'] ?? [])->pluck('partner')->filter()->values();
+
+        return $this->partners(null)
+            ->filter(fn (Partner $p): bool => $p->logo && ($chosen->isEmpty() || $chosen->contains($p->slug)))
+            ->sortBy(fn (Partner $p) => $chosen->isEmpty() ? 0 : $chosen->search($p->slug))
+            ->take($chosen->isEmpty() ? 6 : $chosen->count())
+            ->map(fn (Partner $p): array => Presenters::partnerLogo($p))->values()->all();
+    }
+
+    /** The logo row shows the partnership category, or exactly the partners a page lists, in its order. */
+    private function showcaseLogos(array $data): array
+    {
+        $chosen = collect($data['logo_partners'] ?? [])->pluck('partner')->filter()->values();
+
+        return $this->partners($chosen->isEmpty() ? ($data['category'] ?? null) : null)
+            ->filter(fn (Partner $p): bool => $p->logo && ($chosen->isEmpty() || $chosen->contains($p->slug)))
+            ->sortBy(fn (Partner $p) => $chosen->isEmpty() ? 0 : $chosen->search($p->slug))
+            // Rows of partner logos use the evened-out version of each logo.
+            ->map(fn (Partner $p): array => array_merge(Presenters::partnerLogo($p), ['logo' => LogoMark::for($p->logo)]))
+            ->values()->all();
     }
 
     private function partnerStories(array $data): array
@@ -185,11 +246,25 @@ class SectionPresenter
             return [];
         }
 
+        // A page may write its own cards instead of using the partner records.
+        $written = collect($data['custom_stories'] ?? [])->filter(fn (array $item): bool => filled($item['name'] ?? null))->values();
+        if ($written->isNotEmpty()) {
+            return $written->map(fn (array $item, int $i): array => [
+                'id' => 'story-'.$i, 'name' => $item['name'], 'summary' => $item['summary'] ?? null,
+                'image' => $item['image'] ?? null, 'url' => $item['url'] ?? null,
+            ])->all();
+        }
+
         $covers = collect($data['story_images'] ?? [])->filter(fn (array $item): bool => ! empty($item['image']))->values();
-        $preferredSlugs = $covers->pluck('slug');
-        $stories = $this->partners($data['category'] ?? null)
-            ->filter(fn (Partner $partner): bool => $preferredSlugs->contains($partner->slug)
-                || ($partner->is_featured && ($partner->image || ($data['stories_layout'] ?? null) === 'text')))
+        // A page may name exactly which partners to show, or ask for every partner in the category.
+        $only = collect($data['only'] ?? [])->pluck('partner')->filter()->values();
+        // Cards follow the cover-image list, or the list of named partners when the page asks for that order.
+        $preferredSlugs = ($data['ordered'] ?? false) && $only->isNotEmpty() ? $only : $covers->pluck('slug');
+        $everyone = (bool) ($data['all_partners'] ?? false);
+        $stories = $this->partners($only->isEmpty() ? ($data['category'] ?? null) : null)
+            ->filter(fn (Partner $partner): bool => $only->isNotEmpty() ? $only->contains($partner->slug)
+                : ($everyone || $preferredSlugs->contains($partner->slug)
+                    || ($partner->is_featured && ($partner->image || ($data['stories_layout'] ?? null) === 'text'))))
             ->sortBy(fn (Partner $partner): int => $preferredSlugs->search($partner->slug, strict: true) !== false
                 ? (int) $preferredSlugs->search($partner->slug, strict: true) : $preferredSlugs->count())
             ->map(function (Partner $partner) use ($covers): array {
@@ -218,8 +293,11 @@ class SectionPresenter
     {
         $custom = collect($data['custom_logos'] ?? [])->filter(fn (array $item): bool => ! empty($item['logo']))->values();
         $logos = $custom->isNotEmpty()
-            ? $custom->map(fn (array $item, int $i): array => ['id' => 'logo-'.$i, 'name' => $item['name'] ?? '', 'url' => null, 'logo' => $item['logo']])->all()
-            : $this->partners($data['category'] ?? null)->filter(fn (Partner $p) => $p->logo)->map(Presenters::partnerLogo(...))->values()->all();
+            ? $custom->map(fn (array $item, int $i): array => ['id' => 'logo-'.$i, 'name' => $item['name'] ?? '', 'url' => null,
+                'logo' => LogoMark::for($this->media->get($item['logo']['id'] ?? 0)) ?? $item['logo']])->all()
+            : $this->partners($data['category'] ?? null)->filter(fn (Partner $p) => $p->logo)
+                // Rows of partner logos use the evened-out version of each logo.
+                ->map(fn (Partner $p): array => array_merge(Presenters::partnerLogo($p), ['logo' => LogoMark::for($p->logo)]))->values()->all();
 
         if (! $logos && ($data['sample_when_empty'] ?? false)) {
             $logos[] = ['id' => 'sample-partner', 'name' => 'Sample partner', 'logo' => null];
@@ -250,7 +328,16 @@ class SectionPresenter
     {
         $cards = Program::query()->published()->with('image')
             ->when($data['school'] ?? null, fn ($q, $school) => $q->whereHas('school', fn ($s) => $s->where('slug', $school)))
-            ->orderBy('sort_order')->get()->map(Presenters::programCard(...))->values();
+            ->orderBy('sort_order')->get();
+        // A page may describe a program in its own words without changing the program itself. The tabs then
+        // follow the order of those descriptions.
+        $texts = collect($data['summaries'] ?? [])->pluck('text', 'program');
+        $places = $texts->keys()->flip();
+        $cards = $cards->sortBy(fn (Program $program): int => $places[$program->slug] ?? $places->count())->values();
+        $cards = $cards->map(fn (Program $program) => array_merge(
+            Presenters::programCard($program),
+            $texts->has($program->slug) ? ['summary' => $texts[$program->slug]] : [],
+        ))->values();
 
         return $cards->map(fn (array $card, int $i) => [
             'key' => 'program-'.$card['id'],

@@ -115,12 +115,26 @@ export default function Footer() {
 
                 {shown('show_footer_contact') ? (
                     <div className="nt-footer__contact">
-                        {settings.address ? (
+                        {settings.address || settings.registered_office || settings.cin ? (
                             <div>
                                 <Icon name="pin" />
                                 <div>
-                                    <strong>{settings.address_title || 'Address'}</strong>
-                                    <address>{settings.address}</address>
+                                    {settings.address ? (
+                                        <>
+                                            <strong>{settings.address_title || 'Address'}</strong>
+                                            <address>{settings.address}</address>
+                                        </>
+                                    ) : null}
+                                    {settings.registered_office ? (
+                                        <p className="nt-footer__registered">
+                                            <strong>Registered Office:</strong> {settings.registered_office}
+                                        </p>
+                                    ) : null}
+                                    {settings.cin ? (
+                                        <p className="nt-footer__registered">
+                                            <strong>Corporate Identity Number (CIN):</strong> {settings.cin}
+                                        </p>
+                                    ) : null}
                                 </div>
                             </div>
                         ) : null}

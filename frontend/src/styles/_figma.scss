@@ -1,0 +1,4443 @@
+// Inner pages, measured from the Figma 1440px frames. The home page is excluded.
+// Section padding stays on --nt-section-y.
+$nt-inner: 'main:not(:has(> .nt-page--home))';
+
+:where(#{unquote($nt-inner)}) {
+    h2 {
+        font-weight: 500;
+    }
+    .nt-h2 {
+        font-weight: 500;
+        line-height: 1.185;
+    }
+    .nt-lead {
+        line-height: 1.625rem;
+    }
+
+    // Section tabs under the hero.
+    .nt-subnav a {
+        font-size: 0.875rem;
+        padding: 1.625rem 1.5rem;
+    }
+
+    // Outlined and joined cards: 20px dark title, 14/22 body.
+    .nt-joined-card,
+    .nt-icon-card {
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.75rem;
+            color: #111;
+        }
+        p {
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+            color: #333;
+        }
+    }
+
+    // People: top rule, dark name, summary, link.
+    .nt-leader-card {
+        border-top: 1px solid $nt-border;
+        padding-top: 1.875rem;
+        display: flex;
+        flex-direction: column;
+        .nt-leader-card__media {
+            aspect-ratio: 1;
+            border-radius: 0;
+            margin-bottom: 2rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #111;
+            margin-bottom: 1.25rem;
+        }
+        p {
+            color: #333;
+            line-height: 1.625rem;
+            min-height: 3.25rem;
+        }
+        .nt-link-arrow {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+    }
+
+    // Events list.
+    .nt-event-row {
+        border: 0;
+        border-radius: 0;
+        background: $nt-lavender;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: 20rem 1fr;
+            min-height: 25rem;
+        }
+        &__body {
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: clamp(1.5rem, 3.3vw, 3rem);
+            h2 {
+                font-size: 1.75rem;
+                a {
+                    color: #111;
+                }
+            }
+            p {
+                font-size: 1rem;
+                line-height: 1.625rem;
+            }
+            .nt-btn {
+                position: relative;
+                z-index: 2;
+            }
+        }
+        &__subtitle {
+            color: $nt-primary;
+        }
+    }
+
+    // Media listing opens with a plain title, as drawn.
+    .nt-listing-intro {
+        padding-top: var(--nt-section-y);
+        h1 {
+            font-size: clamp(2.25rem, 3.75vw, 3.375rem);
+            font-weight: 500;
+            color: $nt-ink;
+            margin-bottom: 1.5rem;
+        }
+        p {
+            font-size: 1rem;
+            line-height: 1.625rem;
+            margin: 0;
+        }
+    }
+
+    .nt-featured-post {
+        border-radius: 0;
+        background: $nt-primary;
+        color: #fff;
+        &__body {
+            justify-content: center;
+            p,
+            time,
+            .nt-link-arrow {
+                color: #fff;
+            }
+            h2 {
+                font-size: 1.25rem;
+                a {
+                    color: #fff;
+                }
+            }
+            .nt-tag {
+                background: transparent;
+                border: 1px solid #fff;
+                color: #fff;
+            }
+        }
+    }
+
+    // Admission dates: one joined block, middle column deeper.
+    .nt-date-tables {
+        @include media-breakpoint-up(md) {
+            gap: 0;
+        }
+        .nt-date-table {
+            border: 0;
+            border-radius: 0;
+            background: $nt-lavender;
+            color: #333;
+            padding: 2rem;
+            &:nth-child(even) {
+                background: #e8e0fd;
+            }
+            h3 {
+                color: $nt-ink;
+                font-weight: 500;
+                margin-bottom: 3rem;
+            }
+            > svg {
+                color: $nt-accent;
+            }
+            dt {
+                color: #333;
+            }
+            dd {
+                color: #111;
+            }
+            dl div {
+                border-top: 0;
+                border-bottom: 1px solid rgba($nt-ink, 0.12);
+            }
+        }
+    }
+
+    // Listing filters sit on a lavender panel.
+    .nt-filters,
+    .nt-sidebar-filter {
+        background: $nt-lavender;
+        border: 0;
+        border-radius: 0;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .nt-page-hero:not(.nt-page-hero--plain) {
+            .nt-page-hero__grid {
+                min-height: 45rem;
+            }
+            h1 {
+                font-size: 2.75rem;
+                line-height: 3.25rem;
+            }
+            .nt-page-hero__body {
+                font-size: 1rem;
+                line-height: 1.625rem;
+            }
+            .nt-page-hero__content .nt-btn {
+                min-height: 3.5rem;
+                min-width: 11.5rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        .nt-leaders {
+            column-gap: 2.5rem;
+        }
+    }
+
+    // 80px side margins on the 1440px frame.
+    @media (min-width: 1400px) {
+        .container {
+            max-width: 80rem;
+            padding-inline: 0;
+        }
+    }
+}
+
+@media (min-width: 1400px) {
+    #{unquote($nt-inner)} {
+        --nt-edge: max(5rem, calc((100vw - 80rem) / 2));
+
+        .nt-page-hero .nt-page-hero__content {
+            padding-left: var(--nt-edge);
+        }
+        .nt-prog,
+        .nt-page--landing {
+            --nt-edge: max(5rem, calc((100vw - 80rem) / 2));
+        }
+        .nt-page--landing .container {
+            max-width: 80rem;
+        }
+        .nt-prog-tabs .container,
+        .nt-prog > .container {
+            max-width: 80rem;
+        }
+    }
+}
+
+// People pages open straight on the grid, as drawn. The heading stays for screen readers.
+.nt-page--default .nt-section:has(.nt-leaders) .nt-split-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// Person profiles: purple panel on the left, portrait filling the right half.
+@include media-breakpoint-up(lg) {
+    .nt-profile-hero {
+        background: $nt-primary;
+        color: #fff;
+        padding: 0;
+        > .container {
+            max-width: none;
+            padding: 0;
+        }
+        .nt-profile-hero__grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 45rem;
+            gap: 0;
+            align-items: stretch;
+        }
+        .nt-profile-hero__text {
+            order: 1;
+            align-self: center;
+            padding: 3rem 3.5rem 3rem var(--nt-edge);
+        }
+        .nt-profile-hero__media {
+            order: 2;
+            aspect-ratio: auto;
+            border-radius: 0;
+            position: relative;
+            min-height: 0;
+            picture,
+            img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: 50% 20%;
+            }
+        }
+        h1 {
+            color: #fff;
+            font-size: 2.75rem;
+        }
+        .nt-profile-hero__role,
+        a:not(.nt-btn) {
+            color: #fff;
+        }
+        .nt-pill {
+            border-color: rgba(#fff, 0.8);
+            color: #fff;
+            background: transparent;
+        }
+        .nt-btn {
+            background: #fff;
+            color: $nt-primary;
+        }
+        .nt-btn--outline {
+            background: transparent;
+            color: #fff;
+            border-color: #fff;
+        }
+    }
+    .nt-profile-split__aside {
+        border-left: 1px solid $nt-border;
+        padding-left: 3rem;
+    }
+}
+
+// Faculty detail panels sit on lavender, as drawn.
+.nt-profile-body .nt-profile-acc details {
+    background: $nt-lavender;
+    border: 0;
+    border-radius: 0.5rem;
+    padding-inline: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#{unquote($nt-inner)} {
+    // The wrapper already bleeds to the screen edge.
+    .nt-impact-detail .nt-carousel > .nt-carousel__track {
+        margin-right: 0;
+    }
+    // Wide gutters must not outgrow the 1rem page padding on smaller screens.
+    @include media-breakpoint-down(xxl) {
+        .row.g-5 {
+            --bs-gutter-x: 2rem;
+        }
+    }
+}
+
+// Article sidebar and headings.
+#{unquote($nt-inner)} {
+    .nt-toc nav {
+        background: $nt-lavender;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        ol {
+            margin-bottom: 0;
+            border-left: 0;
+        }
+        li a {
+            padding-inline: 0;
+            border-left: 0;
+        }
+    }
+    .nt-latest a {
+        font-size: 0.8125rem;
+    }
+    .nt-article {
+        line-height: 1.625rem;
+        h2,
+        h3 {
+            font-weight: 500;
+            color: $nt-ink;
+            margin-top: 2.5rem;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            font-size: 1.75rem;
+        }
+        h3 {
+            font-size: 1.375rem;
+        }
+        > :first-child {
+            margin-top: 0;
+        }
+    }
+}
+
+// Publications: lavender cards, two across on the list, side by side in the carousel.
+#{unquote($nt-inner)} {
+    .nt-pub-grid {
+        display: grid;
+        gap: 1.5rem;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    .nt-pub-card {
+        background: $nt-lavender;
+        border: 0;
+        border-radius: 0;
+        height: 100%;
+        .nt-pub-card__media {
+            aspect-ratio: 628 / 408;
+        }
+        .nt-pub-card__body {
+            padding: clamp(1.5rem, 3.3vw, 3rem);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .nt-pub-card__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0;
+            .nt-tag {
+                background: #fff;
+            }
+        }
+        h2,
+        h3 {
+            font-size: clamp(1.25rem, 1.95vw, 1.75rem);
+            line-height: 1.43;
+            font-weight: 500;
+            margin: 0;
+            a {
+                color: $nt-ink;
+                text-decoration: none;
+            }
+        }
+        .nt-pub-card__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 2rem;
+            padding-left: 1.1rem;
+            margin: 0;
+            font-size: 0.875rem;
+            color: $nt-primary;
+        }
+        .nt-pub-card__summary {
+            margin: 0;
+            line-height: 1.625rem;
+        }
+    }
+    .nt-carousel--publications .nt-pub-card {
+        display: grid;
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 19.5rem 1fr;
+            .nt-pub-card__media {
+                aspect-ratio: auto;
+                height: 100%;
+                min-height: 24.5rem;
+            }
+            .nt-pub-card__body {
+                justify-content: center;
+                padding: 2rem 3rem;
+            }
+        }
+    }
+}
+
+// Closing call-to-action band: large heading, copy on the left, button on the right.
+#{unquote($nt-inner)} {
+    .nt-h2 {
+        text-wrap: wrap;
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-cta-band {
+            .container {
+                flex-wrap: nowrap;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 3rem;
+            }
+            .container > div {
+                max-width: 56rem;
+            }
+            h2 {
+                font-size: 3.375rem;
+                line-height: 1.185;
+                font-weight: 500;
+                color: $nt-ink;
+                margin-bottom: 2rem;
+                max-width: 42rem;
+            }
+            p {
+                max-width: 43rem;
+                line-height: 1.625rem;
+            }
+            .nt-btn {
+                flex-shrink: 0;
+                min-width: 11.5rem;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    }
+}
+
+// Banner figures in one row, card spacing and figure sizes as drawn.
+#{unquote($nt-inner)} {
+    @include media-breakpoint-up(lg) {
+        .nt-page-hero .nt-page-hero__stats {
+            flex-wrap: nowrap;
+            > div {
+                flex: 0 1 10.5rem;
+            }
+        }
+        .nt-joined-card {
+            padding: 3rem 2rem 2.5rem;
+            > svg {
+                width: 2.5rem;
+                height: 2.5rem;
+                margin-bottom: 3.5rem;
+            }
+            h3 {
+                min-height: 3.5rem;
+                margin-bottom: 2rem;
+            }
+        }
+        .nt-stat-card {
+            padding: 2.5rem;
+            > svg {
+                margin-bottom: 2rem;
+            }
+            strong {
+                font-size: 3.375rem;
+                line-height: 1.15;
+                margin-bottom: 1.5rem;
+            }
+            .nt-stat-card__label {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+// Copy entered one point per line keeps its line breaks.
+.nt-statement__box p,
+.nt-timeline__text p {
+    white-space: pre-line;
+}
+
+// The outline button on a light hero needs the brand colour, not white.
+.nt-page-hero--light .nt-btn--ghost {
+    color: $nt-primary;
+    border-color: $nt-primary;
+}
+
+// The campus block reads in a narrower measure than its column.
+.nt-footer__contact > div:first-child > div {
+    max-width: 26rem;
+}
+
+// Registered office and company number, under the campus address.
+.nt-footer__contact .nt-footer__registered {
+    margin: 0.75rem 0 0;
+    line-height: 1.7;
+    text-wrap: pretty;
+
+    strong {
+        display: inline;
+        font-size: inherit;
+    }
+}
+
+// Blog artwork that exists only as a wide banner is shown whole, under the title, instead of being
+// cropped into half the hero and stretched.
+.nt-page-hero.nt-page-hero--banner {
+    .nt-page-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+    .nt-page-hero__content {
+        padding-block: clamp(2.5rem, 4vw, 4rem);
+        padding-inline: var(--nt-edge);
+        max-width: 70rem;
+    }
+    .nt-page-hero__media {
+        order: 0;
+        grid-row: auto;
+        min-height: 0;
+        width: 100%;
+        max-width: 100rem;
+        margin-inline: auto;
+    }
+}
+
+// The featured card keeps a banner at its own shape, with the text panel below it.
+.nt-blog-feature.nt-blog-feature--banner {
+    .nt-blog-feature__media {
+        min-height: 0;
+    }
+    .nt-blog-feature__panel {
+        position: relative;
+        width: auto;
+        min-height: 0;
+    }
+}
+
+// Core pillars, measured from the 1440px school frame: 960 x 456 cards, a 429 x 400 image inset 28px,
+// 270px between cards, and a light / darker lavender that alternates.
+@include media-breakpoint-up(lg) {
+    .nt-pillars--pill.nt-pillars--split {
+        .nt-pillars__nav + *,
+        .row > :last-child {
+            padding-top: 3rem;
+        }
+        .nt-pillar {
+            grid-template-columns: minmax(0, 1fr) 49%;
+            min-height: 28.5rem;
+            margin: 0 0 16.8rem -0.375rem;
+            padding: 1.75rem 1.75rem 1.75rem 3.5rem;
+            background: $nt-lavender;
+
+            &:nth-child(even) {
+                background: #e8e0fe;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+            &:first-child {
+                box-shadow: none;
+            }
+        }
+        .nt-pillar__text {
+            padding-block: 1.125rem 0.75rem;
+
+            h3 {
+                font-weight: 500;
+                font-size: 2rem;
+            }
+            p {
+                border-left-color: rgba($nt-accent, 0.45);
+                padding-left: 1.25rem;
+            }
+        }
+        .nt-pillar__media {
+            position: relative;
+            aspect-ratio: auto;
+            min-height: 25rem;
+
+            img {
+                position: absolute;
+                inset: 0;
+            }
+        }
+    }
+}
+
+// The school design rules off the overview from the core pillars.
+.nt-pillars--pill {
+    border-top: 1px solid $nt-border;
+}
+
+// Director's message with a headshot: photo on the left, message on the right, over the same dark wash.
+@include media-breakpoint-up(lg) {
+    .nt-quote-feature--portrait {
+        background: #1b1230;
+
+        > .nt-feature__media {
+            right: auto;
+            width: 50%;
+            mask-image: linear-gradient(to right, #000 70%, transparent);
+
+            img {
+                object-position: 50% 15%;
+            }
+        }
+    }
+}
+
+.nt-media-cards--partners {
+    .nt-prog-card h4,
+    .nt-prog-card__text {
+        display: block;
+        overflow: visible;
+    }
+}
+
+// On narrow screens the headshot comes first, so the message never covers the face.
+@include media-breakpoint-down(lg) {
+    .nt-quote-feature--portrait {
+        display: block;
+        background: #1b1230;
+
+        > .nt-feature__media {
+            position: relative;
+            aspect-ratio: 1;
+            max-height: 32rem;
+            width: 100%;
+
+            img {
+                object-position: 50% 15%;
+            }
+        }
+        > .nt-quote-feature__inner {
+            padding-block: 1.5rem 2.5rem;
+        }
+    }
+}
+
+// Eligibility criteria hold in place while the longer list of branches scrolls past.
+@include media-breakpoint-up(lg) {
+    .nt-elig:not(.nt-elig--branches) > :first-child {
+        position: sticky;
+        top: calc(var(--nt-header-offset, 6rem) + var(--nt-subnav-height, 4.5rem) + 2rem);
+        align-self: start;
+    }
+}
+
+// Outreach: each hero figure's label stays on one line, and the closing introduction runs the full width.
+.nt-page:has(.nt-card-tabs) {
+    @include media-breakpoint-up(lg) {
+        .nt-page-hero__stats {
+            dt,
+            dd {
+                white-space: nowrap;
+            }
+        }
+        .nt-card-tabs ~ .nt-section > .container > .nt-lead {
+            max-width: none;
+        }
+    }
+}
+
+// Program modules: introductions run the full content width (website change list), and four faculty fit one row.
+.nt-prog {
+    .nt-prog__intro {
+        max-width: none;
+    }
+    .nt-prog__headrow > .nt-prog__head {
+        flex: 1 1 24rem;
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-faculty-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}
+
+// Admissions, matched to the 1440px design.
+.nt-finder__intro {
+    max-width: none;
+}
+
+.nt-finder__card .nt-program-card {
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 60% 40%;
+        min-height: 32rem;
+
+        .nt-program-card__media {
+            position: relative;
+
+            .nt-media,
+            picture,
+            img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+.nt-steps-timeline {
+    display: grid;
+    gap: 2rem;
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+        gap: 4rem;
+        align-items: start;
+    }
+    &__media {
+        aspect-ratio: 400 / 400;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    &__panel {
+        background: $nt-lavender;
+        padding: clamp(1.5rem, 4vw, 3rem);
+    }
+    &__title {
+        color: $nt-ink;
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+    ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    li {
+        position: relative;
+        padding: 0 0 1.5rem 2.5rem;
+        border-left: 1px solid #d9cffb;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: -0.3rem;
+            top: 1rem;
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 50%;
+            background: $nt-lavender;
+            border: 1px solid $nt-primary;
+        }
+        &.is-active::before,
+        &.is-done::before {
+            background: $nt-primary;
+        }
+        &.is-done {
+            border-left-color: $nt-primary;
+        }
+        &:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+        span {
+            display: block;
+            font-size: 2rem;
+            color: rgba($nt-primary, 0.3);
+            margin-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 0.9375rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: $nt-muted;
+            margin: 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #d9cffb;
+        }
+        p {
+            margin: 0.75rem 0 0;
+            font-size: 0.875rem;
+        }
+        &.is-active span,
+        &.is-done span {
+            color: $nt-primary;
+        }
+        &.is-active h3,
+        &.is-done h3 {
+            color: $nt-ink;
+        }
+    }
+}
+
+// Eligibility: ruled columns and rows, not boxes.
+.nt-criteria li {
+    background: none;
+    border-radius: 0;
+    border-top: 1px solid $nt-border;
+    padding: 1.25rem 0 0;
+
+    span {
+        font-size: 1.125rem;
+    }
+}
+
+.nt-criteria ~ .nt-icon-list {
+    column-gap: 2rem;
+    row-gap: 0;
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    li {
+        border-width: 1px 0 0;
+        border-radius: 0;
+        padding: 1.4rem 0;
+    }
+}
+
+// Required documents: one joined, outlined row.
+.nt-checklists:has(> :nth-child(3)) {
+    gap: 0;
+    border: 1px solid $nt-lilac;
+
+    .nt-checklist {
+        border-width: 0 0 1px;
+        border-radius: 0;
+        background: transparent;
+
+        @include media-breakpoint-up(md) {
+            border-width: 0 1px 0 0;
+        }
+        &:last-child {
+            border-width: 0;
+        }
+    }
+}
+
+.nt-page:has(.nt-finder) .nt-split-head h2 {
+    font-size: var(--nt-h2);
+}
+
+@include media-breakpoint-down(md) {
+    .nt-page:has(.nt-finder),
+    .nt-page:has(.nt-card-tabs) {
+        .nt-page-hero__stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
+
+// A long message needs a darker wash behind it to stay readable over a busy photograph.
+.nt-quote-feature--long:not(.nt-quote-feature--portrait) > .nt-media::after {
+    background: linear-gradient(90deg, rgba(15, 8, 35, 0.35) 0%, rgba(15, 8, 35, 0.82) 48%, rgba(15, 8, 35, 0.9) 100%);
+
+    @include media-breakpoint-down(lg) {
+        background: rgba(15, 8, 35, 0.82);
+    }
+}
+
+// Partners without a logo show their tag, name and text, not an empty tile with initials.
+.nt-media-cards--partners {
+    .nt-prog-card__placeholder:has(> span) {
+        display: none;
+    }
+    .nt-prog-card__logo:empty {
+        display: none;
+    }
+}
+
+// A single lab sits as one wide row: photo beside its description.
+@include media-breakpoint-up(lg) {
+    .nt-media-cards--labs .nt-carousel__track > :only-child {
+        flex-basis: 100%;
+
+        > * {
+            display: grid;
+            grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+            column-gap: 3rem;
+            align-content: start;
+
+            > :first-child {
+                grid-row: span 6;
+            }
+        }
+    }
+}
+
+// Awards: the ruled rows stack under the header, each one sliding over the last. They keep the section's
+// own colour, and the section is one even tone behind them so no row reads as a separate card.
+@include media-breakpoint-up(lg) {
+    .nt-tone-gradient:has(.nt-achievements--flat) {
+        // Even from here down, so a row never shows an edge against it.
+        background: linear-gradient(180deg, #fbf0f6 0, #eee9f8 12rem);
+    }
+
+    .nt-achievements--flat {
+        li,
+        .nt-page--landing & li:last-child {
+            position: sticky;
+            top: calc(var(--nt-header-offset, 6rem) + var(--nt-subnav-height, 0px) + 2rem + var(--i, 0) * 1.25rem);
+            min-height: 11.5rem;
+            // Cancelling margins: no gap in the flow, but every row keeps its offset as the stack leaves.
+            margin: calc((var(--i, 0) - var(--n, 1)) * 1.25rem) 0 calc((var(--n, 1) - 1 - var(--i, 0)) * 1.25rem);
+            padding-block: 1.75rem 4rem;
+            background: #eee9f8;
+            border-top: 1px solid #ddd5f7;
+            border-bottom: 0;
+        }
+        li:first-child {
+            margin-top: 0;
+        }
+
+        // Replaces the spacer the card style uses.
+        &::after {
+            content: none;
+        }
+    }
+}
+
+
+// About Us, core values: each value slides up over the one before while the heading holds beside them.
+// Rows keep their own height with the same space above and below the text, as before; the list reaches into
+// the section padding by that space, so the section keeps its standard top and bottom spacing.
+@include media-breakpoint-up(lg) {
+    .nt-page--about {
+        --nt-values-top: calc(var(--nt-header-offset, 0px) + var(--nt-subnav-height, 0px) + 1rem);
+        --nt-values-step: 20px;
+        --nt-values-space: 4.25rem;
+
+        .row:has(.nt-value-list) > .col-lg-5 {
+            position: sticky;
+            top: calc(var(--nt-values-top) + var(--nt-section-y));
+            align-self: flex-start;
+            // Ends where the finished stack ends, so both leave the screen together.
+            min-height: calc(var(--nt-values-stack, 24rem) - 2 * var(--nt-section-y));
+        }
+
+        .nt-value-list {
+            // The outer rows are padded by the section spacing, so no row spills into a neighbouring section.
+            margin-block: calc(-1 * var(--nt-section-y));
+
+            li,
+            li:first-child,
+            li:last-child {
+                position: sticky;
+                top: calc(var(--nt-values-top) + var(--i, 0) * var(--nt-values-step));
+                // Set from the row heights, see ValueList.
+                margin: var(--mt, 0) 0 var(--mb, 0);
+                padding-block: var(--nt-values-space);
+                background: #fff;
+                border-bottom: 0;
+                border-top: 1px solid $nt-border;
+            }
+            li:first-child {
+                padding-top: var(--nt-section-y);
+                border-top-color: transparent;
+            }
+            li:last-child {
+                padding-bottom: var(--nt-section-y);
+            }
+        }
+    }
+}
+
+// Consulting services, measured from the design: scrolling tabs over outlined cards.
+.nt-scrolltabs {
+    position: relative;
+    margin-bottom: clamp(2rem, 4.5vw, 4rem);
+
+    .nt-tabs {
+        position: static;
+        gap: clamp(1.75rem, 4.4vw, 4rem);
+        margin-bottom: 0;
+        scroll-behavior: smooth;
+
+        [role='tab'] {
+            flex: 0 0 auto;
+            padding: 0.9rem 0 1.5rem;
+            font-size: 0.875rem;
+        }
+    }
+    // Labels fade out under the arrow that brings them into view.
+    &.has-right .nt-tabs {
+        mask-image: linear-gradient(to right, #000 calc(100% - 7rem), transparent calc(100% - 1.5rem));
+    }
+    &.has-left .nt-tabs {
+        mask-image: linear-gradient(to left, #000 calc(100% - 7rem), transparent calc(100% - 1.5rem));
+    }
+    &.has-left.has-right .nt-tabs {
+        mask-image: linear-gradient(to right, transparent 1.5rem, #000 7rem, #000 calc(100% - 7rem), transparent calc(100% - 1.5rem));
+    }
+    &__arrow {
+        position: absolute;
+        right: 0;
+        top: 0.25rem;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #555;
+        box-shadow: 0 2px 12px rgba(#1a1040, 0.14);
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+        }
+        &--left {
+            right: auto;
+            left: 0;
+        }
+    }
+}
+
+.nt-service-card {
+    height: 100%;
+    min-height: 17rem;
+    padding: 2rem;
+    border: 1px solid $nt-lilac;
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.65rem;
+        color: #111;
+        margin-bottom: 2.75rem;
+    }
+    p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+        color: #333;
+    }
+}
+
+// Tab underline: it sat just below the scrolling row and was cut off.
+.nt-tabs [role='tab']::after {
+    bottom: 0;
+}
+
+// School and centre designs: the line under a row of tabs runs the full width of the page.
+.nt-page--landing .nt-tabs {
+    border-image: linear-gradient($nt-border, $nt-border) 0 0 100% / 0 0 1px / 0 100vmax;
+}
+
+.nt-page--landing {
+    @include media-breakpoint-up(lg) {
+        .nt-tabs-center .nt-tabs {
+            margin-top: 3.5rem;
+        }
+    }
+}
+
+.nt-event-wide__subtitle {
+    color: $nt-primary;
+    margin-bottom: 0.75rem;
+}
+
+// School of Technical Education: a wider event card with its date, venue and time on one line.
+@include media-breakpoint-up(xl) {
+    .nt-page--ste {
+        .nt-carousel__track:has(.nt-event-wide) > * {
+            flex-basis: min(73rem, 92%);
+        }
+        .nt-event-wide {
+            min-height: 26.625rem;
+
+            h3 {
+                font-size: 1.75rem;
+            }
+        }
+        .nt-event-wide__meta {
+            flex-wrap: nowrap;
+        }
+    }
+}
+
+// A centred row of tabs that does not fit starts at the first tab instead of cutting both ends off.
+.nt-tabs-center .nt-tabs {
+    justify-content: safe center;
+}
+
+@include media-breakpoint-down(md) {
+    .nt-page--ste .nt-contact-band__people li {
+        border-right: 0;
+    }
+}
+
+// School of Technical Education, measured from its 1440px design.
+.nt-page--ste {
+    .nt-pillars--pill {
+        border-top: 0;
+    }
+    .nt-story-card__tag {
+        display: none;
+    }
+
+    @include media-breakpoint-up(lg) {
+        // Overview: the text column starts at 674px, set in 20px on 32px.
+        .nt-section .row > .col-lg-7:has(> .nt-prose) {
+            padding-left: 3.75rem;
+
+            .nt-prose p {
+                font-size: 1.25rem;
+                line-height: 2rem;
+            }
+        }
+        .nt-pillars--pill.nt-pillars--split .nt-pillar {
+            .nt-pillar__text h3 {
+                font-size: 2rem;
+                line-height: 1.375;
+            }
+            .nt-pillar__text p {
+                font-size: 0.9375rem;
+                line-height: 1.5rem;
+            }
+        }
+    }
+}
+
+
+// Partner stories as centred slides: the neighbouring cards show at both edges of the screen.
+.nt-carousel--stories.nt-carousel--peek {
+    .nt-carousel__track {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+
+        > * {
+            scroll-snap-align: center;
+        }
+    }
+}
+
+.nt-carousel--peek {
+    @include media-breakpoint-up(lg) {
+        .nt-story-card {
+            grid-template-columns: 44.3% minmax(0, 1fr);
+            height: 100%;
+            min-height: 30.75rem;
+        }
+        .nt-story-card__body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 0;
+            padding: 3.5rem 4rem 3rem;
+        }
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .nt-story-card__body > p {
+            font-size: 1rem;
+            line-height: 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+        .nt-link-arrow {
+            font-size: 1rem;
+        }
+        .nt-story-card__body > .nt-story-card__highlight {
+            margin: auto 0 0;
+            font-size: 0.875rem;
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .nt-section:has(.nt-carousel--peek) {
+        // Introduction column starts at 827px and the buttons are the design's 56px.
+        .nt-split-head {
+            grid-template-columns: 59% 41%;
+            column-gap: 0;
+            align-items: start;
+        }
+        .nt-split-head__aside {
+            padding: 2.25rem 1.5rem 0 0;
+        }
+        .nt-split-head__actions {
+            margin-top: 1.65rem;
+        }
+        // Logo row, cards, dots and button spaced as drawn.
+        .nt-marquee .nt-marquee__track {
+            padding-block: 3.45rem 3.45rem;
+        }
+        .nt-carousel__controls {
+            margin-top: 2.7rem;
+        }
+        .nt-carousel--peek + .text-center {
+            margin-top: 2.75rem !important;
+        }
+        .nt-btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 3.5rem;
+            padding-inline: 1.5rem;
+        }
+    }
+}
+
+// The design's 24px arrow in this section.
+@include media-breakpoint-up(lg) {
+    .nt-section:has(.nt-carousel--peek) {
+        .nt-story-card .nt-link-arrow > span:last-child,
+        .nt-story-card .nt-link-arrow > svg:last-child {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+}
+
+// Overview points, set like the paragraphs above them.
+.nt-page--ste .nt-section .row > .col-lg-7:has(> .nt-prose) {
+    li {
+        margin-bottom: 0.75rem;
+    }
+    @include media-breakpoint-up(lg) {
+        li {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+    }
+}
+
+// Long text under its heading, in two balanced columns from tablet width up.
+.nt-intro__columns {
+    margin-top: 2rem;
+
+    @include media-breakpoint-up(md) {
+        columns: 2;
+        column-gap: 4rem;
+    }
+    p {
+        line-height: 1.75;
+        orphans: 3;
+        widows: 3;
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+// School and centre designs: a soft wash behind the director's message.
+.nt-page--landing .nt-quote-feature--portrait {
+    background: rgba(#1b1230, 0.75);
+
+    > .nt-media::after {
+        opacity: 0.6;
+    }
+}
+
+// Text under its heading, across the full width.
+.nt-intro__stacked {
+    margin-top: 2rem;
+
+    p,
+    li {
+        line-height: 1.75;
+    }
+    li {
+        margin-bottom: 0.75rem;
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.nt-page--ste .nt-intro__stacked {
+    @include media-breakpoint-up(lg) {
+        p {
+            font-size: 1.25rem;
+            line-height: 2rem;
+        }
+        li {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+    }
+}
+
+.nt-carousel--peek .nt-story-card__tag {
+    display: none;
+}
+
+// Partner logo band as a running row: spacing comes from each item so the loop has no seam.
+.nt-logo-band .nt-marquee .nt-logo-band__list.nt-marquee__track {
+    flex-wrap: nowrap;
+    width: max-content;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 1rem 0;
+
+    > li {
+        flex: 0 0 auto;
+        padding-inline-end: clamp(2.5rem, 6vw, 5.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nt-logo-band .nt-marquee .nt-marquee__track > li[aria-hidden] {
+        display: none;
+    }
+}
+
+// One logo size and tone on every logo row, taken from the home page.
+main .nt-logos img,
+main .nt-logo-band .nt-logo-band__list img,
+main .nt-logos--compact img {
+    width: auto;
+    height: clamp(1.925rem, 3.3vw, 3.025rem);
+    max-height: none;
+    max-width: 9.9rem;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.55;
+}
+
+// Centred card heading and its introduction.
+.nt-media-cards--feature .nt-media-cards__head {
+    max-width: 60.8rem;
+
+    // Narrower than the page on tablets and small laptops too, not only on wide screens.
+    @include media-breakpoint-up(md) {
+        max-width: min(60.8rem, 80%);
+    }
+
+    .nt-h2 {
+        text-wrap: balance;
+    }
+    .nt-lead {
+        max-width: 57.6rem;
+    }
+}
+
+// Tabs above the image panel: one row that scrolls, with an arrow wherever more names are waiting.
+.nt-tabs-media {
+    .nt-tabs-bar .nt-scrolltabs {
+        margin-bottom: 0;
+
+        .nt-tabs {
+            gap: 0 2.4rem;
+
+            [role='tab'] {
+                padding: 0.9rem 0;
+                font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+            }
+        }
+        .nt-scrolltabs__arrow {
+            top: 0.45rem;
+        }
+    }
+}
+
+// Outreach, Support & Partnership Opportunities, measured from the design.
+@include media-breakpoint-up(lg) {
+    .nt-section:has(> .container > .nt-joined-cards--light) {
+        .nt-split-head {
+            grid-template-columns: 59% 41%;
+            column-gap: 0;
+            align-items: start;
+            margin-bottom: 4rem;
+        }
+        .nt-split-head h2 {
+            max-width: 14em;
+            font-size: clamp(2.25rem, 3.75vw, 3.375rem);
+            line-height: 1.18;
+        }
+        .nt-split-head__aside {
+            padding-top: 0.75rem;
+        }
+        .nt-split-head__aside .nt-lead {
+            color: #111;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    }
+    .nt-page .nt-joined-cards--light .nt-joined-card {
+        min-height: 25.3rem;
+        padding: 3rem 2rem 3rem 3rem;
+
+        svg {
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: 4rem;
+        }
+        h3 {
+            min-height: 3.5rem;
+            max-width: 20rem;
+            margin-bottom: 2.75rem;
+            text-wrap: wrap;
+            color: #111;
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.75rem;
+        }
+        p {
+            max-width: 21.25rem;
+            text-wrap: wrap;
+            color: #333;
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+        }
+    }
+}
+
+// Home banner video, filling the space of the banner picture.
+.nt-hero__media:has(.nt-hero__video) {
+    position: relative;
+    min-height: 0;
+    aspect-ratio: 1;
+
+    @include media-breakpoint-up(lg) {
+        aspect-ratio: auto;
+        min-height: 100%;
+    }
+}
+
+.nt-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// The full programme name is long: on narrow screens the three academics tabs share the width and wrap.
+@include media-breakpoint-down(lg) {
+    .nt-academics .nt-tabs {
+        overflow-x: visible;
+
+        [role='tab'] {
+            flex: 1 1 0;
+            min-width: 0;
+            padding-inline: 0.35rem;
+            white-space: normal;
+            line-height: 1.35;
+            font-size: 0.8125rem;
+        }
+    }
+}
+
+// The academics tab bar's background reaches both edges of the screen, including while it is held under the
+// header. The line under the tabs stays within the page content.
+main .nt-academics .nt-tabs {
+    box-shadow: 0 0 0 100vmax var(--nt-tabs-bg, #fff);
+    clip-path: inset(0 -100vmax);
+}
+
+// Program facts on every card: Mode, Intake and Duration in three columns, aligned left, centre and right.
+main .nt-program-card .nt-program-card__facts.nt-program-card__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1rem;
+
+    > div {
+        grid-column: auto;
+        text-align: left;
+
+        &:nth-child(2) {
+            text-align: center;
+        }
+        &:nth-child(3) {
+            text-align: right;
+        }
+    }
+    dt {
+        font-size: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+    dd {
+        margin-top: 0.75rem;
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    dd small {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.75rem;
+        line-height: 1.6;
+    }
+    // On phones each column takes the width of its main value, so no word is ever split.
+    @include media-breakpoint-down(md) {
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        column-gap: 0.5rem;
+
+        dd {
+            font-size: 0.8125rem;
+            white-space: nowrap;
+        }
+        dd small {
+            // The note wraps within the column instead of widening it.
+            width: 0;
+            min-width: 100%;
+            white-space: normal;
+            font-size: 0.6875rem;
+        }
+        // "4 Semesters" stays on one line, still ending at the right edge.
+        > div:nth-child(3) dd small {
+            min-width: max(100%, 4.75rem);
+            margin-left: min(0px, calc(100% - 4.75rem));
+        }
+    }
+}
+
+.nt-snapshot__facts dd small {
+    display: block;
+}
+
+// Program slides: one shorter height in every tab and on every page, with tighter text so all of it fits.
+@include media-breakpoint-up(md) {
+    main .nt-carousel .nt-program-card.nt-program-card {
+        grid-template-columns: 46% 54%;
+        min-height: 41rem;
+
+        .nt-program-card__media.nt-program-card__media {
+            min-height: 0;
+        }
+        .nt-program-card__panel {
+            padding: 2rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+        .nt-program-card__panel > p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .nt-program-card__facts.nt-program-card__facts {
+            min-height: 6.5rem;
+            padding-top: 0.75rem;
+        }
+    }
+}
+@include media-breakpoint-up(lg) {
+    main .nt-carousel .nt-program-card.nt-program-card {
+        min-height: 33.5rem;
+    }
+}
+@include media-breakpoint-up(xl) {
+    main .nt-carousel .nt-program-card.nt-program-card {
+        grid-template-columns: 52% 48%;
+        min-height: 30rem;
+    }
+    // The home page's own taller setting is outranked, so every tab and page shares one height.
+    main .nt-academics .nt-carousel .nt-program-card.nt-program-card.nt-program-card {
+        min-height: 30rem;
+        height: 100%;
+    }
+    main .nt-academics .nt-carousel .nt-program-card .nt-program-card__media.nt-program-card__media {
+        min-height: 0;
+    }
+}
+
+// Cards without a facts row (schools and centres) need less room, so they are shorter and the link sits closer.
+@include media-breakpoint-up(md) {
+    main .nt-academics .nt-carousel .nt-program-card.nt-program-card.nt-program-card:not(:has(.nt-program-card__facts)) {
+        min-height: 36rem;
+    }
+}
+@include media-breakpoint-up(lg) {
+    main .nt-academics .nt-carousel .nt-program-card.nt-program-card.nt-program-card:not(:has(.nt-program-card__facts)) {
+        min-height: 30rem;
+    }
+}
+@include media-breakpoint-up(xl) {
+    main .nt-academics .nt-carousel .nt-program-card.nt-program-card.nt-program-card:not(:has(.nt-program-card__facts)) {
+        min-height: 26.5rem;
+    }
+}
+
+// The arrow on a purple card sits in a ringed circle.
+.nt-program-card .nt-arrow-dot {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+
+    svg {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+}
+
+// Four program kinds: the buttons stay centred and wrap in pairs on phones.
+.nt-academics .nt-chips {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+// A long carousel keeps its dots on one row on phones.
+@include media-breakpoint-down(md) {
+    .nt-carousel__dots:has(> :nth-child(13)) {
+        flex-wrap: nowrap;
+        gap: 0.2rem;
+
+        button {
+            flex: 0 1 0.5rem;
+            min-width: 0;
+            width: 0.5rem;
+        }
+    }
+}
+
+// Article banners with a small photograph: the whole picture, centred, never wider than the file itself.
+.nt-page-hero.nt-page-hero--small-photo .nt-page-hero__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .nt-media,
+    picture {
+        position: static;
+        width: min(100%, var(--photo));
+        height: auto;
+    }
+    img {
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: 45rem;
+        object-fit: contain;
+    }
+
+    @include media-breakpoint-up(lg) {
+        padding: 2rem 2rem 2rem 0;
+    }
+}
+
+// The story timeline: the heading scrolls past, then the year and its picture hold on screen while further
+// scrolling moves through the years.
+.nt-section.nt-timeline.is-pinned {
+    --nt-pin-top: calc(var(--nt-header-offset, 0px) + var(--nt-subnav-height, 0px));
+    // Fixed, so the page does not change length while the header slides in and out.
+    --nt-pin-height: calc(100vh - 9.5rem - var(--nt-subnav-height, 0px));
+
+    .nt-timeline__area {
+        // One screen for the first year, then a further stretch of scrolling for each year after it.
+        height: calc(var(--nt-pin-height) + (var(--steps, 1) - 1) * 55vh);
+    }
+    .nt-timeline__pin {
+        position: sticky;
+        top: var(--nt-pin-top);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: var(--nt-pin-height);
+        transition: top 0.3s;
+
+        > .container {
+            width: 100%;
+        }
+    }
+    .nt-timeline__panel {
+        min-height: 0;
+    }
+    .nt-timeline__media {
+        max-height: min(44vh, calc(var(--nt-pin-height) - 11rem));
+        animation: nt-timeline-in 0.6s ease both;
+    }
+    .nt-timeline__text {
+        animation: nt-timeline-in 0.6s ease both;
+    }
+    .nt-timeline__axis {
+        margin-top: min(2.5rem, 3vh);
+    }
+}
+
+@keyframes nt-timeline-in {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+}
+
+// Short laptop screens: tighter year text so the whole of it fits under the header.
+@media (min-width: 992px) and (max-height: 820px) {
+    .nt-page--about .nt-section.nt-timeline.is-pinned .nt-timeline__text {
+        h3 {
+            margin-bottom: 0.75rem;
+        }
+        p {
+            font-size: 0.8125rem;
+            line-height: 1.2rem;
+        }
+        .nt-carousel__arrows {
+            margin-top: 0.75rem !important;
+        }
+    }
+}
+
+// A statement with several paragraphs: a wider column, centred, over a deeper shade so it stays readable.
+.nt-statement.nt-statement--long {
+    align-items: center;
+    height: auto;
+    min-height: clamp(36rem, 100vh - 9.5rem, 48rem);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(#0d0a14, 0.1) 25%, rgba(#0d0a14, 0.82) 55%, rgba(#0d0a14, 0.88) 100%);
+        pointer-events: none;
+    }
+    > .container {
+        position: relative;
+        z-index: 1;
+        padding-block: var(--nt-section-y);
+    }
+    // The words sit straight on the photograph, as in the design.
+    .nt-statement__box {
+        width: min(100%, 34rem);
+        padding: 0;
+        background: none;
+        box-shadow: none;
+        backdrop-filter: none;
+
+        p {
+            font-size: 0.9375rem;
+            line-height: 1.625;
+        }
+        p:not(.nt-pill):not(.mb-0) {
+            margin-bottom: 0.9rem;
+        }
+    }
+    @include media-breakpoint-down(lg) {
+        &::after {
+            background: rgba(#0d0a14, 0.78);
+        }
+    }
+}
+
+// The whole profile card, photograph included, opens the person's page.
+.nt-leader-card {
+    position: relative;
+    cursor: pointer;
+}
+
+// MET Platform: the convenings alternate photo and text, with room for the longer copy.
+.nt-page--met .nt-staggered {
+    @include media-breakpoint-up(lg) {
+        .nt-media {
+            aspect-ratio: 3 / 2 !important;
+        }
+        .nt-staggered__text {
+            max-width: 31rem;
+            margin-inline: auto;
+            padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+            box-sizing: content-box;
+
+            h2 {
+                font-size: clamp(1.5rem, 2.2vw, 2rem);
+            }
+            p:not(.nt-pill) {
+                font-size: 0.9375rem;
+            }
+        }
+    }
+    @include media-breakpoint-only(lg) {
+        .nt-staggered__text {
+            padding-inline: 1.25rem;
+        }
+    }
+}
+
+// Academic collaborations: a two-line heading, then wide photo and text panels with the next one showing at the edge.
+.nt-media-cards--story {
+    overflow-x: clip;
+
+    .nt-media-cards__head {
+        margin-bottom: var(--nt-section-y);
+        .nt-h2 {
+            max-width: 13.5em;
+            margin: 0 auto;
+            text-wrap: balance;
+        }
+    }
+    .nt-story-panel__body {
+        align-items: flex-start;
+        gap: 1rem;
+
+        h3 {
+            font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem);
+            line-height: 1.3;
+        }
+        p {
+            max-width: 31rem;
+            font-size: 0.875rem;
+            line-height: 1.45rem;
+        }
+        > div {
+            align-self: stretch;
+        }
+    }
+    .nt-partnership-figures {
+        max-width: 32.5rem;
+        margin-top: 0.75rem;
+        > div {
+            padding-inline: 1.05rem;
+            border-left-color: rgba($nt-primary, 0.22);
+        }
+        dd {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.5rem);
+            font-weight: 500;
+        }
+        dt {
+            max-width: 7.5rem;
+            color: #55555f;
+        }
+    }
+    .nt-story-panel__btn {
+        min-width: 10rem;
+        min-height: 3.0625rem;
+        margin-top: 1.5rem;
+        border-radius: 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    @include media-breakpoint-up(md) {
+        .nt-story-panel {
+            min-height: 32.25rem;
+        }
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-carousel {
+            container-type: inline-size;
+        }
+        .nt-carousel__track {
+            gap: 1.75rem;
+            margin-right: calc(50% - 50vw);
+            > :not([data-spacer]) {
+                flex-basis: 89.5cqw;
+            }
+        }
+    }
+}
+
+// The same space above and below the heading.
+.nt-partnership-research .nt-h2 {
+    margin-bottom: var(--nt-section-y);
+}
+
+// More air under the banner, matching the space between the two convenings.
+.nt-page--met .nt-image-statement + .nt-staggered,
+.nt-page--met .nt-statement + .nt-staggered {
+    padding-top: calc(var(--nt-section-y) * 2);
+}
+
+// Phones: the three figures stay whole, and every card's photo is the same height.
+@include media-breakpoint-down(md) {
+    .nt-media-cards--story {
+        .nt-story-panel {
+            grid-template-rows: 16rem 1fr;
+        }
+        .nt-story-panel__media {
+            height: 16rem;
+        }
+        .nt-partnership-figures {
+            > div {
+                padding-inline: 0.5rem;
+                overflow-wrap: normal;
+            }
+            dd {
+                font-size: 1.375rem;
+                white-space: nowrap;
+            }
+            dt {
+                font-size: 0.6875rem;
+            }
+        }
+    }
+}
+
+// "Why Global Academics…": two even lines from tablet width up.
+.nt-page--partnerships .nt-media-cards--feature .nt-media-cards__head {
+    @include media-breakpoint-up(md) {
+        max-width: 100%;
+        .nt-h2 {
+            max-width: 22.5em;
+            margin-inline: auto;
+            font-size: clamp(1.75rem, 3.9vw, 3.2rem);
+            text-wrap: balance;
+        }
+        .nt-lead {
+            max-width: min(57.6rem, 80%);
+        }
+    }
+}
+
+// Hiring companies on program pages keep their own colours, with no tile behind them.
+main .nt-outcomes__logos ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+
+    li {
+        height: auto;
+    }
+    .nt-media {
+        height: auto;
+        background: transparent;
+    }
+    img {
+        width: auto;
+        height: clamp(1.925rem, 3.3vw, 3.025rem);
+        max-width: 9.9rem;
+        object-fit: contain;
+        filter: none;
+        opacity: 1;
+        mix-blend-mode: multiply;
+    }
+}
+
+// Program partners: square photographs in a row that runs off the right edge of the page.
+.nt-prog-partners {
+    .nt-prog-card .nt-prog-card__media {
+        aspect-ratio: 1;
+    }
+    // The logo sits on the page itself, at its own width.
+    .nt-prog-card .nt-prog-card__logo .nt-media {
+        width: fit-content;
+        background: transparent;
+        mix-blend-mode: multiply;
+
+        img {
+            width: auto;
+        }
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-carousel__track {
+            margin-right: calc(50% - 50vw);
+        }
+    }
+}
+
+// A person's whole card, photograph included, can be clicked.
+.nt-person-card,
+.nt-alum {
+    > .nt-photo-link {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+    .nt-person-card__info,
+    .nt-alum__info {
+        z-index: 2;
+        pointer-events: none;
+
+        a,
+        button {
+            pointer-events: auto;
+        }
+    }
+}
+
+// Core pillar cards: a shorter card, the title and its description kept together beside the photograph.
+@include media-breakpoint-up(lg) {
+    .nt-pillars--pill.nt-pillars--split {
+        .nt-pillar {
+            grid-template-columns: minmax(0, 1fr) 46%;
+            gap: 2rem;
+            min-height: 0;
+            margin-bottom: 5rem;
+            padding: 1.5rem 1.5rem 1.5rem 3rem;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        .nt-pillar__text {
+            justify-content: center;
+            padding-block: 0;
+
+            h3 {
+                margin-bottom: 1.25rem;
+                font-size: clamp(1.5rem, 1rem + 0.8vw, 2rem);
+                line-height: 1.3;
+            }
+            p {
+                max-width: 30rem;
+                margin: 0;
+                font-size: 1.0625rem;
+                line-height: 1.65;
+            }
+        }
+        .nt-pillar__media {
+            min-height: 20rem;
+        }
+    }
+}
+
+// Director's message across the full width: keep the head in view.
+.nt-quote-feature--full > .nt-feature__media img {
+    object-position: 50% 12%;
+}
+
+// Every program box in a row is as tall as the tallest, with its facts and buttons level.
+main .nt-carousel .nt-carousel__track > [role='group'] > .nt-program-card.nt-program-card {
+    height: 100%;
+}
+@include media-breakpoint-up(md) {
+    main .nt-carousel .nt-program-card .nt-program-card__facts:has(+ .nt-program-card__buttons) {
+        margin-top: auto;
+    }
+}
+
+// The program names stay on a full-width band when they stick, so the next box never shows beside them.
+.nt-tabs-center > .nt-tabs:has(+ .nt-carousel .nt-program-card) {
+    box-shadow: 0 0 0 100vmax var(--nt-tabs-bg, #fff);
+    clip-path: inset(0 -100vmax);
+}
+
+// The words set the height of a story panel; a tall photograph fills it rather than stretching it.
+@include media-breakpoint-up(md) {
+    .nt-media-cards--story .nt-story-panel__media {
+        position: relative;
+        min-height: 100%;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+// Outreach: shorter Vision and Mission photographs, with the two rows closer together.
+.nt-page--outreach {
+    @include media-breakpoint-up(lg) {
+        .nt-staggered .nt-media {
+            aspect-ratio: 3 / 2 !important;
+
+            img {
+                object-position: 50% 25%;
+            }
+        }
+    }
+    .nt-staggered + .nt-staggered {
+        padding-top: 0;
+    }
+}
+
+// Tabbed cards: four columns in every tab, with the same room above and below inside the cards.
+.nt-card-tabs {
+    .nt-card-tabs__panels {
+        display: grid;
+
+        > div {
+            grid-area: 1 / 1;
+            min-width: 0;
+        }
+        > div:not(.is-active) {
+            display: none;
+        }
+    }
+    .nt-joined-cards .nt-joined-card.nt-joined-card {
+        padding: 2.5rem 2rem;
+
+        > svg {
+            margin-bottom: 2rem;
+        }
+        // Room for a two-line name, so the text starts level in every card.
+        h3 {
+            min-height: 3rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+    // Each card draws its own outline, so an unused column has none. Neighbours share a line.
+    .nt-joined-cards {
+        border: 0;
+    }
+    .nt-joined-cards .nt-joined-card.nt-joined-card {
+        border: 1px solid $nt-card-line;
+        margin: -1px 0 0 -1px;
+    }
+    .nt-joined-cards {
+        padding: 1px 0 0 1px;
+    }
+}
+
+// Questions and answers: closed rows carry a dark arrow, the open one is purple.
+.nt-prog-faq .nt-faq summary::after {
+    color: inherit;
+}
+
+.nt-faq-wide {
+    .nt-h2 {
+        margin-bottom: 0.75rem;
+    }
+    &__intro {
+        margin-bottom: 0;
+        color: $nt-text;
+        font-size: 1rem;
+    }
+    .nt-prog-faq {
+        margin-top: clamp(2rem, 4vw, 3.25rem);
+    }
+}
+.nt-prog-faq .nt-faq details:last-child {
+    border-bottom: 0;
+}
+
+// Program finder: the two choices share the full content width, so a long program name reads in one line.
+@include media-breakpoint-up(md) {
+    // One under the other on tablets, side by side once both can show their text in full.
+    .nt-finder .nt-selects {
+        grid-template-columns: minmax(0, 1fr);
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+        }
+        @include media-breakpoint-up(xl) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    // Banner figures spread across the text column, each label on a single line.
+    main .nt-page-hero .nt-page-hero__stats.nt-page-hero__stats {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+
+        > div {
+            flex: 1 0 auto;
+            max-width: none;
+        }
+        dt,
+        dd {
+            white-space: nowrap;
+        }
+    }
+}
+
+// Phones: smaller banner figures so neighbouring numbers never touch.
+@include media-breakpoint-down(md) {
+    main .nt-page-hero .nt-page-hero__stats.nt-page-hero__stats {
+        > div {
+            min-width: 0;
+            padding-inline: 0.75rem 0.25rem;
+        }
+        strong {
+            font-size: clamp(1.5rem, 7.5vw, 2.25rem);
+        }
+    }
+}
+
+// Partnership opportunities: compact cards, all one height, with less room around the heading above them.
+.nt-page--outreach {
+    .nt-section:has(> .container > .nt-joined-cards--light) .nt-split-head {
+        margin-bottom: 2.5rem;
+    }
+    .nt-joined-cards--light {
+        grid-auto-rows: 1fr;
+    }
+    .nt-joined-cards--light .nt-joined-card.nt-joined-card {
+        min-height: 0;
+        padding: 2rem 1.5rem;
+
+        svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            min-height: 3.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.1875rem;
+            line-height: 1.45;
+        }
+        p {
+            max-width: none;
+            margin-bottom: 0;
+        }
+    }
+}
+
+// No ruled line under the last item of each column: the panel's own edge closes the list.
+.nt-feature-list ul li:last-child {
+    border-bottom: 0;
+}
+@include media-breakpoint-up(md) {
+    .nt-feature-list ul li:last-child,
+    .nt-feature-list ul li:nth-last-child(2):nth-child(odd),
+    .nt-feature-list ul li:nth-last-child(2):nth-child(even) {
+        border-bottom: 0;
+    }
+}
+
+// ---- Placements ----
+.nt-stat-lines__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    margin: 0;
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        gap: 2rem;
+    }
+    > div {
+        display: flex;
+        flex-direction: column;
+        padding-left: clamp(0.875rem, 1.4vw, 1.25rem);
+        border-left: 1px solid #d9cdf5;
+        @include media-breakpoint-up(lg) {
+            min-width: 16.5%;
+        }
+    }
+    dd {
+        order: -1;
+        margin: 0 0 1rem;
+        color: $nt-primary;
+        font-size: clamp(2rem, 1rem + 2.7vw, 3.375rem);
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    dt {
+        max-width: 12rem;
+        color: #55555f;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.65;
+    }
+}
+
+// The slides follow the figures closely, as one block.
+.nt-stat-lines + .nt-post-features {
+    padding-top: 0;
+}
+.nt-post-features .nt-carousel__track {
+    @include media-breakpoint-up(lg) {
+        margin-right: calc(50% - 50vw);
+    }
+}
+.nt-post-feature {
+    position: relative;
+    display: grid;
+    height: 100%;
+    background: $nt-lavender;
+    @include media-breakpoint-up(md) {
+        grid-template-columns: 50% 50%;
+        min-height: 23.75rem;
+    }
+    &__media {
+        position: relative;
+        min-height: 14rem;
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    &__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: clamp(1.5rem, 4.4vw, 4rem);
+        h3 {
+            margin: 0;
+            color: #111;
+            font-size: clamp(1.25rem, 1rem + 0.7vw, 1.75rem);
+            line-height: 1.45;
+        }
+        p {
+            margin: 0;
+            line-height: 1.65;
+        }
+    }
+    &__all {
+        position: relative;
+        z-index: 2;
+        align-self: flex-end;
+        font-size: 0.75rem;
+        text-underline-offset: 0.6rem;
+    }
+}
+
+.nt-stat-panel {
+    .nt-split-head {
+        margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+    &__cards {
+        display: grid;
+        gap: 0.75rem;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        > div {
+            padding: 2.5rem clamp(1.5rem, 2.8vw, 2.5rem);
+            background: #fff;
+        }
+        svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-bottom: 2rem;
+            color: $nt-accent;
+        }
+        strong {
+            display: block;
+            margin-bottom: 1.5rem;
+            color: $nt-primary;
+            font-size: clamp(2.5rem, 1.5rem + 2.6vw, 4.5rem);
+            font-weight: 500;
+            line-height: 1.1;
+        }
+        h3 {
+            margin-bottom: 0.75rem;
+            color: #111;
+            font-size: 1.0625rem;
+            font-weight: 500;
+        }
+        p {
+            margin: 0;
+            font-size: 0.8125rem;
+            line-height: 1.65;
+        }
+    }
+}
+
+// Placement trends: two underlined choices, then one lavender panel with the figures on white.
+.nt-selects.nt-trend-selects {
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 386fr) minmax(0, 870fr);
+    }
+    .form-select {
+        min-height: 5.625rem;
+        padding-inline: 1.75rem 3.5rem;
+        border: 0;
+        border-bottom: 1px solid $nt-primary;
+        border-radius: 0;
+        background-color: $nt-lavender;
+        background-position: right 2rem center;
+        background-size: 1.5rem;
+        color: #111;
+        font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
+        text-overflow: ellipsis;
+    }
+    .form-select:last-of-type {
+        color: $nt-ink;
+        font-size: clamp(0.9375rem, 0.85rem + 0.25vw, 1.125rem);
+        font-weight: 600;
+    }
+}
+.nt-trend-card {
+    border: 0;
+    border-radius: 0;
+    padding: clamp(1.25rem, 4.4vw, 4rem);
+    background: $nt-lavender;
+
+    h3 {
+        margin-bottom: 1.75rem;
+        font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    }
+    &__intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem 3rem;
+        margin-bottom: 4rem;
+        p {
+            max-width: 51rem;
+            flex: 1 1 24rem;
+            margin: 0;
+            line-height: 1.65;
+        }
+        .nt-btn {
+            min-height: 3.5rem;
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+        }
+    }
+    &__inner {
+        display: block;
+        margin: 0;
+        padding: clamp(1.5rem, 4.4vw, 4rem) 0;
+        border: 0;
+        background: #fff;
+    }
+    &__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1rem;
+        padding-inline: clamp(1.25rem, 6.4vw, 5.75rem);
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        div {
+            padding-left: clamp(0.875rem, 1.6vw, 1.5rem);
+            border-left: 1px solid #d9cdf5;
+        }
+        dd {
+            margin-bottom: 0.5rem;
+            font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+        }
+        dt {
+            max-width: 10rem;
+            font-size: 0.9375rem;
+            color: #444;
+        }
+    }
+}
+.nt-trend-logos.nt-marquee {
+    margin-inline: clamp(1.25rem, 6.4vw, 5.75rem);
+
+    .nt-marquee__track {
+        padding-block: 3.5rem 0;
+        > li {
+            display: grid;
+            place-items: center;
+            padding-inline-end: clamp(2.5rem, 7vw, 6rem);
+        }
+        img {
+            width: auto;
+            height: 3rem;
+            max-width: 9rem;
+            object-fit: contain;
+        }
+    }
+}
+
+.nt-photo-quote {
+    position: relative;
+    height: 100%;
+    background: #ddd9e6;
+    &__media {
+        aspect-ratio: 732 / 477;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    &__box {
+        padding: 1.5rem;
+        background: $nt-primary;
+        color: #fff;
+        @include media-breakpoint-up(md) {
+            position: absolute;
+            inset: auto 0 0 auto;
+            width: 51.5%;
+            min-height: 61%;
+            padding: 3rem;
+        }
+        svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-bottom: 1.25rem;
+            opacity: 0.8;
+        }
+        strong {
+            display: block;
+            font-size: 1.0625rem;
+            font-weight: 500;
+        }
+        figcaption span {
+            display: block;
+            font-size: 0.8125rem;
+        }
+        blockquote {
+            margin: 1rem 0 0;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+    }
+}
+.nt-photo-quote__media img {
+    object-position: 50% 0;
+}
+.nt-stat-panel .nt-split-head h2 {
+    @include media-breakpoint-up(lg) {
+        font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+        text-wrap: balance;
+    }
+}
+@include media-breakpoint-up(xl) {
+    .nt-stat-panel .nt-split-head {
+        grid-template-columns: 54% 46%;
+        column-gap: 0;
+    }
+}
+
+// ---- Life at NAMTECH ----
+.nt-campus-tabs {
+    .nt-tabs {
+        gap: 0 clamp(1.5rem, 4.5vw, 4rem);
+        margin-bottom: 3rem;
+        [role='tab'] {
+            flex: 0 0 auto;
+            padding-inline: 0;
+            color: #8d8a99;
+            font-size: 0.875rem;
+            &[aria-selected='true'] {
+                color: $nt-ink;
+                border-color: $nt-ink;
+            }
+        }
+    }
+    &__text {
+        margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+        p {
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+    }
+}
+.nt-campus-card {
+    &__visual {
+        position: relative;
+        margin-bottom: 2.75rem;
+        .nt-media {
+            aspect-ratio: 1000 / 563;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    &__quote {
+        margin: 0;
+        padding: 1.5rem;
+        background: $nt-primary;
+        color: #fff;
+        @include media-breakpoint-up(md) {
+            position: absolute;
+            right: 2.5rem;
+            bottom: 2.5rem;
+            width: min(23.5rem, 60%);
+            padding: 2.5rem;
+        }
+        strong {
+            display: block;
+            font-size: 1.0625rem;
+            font-weight: 500;
+        }
+        figcaption span {
+            display: block;
+            font-size: 0.75rem;
+        }
+        blockquote {
+            margin: 1rem 0 0;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+    }
+    h3 {
+        margin-bottom: 1.25rem;
+        color: $nt-ink;
+        font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
+    }
+    p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: #55555f;
+    }
+}
+
+// A rule separates the campus cards from the questions.
+.nt-campus-tabs + .nt-faq-wide {
+    border-top: 1px solid $nt-border;
+}
+
+.nt-cta-photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    @include media-breakpoint-up(md) {
+        min-height: 45rem;
+        justify-content: flex-end;
+    }
+    &__media {
+        aspect-ratio: 3 / 2;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @include media-breakpoint-up(md) {
+            position: absolute;
+            inset: 0;
+            aspect-ratio: auto;
+        }
+    }
+    &__inner {
+        position: relative;
+        @include media-breakpoint-down(md) {
+            padding: 0;
+        }
+        @include media-breakpoint-up(md) {
+            padding-bottom: 5rem;
+        }
+    }
+    &__box {
+        padding: clamp(1.75rem, 3.4vw, 3rem);
+        background: $nt-primary;
+        color: #fff;
+        @include media-breakpoint-up(md) {
+            max-width: 35.5rem;
+        }
+        h2 {
+            margin-bottom: 1rem;
+            color: #fff;
+            font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
+        }
+        p {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+        .nt-btn {
+            text-transform: uppercase;
+            font-size: 0.8125rem;
+        }
+    }
+}
+// The tab row keeps a full-width background while it stays at the top.
+.nt-campus-tabs .nt-tabs {
+    box-shadow: 0 0 0 100vmax var(--nt-tabs-bg, #fff);
+    clip-path: inset(0 -100vmax);
+}
+
+// ---- Blogs ----
+// Two lines for every title and summary, so the links of a row sit level.
+.nt-blog-card {
+    height: 100%;
+    &__title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.8em;
+    }
+    &__excerpt {
+        min-height: 3.2em;
+    }
+}
+.nt-blog-feature:not(.nt-blog-feature--banner) {
+    .nt-blog-feature__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-blog-feature__panel {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .nt-blog-feature__meta {
+            align-self: stretch;
+        }
+        h3 {
+            font-size: clamp(1.25rem, 0.6rem + 1.1vw, 1.75rem);
+        }
+        .nt-blog-feature__excerpt {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: 0.875rem;
+        }
+        h3 a {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+}
+
+// Blog article: a narrow contents column beside the text.
+.nt-blog-article {
+    @include media-breakpoint-up(lg) {
+        .container > .row {
+            display: grid;
+            grid-template-columns: 19.125rem minmax(0, 1fr);
+            column-gap: 3rem;
+            margin: 0;
+
+            > * {
+                width: auto;
+                margin: 0;
+                padding: 0;
+            }
+            > aside {
+                grid-row: 1;
+                grid-column: 1;
+            }
+            > div {
+                grid-row: 1;
+                grid-column: 2;
+            }
+        }
+    }
+    .nt-toc {
+        nav {
+            padding: 2.25rem 2rem 1.75rem;
+            background: $nt-lavender;
+        }
+        .nt-toc__title {
+            margin: 0 0 1.5rem;
+            padding: 0;
+            color: $nt-accent;
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+        nav .nt-toc__title {
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e3dcf5;
+        }
+        nav ol {
+            margin: 0;
+            border: 0;
+        }
+        nav li a {
+            margin: 0;
+            padding: 0.625rem 0;
+            border: 0;
+            color: #333;
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+            &[aria-current],
+            &:hover {
+                color: $nt-primary;
+            }
+        }
+        nav + .nt-latest {
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #d9d0f0;
+        }
+    }
+    .nt-latest {
+        ul li + li {
+            margin-top: 0.75rem;
+        }
+        a {
+            grid-template-columns: 3.25rem minmax(0, 1fr);
+            gap: 0.75rem;
+            color: #6b6b73;
+            font-size: 0.75rem;
+            line-height: 1.25rem;
+            .nt-media {
+                width: 3.25rem;
+                height: 3.125rem;
+                border-radius: 0;
+            }
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            span {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+    }
+    .nt-article {
+        h2 {
+            margin: 3.5rem 0 1.5rem;
+            font-size: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        > :first-child {
+            margin-top: 0;
+        }
+        img {
+            width: 100%;
+            margin-block: 3rem;
+            border-radius: 0;
+        }
+    }
+    // A rule closes the article above the related posts.
+    .container > .row > div:not(.nt-toc),
+    .container > .row > .col-lg-9 {
+        padding-bottom: var(--nt-section-y);
+        border-bottom: 1px solid #e0dcea;
+    }
+    padding-bottom: 0;
+}
+.nt-blog-related {
+    --nt-related-slide: min(22rem, 85%);
+
+    .nt-h2 {
+        margin-bottom: 3rem;
+    }
+    @include media-breakpoint-up(md) {
+        --nt-related-slide: calc((100% - 2.5rem) / 2);
+    }
+    @include media-breakpoint-up(lg) {
+        --nt-related-slide: calc((100% - 5rem) / 3);
+    }
+}
+// Related posts sit inside the page width: three whole cards, no part of a fourth.
+.nt-blog-related .nt-carousel__track {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+}
+main .nt-blog-article .nt-article.nt-article {
+    h2 {
+        margin: 3.5rem 0 1.5rem;
+        font-size: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem);
+        line-height: 1.3;
+    }
+    > :first-child {
+        margin-top: 0;
+    }
+}
+.nt-blog-feature {
+    .nt-blog-feature__panel .nt-link-arrow .nt-arrow-dot {
+        background: #fff;
+        color: $nt-primary;
+        border-radius: 50%;
+        width: 1rem;
+        height: 1rem;
+        display: inline-grid;
+        place-items: center;
+        svg {
+            width: 0.65rem;
+            height: 0.65rem;
+        }
+    }
+}
+.nt-blog-feature:not(.nt-blog-feature--banner) {
+    @include media-breakpoint-up(lg) {
+        .nt-blog-feature__panel {
+            padding-block: 2rem;
+        }
+        .nt-blog-feature__tag {
+            font-size: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .nt-blog-feature__meta {
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.875rem;
+        }
+        .nt-link-arrow {
+            margin-top: 1.75rem;
+        }
+    }
+}
+
+// ---- Impact ----
+.nt-card-more {
+    position: relative;
+    z-index: 2;
+    align-self: flex-end;
+    margin-top: auto;
+    font-size: 0.75rem;
+    text-underline-offset: 0.6rem;
+}
+.nt-page--impact {
+    .nt-joined-cards .nt-joined-card.nt-joined-card {
+        min-height: 25.3rem;
+        padding: 3rem;
+
+        > svg {
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: 3.5rem;
+        }
+        h3 {
+            min-height: 3.5rem;
+            margin-bottom: 2.25rem;
+        }
+        @include media-breakpoint-down(lg) {
+            min-height: 0;
+            padding: 2rem 1.5rem;
+        }
+    }
+    // The social impact cards and the slides below them share one gradient.
+    .nt-section.nt-tone-gradient:has(.nt-joined-cards) {
+        padding-bottom: 0;
+        background: linear-gradient(180deg, #fbeef7 0%, #ece3f6 100%);
+    }
+    .nt-section.nt-tone-gradient:has(.nt-story-panel) {
+        background: linear-gradient(180deg, #ece3f6 0%, #d3cff6 100%);
+
+        .nt-story-panel__body {
+            background: #fff;
+        }
+    }
+    .nt-tall-card--wide {
+        .nt-tall-card__media {
+            aspect-ratio: 584 / 380;
+        }
+        .nt-tall-card__body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            flex: 1;
+            padding: 2.5rem;
+            background: $nt-lavender;
+
+            h3 {
+                margin: 0;
+                color: #111;
+                font-size: clamp(1.25rem, 1rem + 0.7vw, 1.75rem);
+                line-height: 1.4;
+            }
+            p {
+                margin: 0;
+                font-size: 0.875rem;
+                line-height: 1.65;
+            }
+            .nt-link-arrow {
+                align-self: flex-start;
+            }
+            .nt-card-more {
+                align-self: flex-end;
+            }
+        }
+    }
+    .nt-media-cards--story {
+        .nt-story-panel {
+            @include media-breakpoint-up(md) {
+                grid-template-columns: 50% 50%;
+                min-height: 23.75rem;
+            }
+        }
+        .nt-story-panel__body h3 {
+            font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);
+            color: #111;
+        }
+        .nt-card-more {
+            margin-top: 0;
+        }
+    }
+    .nt-spotlight__side {
+        background: #fff;
+    }
+    .nt-cta-band {
+        h2 {
+            max-width: none;
+        }
+    }
+    @include media-breakpoint-up(lg) {
+        .nt-mosaic-strip .nt-media {
+            height: 28.5rem;
+        }
+    }
+}
+
+.nt-banner-panel {
+    &__box {
+        display: grid;
+        align-items: center;
+        gap: 1rem 3rem;
+        padding: clamp(1.75rem, 5.6vw, 5rem);
+        background: $nt-primary;
+        color: #fff;
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 1fr 1fr;
+        }
+        h2 {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+        }
+        p {
+            max-width: 34rem;
+            margin: 0;
+            font-size: 0.9375rem;
+            line-height: 1.65;
+        }
+    }
+}
+
+.nt-projects {
+    &__grid {
+        display: grid;
+        gap: 2rem 3rem;
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 19.125rem minmax(0, 1fr);
+        }
+    }
+    &__nav {
+        padding: 2.25rem 2rem;
+        background: $nt-lavender;
+        @include media-breakpoint-up(lg) {
+            position: sticky;
+            top: calc(var(--nt-header-offset, 6rem) + 1.5rem);
+        }
+        p {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e3dcf5;
+            color: $nt-accent;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+        a {
+            display: block;
+            padding: 0.625rem 0;
+            color: #333;
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+            text-decoration: none;
+            &[aria-current],
+            &:hover {
+                color: $nt-primary;
+            }
+        }
+    }
+    &__item {
+        scroll-margin-top: calc(var(--nt-header-offset, 6rem) + 1rem);
+        min-width: 0;
+
+        & + & {
+            margin-top: var(--nt-section-y);
+            padding-top: var(--nt-section-y);
+            border-top: 1px solid #e0dcea;
+        }
+        > h2,
+        > h3,
+        .nt-projects__text h3 {
+            margin: 3.5rem 0 1.5rem;
+            color: $nt-ink;
+            font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        > h2:first-child {
+            margin-top: 0;
+        }
+    }
+    &__media {
+        aspect-ratio: 926 / 466;
+        margin-bottom: 2.5rem;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    &__text {
+        font-size: 0.875rem;
+        line-height: 1.65;
+    }
+    &__aims {
+        display: grid;
+        gap: 0 1.25rem;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: 1fr 1fr;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-block: 1.75rem;
+            border-top: 1px solid #e0dcea;
+            color: $nt-ink;
+            line-height: 1.7;
+        }
+        svg {
+            flex: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            color: $nt-accent;
+        }
+    }
+    &__goals {
+        display: grid;
+        border-top: 1px solid #b9b5c4;
+        border-left: 1px solid #b9b5c4;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        li {
+            padding: 2rem;
+            border-right: 1px solid #b9b5c4;
+            border-bottom: 1px solid #b9b5c4;
+        }
+        svg {
+            display: block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: 2.5rem;
+            color: $nt-accent;
+        }
+        strong {
+            display: block;
+            margin-bottom: 1.75rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+        p {
+            margin: 0;
+            font-size: 0.8125rem;
+            line-height: 1.65;
+        }
+    }
+    &__note {
+        margin: 3.5rem 0 0;
+        font-size: 0.875rem;
+    }
+}
+
+.nt-tiles {
+    &__list {
+        display: grid;
+        gap: 1rem;
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 2rem;
+
+            li {
+                grid-column: span 2;
+            }
+            // Five tiles: three above, two wider ones below.
+            li:nth-child(4):nth-last-child(2),
+            li:nth-child(5):last-child {
+                grid-column: span 3;
+            }
+        }
+        li {
+            padding: 2.5rem;
+            background: #fff;
+        }
+        svg {
+            display: block;
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-bottom: 2rem;
+            color: $nt-accent;
+        }
+        span {
+            display: block;
+            max-width: 14rem;
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+    }
+    &__note {
+        margin: 3rem 0 0;
+        font-size: 0.875rem;
+    }
+}
+
+.nt-giving {
+    &__grid {
+        display: grid;
+        align-items: center;
+        gap: 3rem;
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: 1fr 1fr;
+        }
+        .nt-prose {
+            max-width: 30rem;
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+    }
+    &__contact {
+        margin: 2rem 0;
+        color: $nt-ink;
+        a {
+            text-decoration: underline;
+            color: inherit;
+        }
+    }
+    &__channels {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem clamp(3rem, 7vw, 6rem);
+        margin: 0;
+        li {
+            display: grid;
+            gap: 2rem;
+            justify-items: start;
+            align-content: space-between;
+        }
+        img {
+            width: auto;
+            height: auto;
+            max-width: 13rem;
+            max-height: 4rem;
+        }
+    }
+}
+
+.nt-unlock__box {
+    padding: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+    p {
+        max-width: 36rem;
+        margin-inline: auto;
+    }
+    .nt-btn {
+        margin-top: 0.75rem;
+    }
+}
+.nt-modal--partnership .nt-btn[type='submit'] {
+    text-transform: uppercase;
+}
+
+// Support the Cause: the opening words are set larger.
+.nt-page--support {
+    .nt-page-hero + * + .nt-section .nt-prose,
+    .nt-breadcrumbs + .nt-section .nt-prose {
+        color: $nt-ink;
+        line-height: 2;
+    }
+}
+.nt-page--impact .nt-section:has(.nt-tall-card--wide) {
+    border-bottom: 1px solid #e0dcea;
+}
+
+// Story pages: a centred column for the words, wider rows for the photographs.
+.nt-impact-detail--short .nt-impact-detail__sections {
+    .nt-section:has(.nt-prose) > .container {
+        max-width: 50rem !important;
+    }
+}
+.nt-impact-detail--short .nt-impact-detail__sections > .nt-impact-detail__sample {
+    max-width: 50rem;
+}
+.nt-giving__channels img {
+    width: 12rem;
+    max-width: 100%;
+    max-height: 6rem;
+}
+.nt-impact-detail .nt-impact-detail__related {
+    .nt-carousel {
+        margin-inline: 0;
+    }
+    @include media-breakpoint-up(md) {
+        .nt-impact-detail__related-track {
+            margin-inline: 0;
+            padding-inline: 0;
+        }
+    }
+}
+// Popup fields sit as lavender blocks without outlines until one is in use or in error.
+.nt-modal--partnership {
+    .form-control:not(.is-invalid):not(:focus),
+    .form-select:not(.is-invalid):not(:focus) {
+        border-color: transparent;
+    }
+}
+// Wide column gaps stay inside the page on small laptops.
+@include media-breakpoint-only(lg) {
+    .nt-page--support .container > .row.g-lg-5 {
+        --bs-gutter-x: 2rem;
+    }
+}
+
+// Blog article, measured from the design: heading size, room around pictures and headings, and photo groups.
+.nt-blog-article .nt-latest .nt-toc__title.nt-toc__title {
+    margin-bottom: 1.125rem;
+}
+@include media-breakpoint-up(lg) {
+    main .nt-blog-article .nt-article.nt-article {
+        h2 {
+            margin-top: 5rem;
+            font-size: 2.25rem;
+        }
+        > :first-child {
+            margin-top: 0;
+        }
+        img {
+            margin-block: 3.9rem 0;
+        }
+    }
+}
+// Pictures placed together in one paragraph form a group: two side by side, or three in a row.
+main .nt-blog-article .nt-article p:has(> img + img) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block: 3.9rem 0;
+
+    &:has(> img + img + img) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    br {
+        display: none;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        aspect-ratio: 457 / 229;
+        object-fit: cover;
+    }
+    &:has(> img + img + img) img {
+        aspect-ratio: 1;
+    }
+    // A pair that follows a single wide picture closes up under it.
+    p:has(> img:only-child) + & {
+        margin-top: 0.75rem;
+    }
+}
+
+// Impact: the cards show the page's gradient through them, and the closing heading holds one line.
+.nt-page--impact {
+    .nt-tone-gradient .nt-joined-cards .nt-joined-card.nt-joined-card {
+        background: transparent;
+
+        &:hover {
+            background: rgba(#fff, 0.35);
+        }
+    }
+    @include media-breakpoint-up(md) {
+        .nt-cta-band .container > div:first-child {
+            flex: 1 1 auto;
+            max-width: none;
+        }
+        .nt-cta-band h2 {
+            max-width: none;
+            white-space: nowrap;
+            font-size: clamp(1.75rem, 3.75vw, 3.375rem);
+        }
+    }
+}
+
+
+// Blog banners: two equal halves, the picture filling its half.
+.nt-page-hero--blog {
+    @include media-breakpoint-up(lg) {
+        .nt-page-hero__grid:has(.nt-page-hero__media) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            min-height: 45rem;
+        }
+    }
+    .nt-page-hero__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+// Research & Publications: heading and introduction on white, three filters, then the cards.
+main .nt-listing-intro:has(+ * .nt-pub-filters),
+main .nt-listing-intro:has(~ .nt-section .nt-pub-filters) {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0 0.5rem;
+    background: #fff;
+    color: $nt-text;
+
+    h1 {
+        margin: 0 0 1.5rem;
+        color: $nt-ink;
+        font-size: clamp(2rem, 1.2rem + 2.6vw, 3.375rem);
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: left;
+    }
+    p {
+        max-width: none;
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.625rem;
+        text-align: left;
+    }
+}
+.nt-pub-filters {
+    display: grid;
+    gap: 0.75rem 1.875rem;
+    margin-bottom: 2.625rem;
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 390fr) 1.875rem minmax(0, 390fr) minmax(0, 126fr) minmax(0, 344fr);
+        gap: 0;
+
+        > :nth-child(2) {
+            grid-column: 3;
+        }
+        > :nth-child(3) {
+            grid-column: 5;
+        }
+    }
+    .form-select {
+        height: 3.375rem;
+        padding-inline: 1.25rem 3rem;
+        border: 1px solid #ddd8ea;
+        border-radius: 0;
+        background-position: right 1.25rem center;
+        color: $nt-ink;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+}
+.nt-pub-filters ~ .nt-pub-grid .nt-pub-card__meta {
+    column-gap: 1.25rem;
+}
+
+// Research pages: the section heading holds two lines.
+@include media-breakpoint-up(lg) {
+    .nt-page--research .nt-split-head:has(h2) {
+        grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+
+        h2 {
+            max-width: none;
+            white-space: pre-line;
+        }
+    }
+}
+@include media-breakpoint-only(lg) {
+    main .nt-page--research .nt-page-hero h1 {
+        font-size: 2.125rem;
+        line-height: 1.25;
+    }
+}
+
+// ---- Admissions (postgraduate), measured from the 1440px design ----
+main .nt-page--admissions {
+    .nt-split-head {
+        margin-bottom: 3rem;
+
+        .nt-pill {
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            max-width: 13em;
+            font-size: clamp(2rem, 1.2rem + 2.6vw, 3.375rem);
+            line-height: 1.19;
+        }
+        .nt-lead {
+            font-size: 1rem;
+            line-height: 1.625rem;
+        }
+        @include media-breakpoint-up(lg) {
+            display: grid;
+            grid-template-columns: minmax(0, 660fr) minmax(0, 620fr);
+            gap: 0;
+            align-items: start;
+
+            .nt-split-head__aside {
+                max-width: none;
+                padding-top: 2.75rem;
+            }
+        }
+    }
+    // Rules between the white sections.
+    .nt-section:has(> .container > .nt-criteria),
+    .nt-section:has(> .container > .nt-steps-timeline),
+    .nt-section:has(> .container > .nt-feature-list),
+    .nt-section:has(.nt-contact-card),
+    .nt-faq-wide {
+        border-top: 1px solid #e4e1ec;
+    }
+
+    // Program finder
+    .nt-finder > .container > h2 {
+        margin-bottom: 2.5rem !important;
+        color: $nt-ink;
+        font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.375rem);
+        text-align: center;
+    }
+    .nt-finder__intro {
+        max-width: 62rem;
+        margin-inline: auto;
+        font-size: 0.875rem;
+        text-align: center;
+    }
+    .nt-finder .nt-selects {
+        gap: 1.875rem;
+        margin-bottom: 3rem;
+
+        .form-select {
+            height: 5.625rem;
+            padding-inline: 1.25rem 4rem;
+            border: 1px solid #ddd8ea;
+            border-radius: 0;
+            background-position: right 1.5rem center;
+            background-size: 1.25rem;
+            color: $nt-ink;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            text-overflow: ellipsis;
+        }
+        @include media-breakpoint-up(xl) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @include media-breakpoint-down(md) {
+            gap: 0.75rem;
+            .form-select {
+                height: 3.5rem;
+                font-size: 0.9375rem;
+            }
+        }
+    }
+    // The photograph runs the full width, with the purple panel laid over its right side.
+    @include media-breakpoint-up(lg) {
+        .nt-finder__card .nt-program-card.nt-program-card {
+            position: relative;
+            display: block;
+            min-height: 40.25rem;
+
+            .nt-program-card__media {
+                position: absolute;
+                inset: 0;
+            }
+            .nt-program-card__panel {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                width: 41.9%;
+                min-height: 36.875rem;
+                margin: 3.375rem 0 0 auto;
+                padding: 3rem;
+                background: $nt-primary;
+
+                h3 {
+                    font-size: 1.75rem;
+                    line-height: 1.43;
+                }
+                .nt-program-card__facts {
+                    margin-top: auto;
+                }
+                .nt-program-card__buttons {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 0.625rem;
+                    margin-top: 2.5rem;
+
+                    .nt-btn {
+                        min-height: 3.5rem;
+                    }
+                }
+            }
+        }
+    }
+
+    // Dates
+    .nt-date-table {
+        min-height: 26.25rem;
+
+        h3 {
+            margin-bottom: 4rem;
+        }
+        @include media-breakpoint-down(md) {
+            min-height: 0;
+            h3 {
+                margin-bottom: 1.5rem;
+            }
+        }
+    }
+    .nt-footnote {
+        text-align: right;
+        font-size: 0.75rem;
+    }
+
+    // Eligibility
+    .nt-criteria {
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: minmax(0, 634fr) minmax(0, 258fr) minmax(0, 258fr);
+            gap: 4rem;
+        }
+        p {
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+        }
+    }
+    .nt-criteria ~ h3 {
+        margin: 4.5rem 0 2rem !important;
+        color: #111;
+        font-size: 1.75rem;
+    }
+    .nt-criteria ~ .nt-icon-list {
+        column-gap: 2.5rem;
+
+        li {
+            gap: 1.25rem;
+            min-height: 6.75rem;
+            color: $nt-ink;
+            font-size: 1rem;
+        }
+        svg {
+            width: 2.625rem;
+            height: 2.625rem;
+        }
+    }
+
+    // Admission process
+    .nt-steps-timeline {
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: minmax(0, 560fr) minmax(0, 640fr);
+            gap: 5rem;
+        }
+        &__panel {
+            padding: 4rem 4rem 3rem;
+        }
+        li span {
+            font-size: 2.5rem;
+        }
+        li {
+            padding-bottom: 2.5rem;
+        }
+        @include media-breakpoint-down(md) {
+            &__panel {
+                padding: 2rem 1.25rem;
+            }
+        }
+    }
+
+    // Documents: four joined cards.
+    .nt-checklists {
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .nt-checklist {
+            padding: 2rem 1.875rem;
+        }
+        .nt-checklist > svg {
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: 2.5rem;
+        }
+        h3 {
+            color: #111;
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+        li {
+            font-size: 0.8125rem;
+        }
+    }
+
+    // Fees
+    .nt-fees {
+        gap: 0;
+
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: minmax(0, 438fr) minmax(0, 842fr);
+        }
+        &__table,
+        &__scholarships {
+            border: 0;
+            border-radius: 0;
+        }
+        &__table {
+            display: flex;
+            flex-direction: column;
+            background: $nt-lavender;
+
+            dl {
+                margin-top: auto;
+                padding-top: 3rem;
+            }
+        }
+        &__label {
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ded7f4;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        &__scholarships {
+            padding: 3rem 4rem;
+
+            .nt-fees__label {
+                margin: 0;
+                border-color: rgba(#fff, 0.35);
+            }
+        }
+        &__grid {
+            gap: 0 2rem;
+            margin: 0;
+
+            > div {
+                padding-block: 1.5rem;
+                border-bottom: 1px solid rgba(#fff, 0.2);
+            }
+            h3 {
+                font-size: 0.9375rem;
+            }
+        }
+        &__notes {
+            gap: 0;
+            border-top: 1px solid $nt-card-line;
+            border-left: 1px solid $nt-card-line;
+            margin-top: 3rem;
+
+            > div {
+                min-height: 17.5rem;
+                padding: 2rem;
+                border-right: 1px solid $nt-card-line;
+                border-bottom: 1px solid $nt-card-line;
+                border-radius: 0;
+                background: #fff;
+            }
+            svg {
+                display: block;
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            h3 {
+                margin-bottom: 2rem;
+                color: #111;
+                font-size: 1.25rem;
+            }
+            @include media-breakpoint-down(md) {
+                > div {
+                    min-height: 0;
+                }
+            }
+        }
+        @include media-breakpoint-down(md) {
+            &__scholarships {
+                padding: 2rem 1.25rem;
+            }
+        }
+    }
+
+    // Education loans: a quiet heading and small tabs.
+    .nt-section:has(> .container > .nt-feature-list) {
+        h2 {
+            color: #111;
+            font-size: 1.75rem;
+        }
+        .nt-tabs {
+            gap: 2.5rem;
+
+            button {
+                flex: 0 0 auto;
+                min-width: 6rem;
+                padding-inline: 1.5rem;
+                color: #77737f;
+                font-size: 0.8125rem;
+                text-transform: uppercase;
+
+                &[aria-selected='true'] {
+                    color: $nt-ink;
+                    border-color: $nt-ink;
+                }
+            }
+            @include media-breakpoint-down(md) {
+                gap: 0.5rem;
+                button {
+                    min-width: 0;
+                    padding-inline: 0.75rem;
+                }
+            }
+        }
+    }
+
+    // Team cards
+    .nt-section:has(.nt-contact-card) {
+        .nt-carousel__track {
+            gap: 1.125rem !important;
+
+            > :not([data-spacer]) {
+                flex-basis: min(22.125rem, 85%);
+            }
+            @include media-breakpoint-up(lg) {
+                margin-right: calc(50% - 50vw);
+            }
+        }
+        .nt-contact-card {
+            min-height: 20rem;
+            padding: 2.5rem;
+            border-color: #dcd8e6;
+            border-radius: 0;
+        }
+        .nt-contact-card__icon {
+            background: $nt-primary;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+        .nt-contact-card__region {
+            min-height: 3.25rem;
+            margin-bottom: 2.5rem;
+            color: $nt-ink;
+            font-size: 1rem;
+        }
+        .nt-contact-card h3 {
+            font-weight: 600;
+        }
+        .nt-contact-card a {
+            color: $nt-ink;
+            text-decoration: underline;
+        }
+    }
+}
+@include media-breakpoint-up(lg) {
+    main .nt-page--admissions .nt-split-head h2 {
+        white-space: pre-line;
+    }
+}
+
+// ---- iPTP admissions tab, measured from the 1440px design ----
+@include media-breakpoint-up(md) {
+    main .nt-prog--iptp .nt-timeline-steps {
+        padding: 3rem 3rem 3.5rem;
+
+        &__title {
+            margin-bottom: 3rem;
+            color: #111;
+            font-size: 1.75rem;
+        }
+        &__num {
+            margin-bottom: 1.75rem;
+        }
+        &__dot {
+            margin-bottom: 1.75rem;
+        }
+        li::before {
+            top: calc(3.375rem + 1.75rem + 4px);
+        }
+    }
+}
+@include media-breakpoint-up(lg) {
+    main .nt-prog--iptp .nt-elig:not(.nt-elig--branches) {
+        .nt-elig__branches li {
+            min-height: 5.75rem;
+        }
+    }
+}
+main .nt-prog--iptp .nt-prog-grid--docs {
+    // Each card draws its own outline, so an unfinished row leaves open space.
+    border: 0;
+    padding: 1px 0 0 1px;
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    li {
+        min-height: 19rem;
+        margin: -1px 0 0 -1px;
+        padding: 2rem;
+        border: 1px solid $nt-card-line;
+
+        h3,
+        h4 {
+            min-height: 3rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+        p {
+            font-size: 0.875rem;
+        }
+        @include media-breakpoint-down(md) {
+            min-height: 0;
+        }
+    }
+}
+
+// ---- Events, measured from the 1440px design ----
+.nt-events-tabs {
+    border-bottom: 1px solid #e4e1ec;
+
+    .nt-filter-tabs,
+    .nt-tabs {
+        margin: 0;
+        border: 0;
+    }
+    .nt-tabs {
+        gap: 0;
+    }
+    .nt-tabs--links a {
+        padding: 1.5rem 1.5rem;
+        font-size: 0.875rem;
+    }
+}
+.nt-events__layout {
+    display: grid;
+    gap: 2rem;
+
+    > * {
+        min-width: 0;
+    }
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 306fr) minmax(0, 938fr);
+        gap: 2.25rem;
+        align-items: start;
+    }
+}
+.nt-event-filter {
+    padding: 0 1.5rem;
+    background: $nt-lavender;
+
+    & + & {
+        margin-top: 1.5rem;
+    }
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1.75rem;
+        color: $nt-accent;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+        svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #111;
+            transition: transform 0.2s;
+        }
+    }
+    &[open] summary svg {
+        transform: rotate(180deg);
+    }
+    &__body {
+        padding-block: 1.5rem 2rem;
+        border-top: 1px solid #e3dcf5;
+    }
+    &__list {
+        li + li {
+            margin-top: 1.25rem;
+        }
+        label {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            color: #333;
+            font-size: 0.875rem;
+            line-height: 1.375rem;
+            cursor: pointer;
+
+            &:has(input:checked) {
+                color: $nt-primary;
+            }
+        }
+        input {
+            flex: none;
+            width: 1.125rem;
+            height: 1.125rem;
+            margin: 0.1rem 0 0;
+            float: none;
+        }
+    }
+    &__label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+
+        & ~ & {
+            margin-top: 1.25rem;
+        }
+    }
+    .form-control {
+        height: 2.75rem;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        font-size: 0.875rem;
+    }
+}
+main .nt-events {
+    .nt-event-rows {
+        display: grid;
+        gap: 1.5rem;
+        margin: 0;
+    }
+    .nt-event-row {
+        position: relative;
+        display: grid;
+        gap: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: $nt-lavender;
+
+        @include media-breakpoint-up(md) {
+            grid-template-columns: 20rem minmax(0, 1fr);
+            min-height: 25.125rem;
+        }
+    }
+    .nt-event-row__media {
+        position: relative;
+        height: 100%;
+        min-height: 14rem;
+        border-radius: 0;
+        background: #e6e1f7;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .nt-event-row__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: clamp(1.5rem, 3.4vw, 3rem);
+
+        h2 {
+            margin: 0 0 1rem;
+            color: #111;
+            font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+            font-weight: 500;
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+        }
+        .nt-event-row__subtitle {
+            margin: 0 0 1.75rem;
+            color: $nt-primary;
+            font-size: 1.0625rem;
+        }
+        .nt-event-row__summary {
+            max-width: 32rem;
+            margin: 0 0 1.5rem;
+            font-size: 0.9375rem;
+            line-height: 1.625rem;
+        }
+        .nt-meta-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            margin: 0 0 2rem;
+            font-size: 0.875rem;
+        }
+        .nt-btn {
+            position: relative;
+            z-index: 2;
+            min-width: 11.25rem;
+            min-height: 3.5rem;
+            text-transform: uppercase;
+            font-size: 0.8125rem;
+        }
+    }
+}
+main .nt-events .nt-event-row .nt-event-row__media {
+    aspect-ratio: auto;
+}
+.nt-event-filter .nt-event-filter__list input.form-check-input {
+    border: 1px solid #b9b5c4;
+    background-color: #fff;
+    &:checked {
+        border-color: $nt-primary;
+        background-color: $nt-primary;
+    }
+}
+// The words set the card's height; the photograph fills it.
+main .nt-events .nt-event-row .nt-event-row__media {
+    height: auto;
+    align-self: stretch;
+    contain: size;
+}
+@include media-breakpoint-down(md) {
+    main .nt-events .nt-event-row .nt-event-row__media {
+        height: 14rem;
+    }
+}
+main .nt-events .nt-event-row .nt-event-row__body {
+    gap: 0;
+}
+
+// Faculty filters drawn like the Admissions dropdowns: two large square fields across the page.
+.nt-faculty-filters {
+    display: grid;
+    gap: 0.75rem;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.875rem;
+    }
+    > * {
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+    main & .form-select,
+    .form-select,
+    .nt-search-box .form-control {
+        width: 100%;
+        max-width: none;
+        height: 3.5rem;
+        padding-inline: 1.25rem 4rem;
+        border: 1px solid #ddd8ea;
+        border-radius: 0;
+        background-color: #fff;
+        color: $nt-ink;
+        font-size: 0.9375rem;
+        font-weight: 600;
+
+        @include media-breakpoint-up(md) {
+            height: 5.625rem;
+            font-size: 1.0625rem;
+        }
+    }
+    .form-select {
+        background-position: right 1.5rem center;
+        background-size: 1.25rem;
+    }
+    .nt-search-box {
+        position: relative;
+
+        .form-control::placeholder {
+            color: $nt-ink;
+            opacity: 1;
+        }
+        > svg {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            width: 1.25rem;
+            height: 1.25rem;
+            transform: translateY(-50%);
+            color: $nt-ink;
+        }
+    }
+}
+
+// School partnerships: the first story starts at the page edge, the next shows on the right; short summaries.
+main .nt-carousel--stories.nt-carousel--lead {
+    .nt-carousel__track {
+        margin-left: 0;
+        margin-right: calc(50% - 50vw);
+
+        > * {
+            scroll-snap-align: start;
+        }
+    }
+    .nt-story-card__body > p:not(.nt-story-card__highlight) {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .nt-story-card__body h3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+@include media-breakpoint-up(lg) {
+    main .nt-section:has(.nt-carousel--lead) .nt-split-head {
+        grid-template-columns: minmax(0, 642fr) minmax(0, 638fr);
+    }
+}
+main .nt-center-card {
+    > p {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        @include media-breakpoint-down(md) {
+            -webkit-line-clamp: 4;
+        }
+    }
+    .nt-center-card__logo {
+        height: 2.75rem;
+        width: auto;
+        max-width: 14rem;
+        object-fit: contain;
+        object-position: left center;
+    }
+}
+
+// ---- One dropdown style across the website: light grey outline, dark label and grey arrow ----
+// !important keeps it ahead of the page-by-page field styles above.
+$nt-drop-line: #dcdcdc;
+
+html body select,
+html body select.form-select {
+    appearance: none;
+    padding-left: 1.125rem !important;
+    padding-right: 3rem !important;
+    border: 1px solid $nt-drop-line !important;
+    border-radius: 0.25rem !important;
+    background-color: #fff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 1.125rem center !important;
+    background-size: 1.5rem !important;
+    color: $nt-ink !important;
+    font-weight: 600 !important;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    &:focus-visible,
+    &:focus {
+        border-color: $nt-ink !important;
+        box-shadow: 0 0 0 3px rgba($nt-ink, 0.16) !important;
+        outline: 0;
+    }
+    &:disabled {
+        opacity: 0.6;
+        cursor: default;
+    }
+    option {
+        color: $nt-ink;
+    }
+}
+html body select.form-select.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+// Search boxes that sit beside a dropdown take the same outline.
+html body .nt-faculty-filters .nt-search-box .form-control,
+html body .nt-blog-filters__search input {
+    border: 1px solid $nt-drop-line !important;
+    border-radius: 0.25rem !important;
+}
+
+// A compact height for every dropdown on a page, with the search boxes beside them to match.
+html body main select,
+html body main select.form-select,
+html body main .nt-faculty-filters .nt-search-box .form-control,
+html body main .nt-blog-filters__search input {
+    height: 3rem !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    font-size: 1rem !important;
+}
+
+// Faculty filters are compact fields at the right, not full-width ones.
+@include media-breakpoint-up(md) {
+    main .nt-faculty-filters {
+        grid-template-columns: 18rem 20rem;
+        justify-content: end;
+        gap: 1rem;
+    }
+}
+
+// ---- Boxed icon cards, the same on every page: equal padding on all sides, short gaps, body text level across a row ----
+$nt-box-pad: clamp(1.5rem, 2.2vw, 2rem);
+
+.nt-box-grid {
+    display: grid;
+    gap: 1.5rem;
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    }
+}
+
+html body main {
+    .nt-joined-card.nt-joined-card.nt-joined-card,
+    .nt-icon-card.nt-icon-card--outlined,
+    .nt-mission__cards .nt-icon-card,
+    .nt-checklists > .nt-checklist,
+    .nt-date-tables > .nt-date-table,
+    .nt-fees__notes > div,
+    .nt-stat-panel__cards > div,
+    .nt-prog-grid.nt-prog-grid > li,
+    .nt-partnership-tile {
+        min-height: 0 !important;
+        padding: $nt-box-pad !important;
+    }
+
+    // Each card shares its row's tracks (icon, title, text), so the text starts level whatever the title length.
+    .nt-joined-cards > .nt-joined-card.nt-joined-card.nt-joined-card,
+    .nt-box-grid > .nt-icon-card,
+    .nt-mission__cards > .nt-icon-card,
+    .nt-checklists > .nt-checklist,
+    .nt-date-tables > .nt-date-table,
+    .nt-fees__notes > div,
+    .nt-stat-panel__cards > div,
+    .nt-prog-grid.nt-prog-grid > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: subgrid;
+        grid-row: span 3;
+        row-gap: 0 !important;
+        align-content: start;
+
+        > * {
+            align-self: start;
+            min-height: 0 !important;
+            margin-block: 0 !important;
+        }
+        > svg,
+        > .nt-icon-card__icon {
+            justify-self: start;
+            margin-bottom: 1.25rem !important;
+        }
+        > h3,
+        > h4,
+        > strong {
+            margin-bottom: 0.75rem !important;
+        }
+        > :last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+    // Number cards carry one more line than the rest.
+    .nt-stat-panel__cards > div {
+        grid-row: span 4;
+    }
+    .nt-joined-cards.nt-joined-cards--light {
+        grid-auto-rows: auto;
+    }
+    .nt-partnership-tile > svg {
+        margin-bottom: 1.25rem !important;
+    }
+}
+// In a mobile slider the cards share no tracks, so the title keeps room for two lines.
+html body main .nt-carousel .nt-joined-card.nt-joined-card > h3 {
+    min-height: 3.5rem;
+    margin-bottom: 0.75rem;
+}
+
+// Photo cards: the photo takes its width from the column, never from the height of the text beside it.
+html body main .nt-pillars--split .nt-pillar {
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nt-pillar__media {
+        width: 100%;
+        min-width: 0;
+    }
+}
+// On tablets the first publication filter takes its own row, so its longest label is shown in full.
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html body main .nt-pub-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :first-child {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+// ---- Greyed logos show their own colours on hover, everywhere ----
+// A single logo responds to itself or its link; a logo on a card responds to the whole card.
+html body main {
+    .nt-logos li:hover img,
+    .nt-logos img.is-colour,
+    .nt-logos a:focus-visible img,
+    .nt-prog-card:hover .nt-prog-card__logo img,
+    .nt-prog-card:focus-within .nt-prog-card__logo img,
+    .nt-center-card:hover .nt-center-card__logo,
+    .nt-center-card:focus-within .nt-center-card__logo,
+    .nt-achievements li:hover .nt-achievements__value img {
+        filter: none;
+        opacity: 1;
+    }
+    .nt-prog-card__logo img,
+    .nt-center-card__logo,
+    .nt-achievements__value img {
+        transition: filter 0.2s, opacity 0.2s;
+    }
+}

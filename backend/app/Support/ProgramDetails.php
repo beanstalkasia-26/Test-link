@@ -313,7 +313,7 @@ class ProgramDetails
     ];
 
     private const SampleRecruiterSlugs = [
-        'cisco', 'schneider-electric', 'amns-india', 'tum-asia',
+        'cisco', 'schneider-electric', 'amns-india', 'ntpc',
         'festo', 'siemens', 'lt-heavy-engineering', 'micron',
     ];
 

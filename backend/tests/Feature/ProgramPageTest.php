@@ -191,7 +191,7 @@ class ProgramPageTest extends TestCase
             'title' => 'Sample Program', 'slug' => 'sample-program', 'level' => 'postgraduate',
             'details' => [
                 'recruiter_quotes' => ['items' => [$placeholder, $placeholder]],
-                'outcomes' => ['logos' => [['name' => 'TUM Asia', 'image' => $logo->id]]],
+                'outcomes' => ['logos' => [['name' => 'NTPC', 'image' => $logo->id]]],
             ],
         ]));
 
@@ -201,7 +201,7 @@ class ProgramPageTest extends TestCase
             ->where('details.recruiter_quotes.items.0.logo.id', $logo->id)
             ->where('details.recruiter_quotes.items.0.quote', fn ($quote) => str_starts_with($quote, 'Sample quote.'))
             ->where('details.recruiter_quotes.items.1.name', 'Sample recruiter 2')
-            ->where('details.recruiter_quotes.items.3.name', 'TUM Asia')
+            ->where('details.recruiter_quotes.items.3.name', 'NTPC')
             ->where('details.recruiter_quotes.items.3.logo.id', $logo->id));
 
         $program->update(['details' => ['recruiter_quotes' => ['items' => [

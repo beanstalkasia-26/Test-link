@@ -1,5 +1,5 @@
 import usePage from '../../../hooks/usePage';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Carousel from '../../Carousel';
 import Tabs from '../../Tabs';
 import useStackCover from '../../../hooks/useStackCover';
@@ -67,21 +67,58 @@ export function Subnav({ data }) {
 }
 
 export function ImageStatement({ data }) {
+    // A blank line in the editor, or a single new line, starts a new paragraph.
+    const paragraphs = String(data.body ?? '').split(/\n+/).filter(Boolean);
+    const long = (data.body?.length ?? 0) > 450;
+
     return (
-        <section className={`nt-statement nt-statement--${data.position || 'right'}`}>
+        <section className={`nt-statement nt-statement--${data.position || 'right'}${long ? ' nt-statement--long' : ''}`}>
             <Media image={data.image} sizes="100vw" className="nt-statement__media" />
             <div className="container">
                 <div className="nt-statement__box on-dark">
                     {data.eyebrow ? <p className="nt-pill">{data.eyebrow}</p> : null}
                     {data.heading ? <h2>{data.heading}</h2> : null}
-                    {data.body ? <p className="mb-0">{data.body}</p> : null}
+                    {long ? (
+                        paragraphs.map((text, i) => <p key={i} className={i === paragraphs.length - 1 ? 'mb-0' : undefined}>{text}</p>)
+                    ) : data.body ? <p className="mb-0">{data.body}</p> : null}
                 </div>
             </div>
         </section>
     );
 }
 
+/**
+ * Where the list stacks while scrolling, rows keep their own height. These margins cancel each other in the
+ * page flow, and make every row (and the heading beside them) leave the screen at the same moment.
+ */
+function useStackMargins(ref) {
+    useEffect(() => {
+        const list = ref.current;
+        if (!list || !('ResizeObserver' in window)) return undefined;
+        const step = 20;
+        const measure = () => {
+            const rows = Array.from(list.children);
+            if (!rows.length) return;
+            const last = rows[rows.length - 1].offsetHeight;
+            let previous = 0;
+            rows.forEach((row, i) => {
+                const below = i === rows.length - 1 ? 0 : (rows.length - 1 - i) * step + last - row.offsetHeight;
+                row.style.setProperty('--mt', `${-previous}px`);
+                row.style.setProperty('--mb', `${below}px`);
+                previous = below;
+            });
+            list.closest('.row')?.style.setProperty('--nt-values-stack', `${last + (rows.length - 1) * step}px`);
+        };
+        const observer = new ResizeObserver(measure);
+        Array.from(list.children).forEach((row) => observer.observe(row));
+        return () => observer.disconnect();
+    });
+}
+
 export function ValueList({ data }) {
+    const list = useRef(null);
+    useStackMargins(list);
+
     return (
         <section className="nt-section">
             <div className="container">
@@ -91,9 +128,9 @@ export function ValueList({ data }) {
                         {data.body ? <p className="nt-lead">{data.body}</p> : null}
                     </div>
                     <div className="col-lg-7">
-                        <ul className="nt-value-list">
+                        <ul className="nt-value-list" ref={list}>
                             {(data.items ?? []).map((item, i) => (
-                                <li key={i}>
+                                <li key={i} style={{ '--i': i }}>
                                     <Icon name={item.icon || 'people'} strokeWidth={1.1} />
                                     <div>
                                         <h3>{item.title}</h3>
@@ -110,6 +147,44 @@ export function ValueList({ data }) {
 }
 
 export function StatCards({ data }) {
+    // "dividers": large figures with a rule beside each. "panel": heading beside text, plain white cards.
+    const layout = data.layout || 'cards';
+    if (layout === 'dividers') {
+        return (
+            <section className={`nt-section nt-stat-lines ${toneClass(data.tone)}`}>
+                <div className="container">
+                    <SplitHead data={data} />
+                    <dl className="nt-stat-lines__list nt-stagger">
+                        {(data.items ?? []).map((item, i) => (
+                            <div key={i}>
+                                <dt>{item.label}</dt>
+                                <dd data-countup={item.value}>{item.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+        );
+    }
+    if (layout === 'panel') {
+        return (
+            <section className={`nt-section nt-stat-panel ${toneClass(data.tone)}`}>
+                <div className="container">
+                    <SplitHead data={data} />
+                    <div className="nt-stat-panel__cards nt-stagger">
+                        {(data.items ?? []).map((item, i) => (
+                            <div key={i}>
+                                {item.icon ? <Icon name={item.icon} strokeWidth={1.1} /> : null}
+                                <strong data-countup={item.value}>{item.value}</strong>
+                                <h3>{item.label}</h3>
+                                {item.text ? <p>{item.text}</p> : null}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+    }
     return (
         <section className={`nt-section ${toneClass(data.tone)}`}>
             <div className="container">
@@ -130,14 +205,76 @@ export function StatCards({ data }) {
     );
 }
 
+/**
+ * On desktop the timeline holds on screen while the page scrolls, and each stretch of scrolling moves to the
+ * next year. The year buttons and arrows scroll to their year. Phones, short windows and visitors who ask for
+ * less motion get the plain timeline, changed with the buttons.
+ */
+function useScrollSteps(count) {
+    const area = useRef(null);
+    const pin = useRef(null);
+    const [pinned, setPinned] = useState(false);
+    const [step, setStep] = useState({ index: 0, progress: 0 });
+
+    useEffect(() => {
+        const query = window.matchMedia('(min-width: 992px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+        const update = () => setPinned(query.matches && count > 1);
+        update();
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+    }, [count]);
+
+    // Where the page must be for the pinned view to start, and how far it travels while pinned.
+    const track = useCallback(() => {
+        const outer = area.current;
+        const inner = pin.current;
+        if (!outer || !inner) return null;
+        const start = outer.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(inner).top) || 0);
+        return { start, length: Math.max(1, outer.offsetHeight - inner.offsetHeight) };
+    }, []);
+
+    useEffect(() => {
+        if (!pinned) return undefined;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const range = track();
+            if (!range) return;
+            // How far the held view has travelled down its area, which is right whatever the header is doing.
+            const travelled = pin.current.getBoundingClientRect().top - area.current.getBoundingClientRect().top;
+            const progress = Math.min(1, Math.max(0, travelled / range.length));
+            const index = Math.round(progress * (count - 1));
+            setStep((was) => (was.index === index && Math.abs(was.progress - progress) < 0.002 ? was : { index, progress }));
+        };
+        const onScroll = () => (frame ||= requestAnimationFrame(update));
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [pinned, count, track]);
+
+    const select = (i) => {
+        const next = Math.max(0, Math.min(count - 1, i));
+        const range = pinned ? track() : null;
+        if (range) window.scrollTo({ top: range.start + (next / (count - 1)) * range.length, behavior: 'smooth' });
+        else setStep({ index: next, progress: count > 1 ? next / (count - 1) : 1 });
+    };
+
+    return { area, pin, pinned, index: Math.min(step.index, Math.max(0, count - 1)), progress: step.progress, select };
+}
+
 export function Timeline({ data }) {
     const items = data.items ?? [];
-    const [index, setIndex] = useState(0);
+    const { area, pin, pinned, index, progress, select } = useScrollSteps(items.length);
     const item = items[index];
     if (!item) return null;
 
     return (
-        <section className="nt-section nt-tone-gradient nt-timeline">
+        <section className={`nt-section nt-tone-gradient nt-timeline${pinned ? ' is-pinned' : ''}`} style={{ '--steps': items.length }}>
             <div className="container">
                 <div className="nt-split-head">
                     <div>
@@ -149,30 +286,36 @@ export function Timeline({ data }) {
                         </div>
                     ) : null}
                 </div>
+            </div>
+            <div ref={area} className="nt-timeline__area">
+            <div ref={pin} className="nt-timeline__pin">
+            <div className="container">
                 <div className="nt-timeline__panel" aria-live="polite">
                     <div className="nt-timeline__text" key={index}>
                         <h3>{item.title || item.year}</h3>
                         {item.text ? <p>{item.text}</p> : null}
                         <div className="nt-carousel__arrows mt-4">
-                            <button type="button" className="nt-carousel__arrow" disabled={index === 0} onClick={() => setIndex(index - 1)} aria-label="Previous year">
+                            <button type="button" className="nt-carousel__arrow" disabled={index === 0} onClick={() => select(index - 1)} aria-label="Previous year">
                                 <Icon name="arrowLeft" strokeWidth={2} />
                             </button>
-                            <button type="button" className="nt-carousel__arrow" disabled={index === items.length - 1} onClick={() => setIndex(index + 1)} aria-label="Next year">
+                            <button type="button" className="nt-carousel__arrow" disabled={index === items.length - 1} onClick={() => select(index + 1)} aria-label="Next year">
                                 <Icon name="arrowRight" strokeWidth={2} />
                             </button>
                         </div>
                     </div>
                     {item.image ? <Media image={item.image} sizes="(min-width: 992px) 40vw, 100vw" className="nt-timeline__media" key={`m${index}`} /> : null}
                 </div>
-                <ol className="nt-timeline__axis" style={{ '--progress': items.length > 1 ? index / (items.length - 1) : 1 }}>
+                <ol className="nt-timeline__axis" style={{ '--progress': items.length > 1 ? (pinned ? progress : index / (items.length - 1)) : 1 }}>
                     {items.map((it, i) => (
                         <li key={i}>
-                            <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => setIndex(i)}>
+                            <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => select(i)}>
                                 {it.year}
                             </button>
                         </li>
                     ))}
                 </ol>
+            </div>
+            </div>
             </div>
         </section>
     );
@@ -207,8 +350,12 @@ export function VideoFeature({ data }) {
                 </section>
             );
         }
+        // A headshot cannot fill the wide frame without losing the face, so it sits on the left.
+        // The editor can ask for the full width when the photograph is wide enough around the face.
+        const full = data.framing === 'full';
+        const portrait = !full && data.image && data.image.width / data.image.height < 1.4;
         return (
-            <section className="nt-quote-feature on-dark">
+            <section className={`nt-quote-feature on-dark${full ? ' nt-quote-feature--full' : ''}${portrait ? ' nt-quote-feature--portrait' : ''}${(data.body?.length ?? 0) > 450 ? ' nt-quote-feature--long' : ''}`}>
                 <Media image={data.image} sizes="100vw" className={`nt-feature__media${flip}`} />
                 <div className="container nt-quote-feature__inner">
                     <div className="nt-quote-feature__head">
@@ -285,8 +432,8 @@ export function LeadersGrid({ data }) {
                         <article className="nt-leader-card" key={p.id}>
                             <Media image={p.photo} sizes="(min-width: 992px) 30vw, (min-width: 576px) 45vw, 90vw" alt="" className="nt-leader-card__media" />
                             <h3>{p.name}</h3>
-                            {p.summary || p.designation ? <p>{p.summary || p.designation}</p> : null}
-                            <SmartLink href={p.url} className="nt-link-arrow">
+                            <p>{p.summary || p.designation || 'SAMPLE – Short profile line.'}</p>
+                            <SmartLink href={p.url} className="nt-link-arrow stretched-link">
                                 Know More<span className="visually-hidden"> about {p.name}</span> <ArrowDot />
                             </SmartLink>
                         </article>
@@ -298,9 +445,11 @@ export function LeadersGrid({ data }) {
 }
 
 export function Achievements({ data }) {
-    const ranks = data.layout === 'ranks';
+    // Both rankings styles stack while scrolling: "ranks" as separate cards, "rows" as plain ruled rows.
+    const ranks = data.layout === 'ranks' || data.layout === 'rows';
+    const stack = data.layout === 'ranks';
     const rows = useRef([]);
-    useStackCover(rows, ranks, undefined, (data.items ?? []).length);
+    useStackCover(rows, stack, undefined, (data.items ?? []).length);
     return (
         <section className={`nt-section ${toneClass(data.tone)}`}>
             <div className="container">
@@ -312,7 +461,7 @@ export function Achievements({ data }) {
                     </div>
                     <div className={ranks ? 'col-lg-7' : 'col-lg-8'}>
                         {data.body ? <p className="nt-lead mb-4">{data.body}</p> : null}
-                        <ol className={`nt-achievements ${ranks ? 'nt-achievements--ranks' : ''}`}>
+                        <ol className={`nt-achievements ${ranks ? 'nt-achievements--ranks' : ''} ${stack ? 'nt-achievements--stack' : ''} ${data.layout === 'rows' ? 'nt-achievements--flat' : ''}`} style={{ '--n': (data.items ?? []).length }}>
                             {(data.items ?? []).map((item, i) => (
                                 <li key={i} ref={(el) => (rows.current[i] = el)} style={{ '--i': i }}>
                                     <div className="nt-achievements__value">
@@ -366,7 +515,8 @@ export function Pillars({ data }) {
                         <div className="nt-pillars__nav">
                             {!split && data.eyebrow ? <p className="nt-pill">{data.eyebrow}</p> : null}
                             {!split && data.heading ? <h2 className={pill ? 'visually-hidden' : 'nt-h3'}>{data.heading}</h2> : null}
-                            {!split && data.body ? <p className="nt-pillars__body">{data.body}</p> : null}
+                            {/* The design's "pill" style is the label and the list only. */}
+                            {!split && !pill && data.body ? <p className="nt-pillars__body">{data.body}</p> : null}
                             <ol>
                                 {items.map((item, i) => (
                                     <li key={i}>
@@ -541,6 +691,21 @@ export function FeatureList({ data }) {
     const id = useId();
     const tab = tabs[active];
     if (!tab) return null;
+    if (data.layout === 'tiles') {
+        return (
+            <section className="nt-section nt-tone-lavender nt-tiles">
+                <div className="container">
+                    <SplitHead data={data} />
+                    <ul className="nt-tiles__list list-unstyled nt-stagger">
+                        {(tab.items ?? []).map((item, i) => (
+                            <li key={i}><Icon name={item.icon || 'people'} strokeWidth={1.1} /><span>{item.text}</span></li>
+                        ))}
+                    </ul>
+                    {data.footer ? <p className="nt-tiles__note">{data.footer}</p> : null}
+                </div>
+            </section>
+        );
+    }
     if (data.layout === 'band') {
         return (
             <section className="nt-logo-band nt-name-band" aria-label={data.heading || 'Partners'}>
@@ -637,31 +802,25 @@ export function ContactBand({ data }) {
     );
 }
 
+// Cards that stack while scrolling: each one comes up over the last and leaves its title showing above.
 export function AccordionMedia({ data }) {
     const items = data.items ?? [];
-    const [open, setOpen] = useState(Math.max(0, items.length - 1));
-    const id = useId();
     return (
         <section className="nt-section nt-acc-section">
             <div className="container">
                 {data.eyebrow ? <p className="nt-pill d-table mx-auto">{data.eyebrow}</p> : null}
                 {data.heading ? <h2 className="nt-h2 text-center mb-5">{data.heading}</h2> : null}
-                <div className="nt-acc-media">
+                <div className="nt-acc-media" style={{ '--n': items.length }}>
                     {items.map((item, i) => (
-                        <div key={i} className={`nt-acc-media__item ${i === open ? 'is-open' : ''}`}>
-                            <h3 className={i === open ? 'visually-hidden' : ''}>
-                                <button type="button" aria-expanded={i === open} aria-controls={`${id}-${i}`} onClick={() => setOpen(i === open ? -1 : i)}>
-                                    {item.title}
-                                </button>
-                            </h3>
-                            <div id={`${id}-${i}`} className="nt-acc-media__panel" hidden={i !== open}>
-                                {item.image ? <Media image={item.image} sizes="(min-width: 992px) 25rem, 100vw" /> : null}
+                        <article key={i} className="nt-acc-media__item" style={{ '--i': i }}>
+                            <h3>{item.title}</h3>
+                            <div className="nt-acc-media__panel">
+                                {item.image ? <Media image={item.image} sizes="(min-width: 992px) 38rem, 100vw" alt="" /> : null}
                                 <div>
-                                    <p className="nt-acc-media__title">{item.title}</p>
                                     {item.text ? <p className="mb-0">{item.text}</p> : null}
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     ))}
                 </div>
             </div>
@@ -739,10 +898,95 @@ export function StoryTabs({ data }) {
     );
 }
 
+/** One row of tabs that scrolls sideways, with an arrow on whichever side has more to show. */
+function ScrollTabs({ tabs, active, onSelect, label, id }) {
+    const row = useRef(null);
+    const [more, setMore] = useState({ left: false, right: false });
+
+    useEffect(() => {
+        const el = row.current;
+        if (!el) return undefined;
+        const update = () => setMore({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+        update();
+        el.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        return () => {
+            el.removeEventListener('scroll', update);
+            window.removeEventListener('resize', update);
+        };
+    }, [tabs.length]);
+
+    const scroll = (direction) => row.current?.scrollBy({ left: direction * row.current.clientWidth * 0.6, behavior: 'smooth' });
+    const select = (i) => {
+        const next = (i + tabs.length) % tabs.length;
+        onSelect(next);
+        row.current?.children[next]?.focus();
+    };
+
+    return (
+        <div className={`nt-scrolltabs${more.left ? ' has-left' : ''}${more.right ? ' has-right' : ''}`}>
+            <div className="nt-tabs" role="tablist" aria-label={label} ref={row}>
+                {tabs.map((t, i) => (
+                    <button
+                        key={i}
+                        type="button"
+                        role="tab"
+                        id={`${id}-t${i}`}
+                        aria-controls={`${id}-p`}
+                        aria-selected={i === active}
+                        tabIndex={i === active ? 0 : -1}
+                        onClick={() => onSelect(i)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'ArrowRight') select(i + 1);
+                            else if (e.key === 'ArrowLeft') select(i - 1);
+                            else return;
+                            e.preventDefault();
+                        }}
+                    >
+                        {t.label}
+                    </button>
+                ))}
+            </div>
+            {more.left ? (
+                <button type="button" className="nt-scrolltabs__arrow nt-scrolltabs__arrow--left" aria-label="Earlier tabs" onClick={() => scroll(-1)}>
+                    <Icon name="arrowLeft" strokeWidth={1.6} />
+                </button>
+            ) : null}
+            {more.right ? (
+                <button type="button" className="nt-scrolltabs__arrow" aria-label="More tabs" onClick={() => scroll(1)}>
+                    <Icon name="arrowRight" strokeWidth={1.6} />
+                </button>
+            ) : null}
+        </div>
+    );
+}
+
 export function CardTabs({ data }) {
     const tabs = data.tabs ?? [];
     const [active, setActive] = useState(0);
     const id = useId();
+
+    if (data.layout === 'carousel') {
+        return (
+            <section className={`nt-section nt-service-tabs ${toneClass(data.tone)}`}>
+                <div className="container">
+                    <SplitHead data={data} />
+                    {tabs.length > 1 ? <ScrollTabs tabs={tabs} active={active} onSelect={setActive} label={data.heading || 'Tabs'} id={id} /> : null}
+                    <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${id}-p`} aria-labelledby={tabs.length > 1 ? `${id}-t${active}` : undefined} key={active} className="nt-fade-in">
+                        <Carousel label={tabs[active]?.label || data.heading || 'Services'} slideWidth="min(22.375rem, 85%)" gap="1.75rem">
+                            {(tabs[active]?.cards ?? []).map((card, i) => (
+                                <article className="nt-service-card" key={i}>
+                                    <h3>{card.title}</h3>
+                                    {card.text ? <p className="nt-pre-line">{card.text}</p> : null}
+                                </article>
+                            ))}
+                        </Carousel>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className={`nt-section nt-card-tabs ${toneClass(data.tone)}`}>
             <div className="container">
@@ -754,22 +998,30 @@ export function CardTabs({ data }) {
                 {tabs.length > 1 ? (
                     <div className="nt-tabs nt-card-tabs__tabs" role="tablist" aria-label={data.heading || 'Tabs'}>
                         {tabs.map((t, i) => (
-                            <button key={i} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p`} aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
+                            <button key={i} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
                                 {t.label}
                             </button>
                         ))}
                     </div>
                 ) : null}
-                <div role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${id}-p`} aria-labelledby={tabs.length > 1 ? `${id}-t${active}` : undefined} key={active} className="nt-fade-in">
-                    <div className="nt-joined-cards" style={{ '--cols': Math.min(4, Math.max(1, tabs[active]?.cards?.length ?? 3)) }}>
-                        {(tabs[active]?.cards ?? []).map((card, i) => (
-                            <div className="nt-joined-card" key={i}>
-                                <Icon name={card.icon || 'people'} strokeWidth={1.1} />
-                                <h3>{card.title}</h3>
-                                {card.text ? <p className="nt-pre-line">{card.text}</p> : null}
+                {/* Every tab has four columns, so a tab with fewer cards leaves open space; each is as tall as its longest card. */}
+                <div className="nt-card-tabs__panels">
+                    {tabs.map((tab, t) => {
+                        const cards = tab.cards ?? [];
+                        return (
+                            <div key={t} role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${id}-p${t}`} aria-labelledby={tabs.length > 1 ? `${id}-t${t}` : undefined} className={t === active ? 'is-active nt-fade-in' : undefined}>
+                                <div className="nt-joined-cards" style={{ '--cols': 4 }}>
+                                    {cards.map((card, i) => (
+                                        <div className="nt-joined-card" key={i}>
+                                            <Icon name={card.icon || 'people'} strokeWidth={1.1} />
+                                            <h3>{card.title}</h3>
+                                            {card.text ? <p className="nt-pre-line">{card.text}</p> : null}
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        ))}
-                    </div>
+                        );
+                    })}
                 </div>
             </div>
         </section>
@@ -842,13 +1094,7 @@ export function TabsMedia({ data }) {
             </div>
             <div className="nt-tabs-bar">
                 <div className="container">
-                    <div className="nt-tabs" role="tablist" aria-label={data.heading || 'Tabs'}>
-                        {tabs.map((t, i) => (
-                            <button key={i} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p`} aria-selected={i === active} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
-                                {t.label}
-                            </button>
-                        ))}
-                    </div>
+                    <ScrollTabs tabs={tabs} active={active} onSelect={setActive} label={data.heading || 'Tabs'} id={id} />
                 </div>
             </div>
             <div className="container-fluid px-0">
@@ -997,7 +1243,7 @@ export function PlacementTrends({ data }) {
         <section className="nt-section">
             <div className="container">
                 {data.heading ? <h2 className="nt-h2 mb-4">{data.heading}</h2> : null}
-                <div className="nt-selects">
+                <div className="nt-selects nt-trend-selects">
                     <label className="visually-hidden" htmlFor={`${uid}-l`}>Program level</label>
                     <select id={`${uid}-l`} className="form-select" value={level} onChange={(e) => {
                         setLevel(e.target.value);
@@ -1013,13 +1259,12 @@ export function PlacementTrends({ data }) {
                 <div className="nt-trend-card nt-fade-in" key={current.program} aria-live="polite">
                     {current.school ? <p className="nt-pill">{current.school}</p> : null}
                     <h3>{current.program}</h3>
-                    <div className="d-flex flex-wrap justify-content-between gap-3 align-items-center">
-                        {current.text ? <p className="mb-0" style={{ maxWidth: '36rem' }}>{current.text}</p> : null}
-                        {current.report?.url ? (
-                            <a className="nt-btn" href={current.report.url} target="_blank" rel="noopener">
-                                Download placement report
-                            </a>
-                        ) : null}
+                    <div className="nt-trend-card__intro">
+                        {current.text ? <p>{current.text}</p> : <span />}
+                        {/* Without a report on file, the button asks for one through the enquiry form. */}
+                        <a className="nt-btn" href={current.report?.url ?? '#enquiry:brochure'} {...(current.report?.url ? { target: '_blank', rel: 'noopener' } : {})}>
+                            Download placement report
+                        </a>
                     </div>
                     {current.stats?.length || data.logos?.length ? (
                         <div className="nt-trend-card__inner">
@@ -1032,13 +1277,15 @@ export function PlacementTrends({ data }) {
                                 ))}
                             </dl>
                             {data.logos?.length ? (
-                                <ul className="nt-logos nt-logos--compact list-unstyled m-0" aria-label="Recruiters">
-                                    {data.logos.map((l) => (
-                                        <li key={l.id}>
-                                            <img src={l.logo?.src} alt={l.name} width={l.logo?.width} height={l.logo?.height} loading="lazy" />
-                                        </li>
-                                    ))}
-                                </ul>
+                                <div className="nt-marquee nt-trend-logos" style={{ '--nt-marquee-duration': `${data.logos.length * 6}s` }}>
+                                    <ul className="nt-marquee__track d-flex list-unstyled m-0" aria-label="Recruiters">
+                                        {[...data.logos, ...data.logos].map((l, i) => (
+                                            <li key={`${i}-${l.id}`} aria-hidden={i >= data.logos.length || undefined}>
+                                                <img src={l.logo?.src} alt={l.name} width={l.logo?.width} height={l.logo?.height} loading="lazy" />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             ) : null}
                         </div>
                     ) : null}
@@ -1047,3 +1294,4 @@ export function PlacementTrends({ data }) {
         </section>
     );
 }
+

@@ -10,7 +10,7 @@ export default function Page({ page, sections }) {
     const heroCount = firstIsHero && bandAfterHero ? 2 : 1;
 
     return (
-        <div className={`nt-page nt-page--${page.template || 'default'}${isPartnerships ? ' nt-page--partnerships' : ''}`}>
+        <div className={`nt-page nt-page--${page.template || 'default'}${isPartnerships ? ' nt-page--partnerships' : ''}${page.path === 'about' ? ' nt-page--about' : ''}${page.path === 'school-of-technical-education' ? ' nt-page--ste' : ''}${page.path === 'met-platform' ? ' nt-page--met' : ''}${page.path === 'school-of-technical-education/outreach' ? ' nt-page--outreach' : ''}${page.path === 'impact' ? ' nt-page--impact' : ''}${page.path === 'admissions' ? ' nt-page--admissions' : ''}${['research-and-consultancy', 'research-and-consultancy/research'].includes(page.path) ? ' nt-page--research' : ''}${page.path === 'impact/support-the-cause' ? ' nt-page--support' : ''}`}>
             {!firstIsHero ? (
                 <header className={`nt-page-hero nt-page-hero--plain on-dark`}>
                     <div className="container">

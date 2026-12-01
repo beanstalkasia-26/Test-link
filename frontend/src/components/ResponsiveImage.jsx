@@ -1,3 +1,7 @@
+// A very wide banner cropped into a taller box is scaled by its height, so its width is a poor guide to
+// the file the browser needs: always give it the largest one.
+export const isBanner = (image) => Boolean(image?.width && image?.height && image.width / image.height > 2.4);
+
 export default function ResponsiveImage({ image, sizes = '100vw', priority = false, alt, className }) {
     if (!image) {
         return null;
@@ -8,7 +12,7 @@ export default function ResponsiveImage({ image, sizes = '100vw', priority = fal
             <img
                 src={image.src}
                 srcSet={image.srcset}
-                sizes={sizes}
+                sizes={isBanner(image) && parseInt(sizes, 10) !== 72 ? `${image.width}px` : sizes}
                 width={image.width}
                 height={image.height}
                 alt={alt ?? image.alt ?? ''}

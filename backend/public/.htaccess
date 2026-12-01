@@ -2,8 +2,25 @@
     AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml font/ttf
 </IfModule>
 
+<IfModule mod_mime.c>
+    # ".br" is also a language code to Apache: here it only ever means Brotli.
+    RemoveLanguage .br
+    <FilesMatch "\.js\.(br|gz)$">
+        ForceType application/javascript
+    </FilesMatch>
+    <FilesMatch "\.css\.(br|gz)$">
+        ForceType text/css
+    </FilesMatch>
+    <FilesMatch "\.svg\.(br|gz)$">
+        ForceType image/svg+xml
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_expires.c>
     ExpiresActive On
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
     ExpiresByType image/webp "access plus 1 year"
     ExpiresByType image/avif "access plus 1 year"
     ExpiresByType image/jpeg "access plus 1 year"
@@ -15,6 +32,15 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    # Ready-compressed copies of the built files, with the type of the file they stand for.
+    <FilesMatch "\.(js|css|svg)\.br$">
+        Header set Content-Encoding "br"
+        Header append Vary "Accept-Encoding"
+    </FilesMatch>
+    <FilesMatch "\.(js|css|svg)\.gz$">
+        Header set Content-Encoding "gzip"
+        Header append Vary "Accept-Encoding"
+    </FilesMatch>
     # Vite build files are content-hashed, so they can be cached forever.
     <If "%{REQUEST_URI} =~ m#^/build/assets/#">
         Header set Cache-Control "public, max-age=31536000, immutable"
@@ -27,6 +53,17 @@
     </IfModule>
 
     RewriteEngine On
+
+    # Send the ready-compressed copy of a built file when the browser accepts it, without compressing it again.
+    RewriteRule \.(js|css|svg)\.(br|gz)$ - [E=no-gzip:1,E=no-brotli:1,L]
+
+    RewriteCond %{HTTP:Accept-Encoding} \bbr\b
+    RewriteCond %{REQUEST_FILENAME}.br -f
+    RewriteRule ^(build/assets/.+\.(js|css|svg))$ $1.br [E=no-gzip:1,E=no-brotli:1,L]
+
+    RewriteCond %{HTTP:Accept-Encoding} \bgzip\b
+    RewriteCond %{REQUEST_FILENAME}.gz -f
+    RewriteRule ^(build/assets/.+\.(js|css|svg))$ $1.gz [E=no-gzip:1,E=no-brotli:1,L]
 
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

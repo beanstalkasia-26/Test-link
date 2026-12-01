@@ -51,6 +51,12 @@ if (@file_get_contents($marker) !== $release) {
         $sql = dirname($base).'/database/namtech.sql';
         if (is_file($sql)) {
             $pdo = $app['db']->connection()->getPdo();
+            // Never load new content without first keeping a copy of what is there now.
+            $backup = $base.'/storage/app/private/backups/before-'.preg_replace('/[^0-9A-Za-z-]/', '', $release).'.sql.gz';
+            if (! is_file($backup)) {
+                require_once __DIR__.'/backup-database.php';
+                $log('Database backed up to '.$backup.' ('.backupDatabase($pdo, $backup).' tables)');
+            }
             $statement = '';
             $count = 0;
             foreach (new SplFileObject($sql) as $line) {

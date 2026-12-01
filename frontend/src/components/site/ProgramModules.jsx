@@ -56,21 +56,25 @@ function MixBars({ items, palette }) {
 }
 
 export function Snapshot({ program, data }) {
+    // Mode, intake and duration read as they do on the program cards: the main value, with its note under it.
     const facts = [
-        ['clock', 'Duration', [program.duration, program.duration_detail].filter(Boolean).join(' · ')],
-        ['calendar', 'Start date', data?.start_date || program.intake],
+        ['pin', 'Mode', program.location || program.mode, program.location ? program.mode : null],
+        ['calendar', 'Intake', data?.start_date || program.intake],
+        ['clock', 'Duration', program.duration, program.duration_detail],
         ['calendar', 'Deadline', data?.deadline || program.deadline],
-        ['pin', 'Mode', [program.mode, program.location].filter(Boolean).join(' · ')],
     ].filter(([, , value]) => value);
     return (
         <aside className="nt-snapshot" aria-label="Program snapshot">
             <p className="nt-snapshot__title">Program Snapshot</p>
             <dl className="nt-snapshot__facts">
-                {facts.map(([icon, label, value]) => (
+                {facts.map(([icon, label, value, note]) => (
                     <div key={label}>
                         <Icon name={icon} strokeWidth={1.4} />
                         <dt>{label}</dt>
-                        <dd>{value}</dd>
+                        <dd>
+                            {value}
+                            {note ? <small>{note}</small> : null}
+                        </dd>
                     </div>
                 ))}
                 {data?.eligibility ? (
@@ -177,19 +181,21 @@ function ProgramPreview({ id, title, image, closeLabel, onClose, children }) {
     );
 }
 
-export function CardCarousel({ heading, intro, items, lead, cta, variant }) {
+export function CardCarousel({ heading, intro, items, lead, cta, variant, headless = false }) {
     const [storyPreview, setStoryPreview] = useState(null);
     const storyId = useId();
     const stories = variant === 'innovations' || variant === 'awards';
 
     return (
-        <div className={`nt-prog__block${stories ? ` nt-prog-stories nt-prog-${variant}` : ''}`}>
-            <div className="nt-prog__headrow">
-                <ModuleHeading lead={lead} intro={intro}>
-                    {heading}
-                </ModuleHeading>
-                {cta}
-            </div>
+        <div className={`nt-prog__block${stories ? ` nt-prog-stories nt-prog-${variant}` : ''}${variant === 'partners' ? ' nt-prog-partners' : ''}`}>
+            {headless ? null : (
+                <div className="nt-prog__headrow">
+                    <ModuleHeading lead={lead} intro={intro}>
+                        {heading}
+                    </ModuleHeading>
+                    {cta}
+                </div>
+            )}
             <Carousel label={heading} slideWidth={stories ? 'var(--nt-story-slide)' : 'min(21.25rem, 82%)'} gap={stories ? 'var(--nt-story-gap)' : '2.5rem'}>
                 {items.map((item, i) => {
                     const [, prefix, name] = String(item.title ?? '').match(/^([^:]{3,40}):\s*(.+)$/) ?? [null, null, item.title];
@@ -525,6 +531,12 @@ export function PeopleCarousel({ heading, items, lead }) {
                 {items.map((person, i) => (
                     <article key={i} className="nt-alum">
                         <Media image={person.photo} sizes="356px" alt="" className="nt-alum__media" />
+                        {/* The photograph opens the profile too; keyboards use the name or the arrow below. */}
+                        {person.link_url ? (
+                            <SmartLink href={person.link_url} className="nt-photo-link" tabIndex={-1} aria-hidden="true" />
+                        ) : (
+                            <button type="button" className="nt-photo-link" tabIndex={-1} aria-hidden="true" aria-haspopup="dialog" aria-controls={profileId} onClick={() => setPersonPreview(person)} />
+                        )}
                         <div className="nt-alum__info">
                             <h4>
                                 {person.link_url ? (
@@ -567,21 +579,36 @@ function RecruiterQuoteCard({ item }) {
 
 export function RecruiterQuotes({ data, lead }) {
     const heading = data.heading || 'Hear From Recruiters Around the World';
-    const midpoint = Math.ceil(data.items.length / 2);
-    const rows = [data.items.slice(0, midpoint), data.items.slice(midpoint)].filter(has);
+    const items = data.items ?? [];
+    // Two moving rows. With only a few quotes both rows carry all of them, the second starting half way through.
+    const shared = items.length < 8;
+    const midpoint = Math.ceil(items.length / 2);
+    const rows = shared
+        ? [items, [...items.slice(midpoint), ...items.slice(0, midpoint)]]
+        : [items.slice(0, midpoint), items.slice(midpoint)];
 
     return (
         <div className="nt-prog__block nt-recruiter-quotes">
             <ModuleHeading lead={lead}>{heading}</ModuleHeading>
             <div className="nt-recruiter-quotes__desktop d-none d-lg-grid">
-                {rows.map((items, row) => (
-                    <Carousel key={row} label={`${heading}, row ${row + 1}`} slideWidth="23.5rem" gap="1.5rem" showDots={false} showArrows={false}>
-                        {items.map((item, i) => <RecruiterQuoteCard item={item} key={i} />)}
-                    </Carousel>
-                ))}
+                {rows.filter(has).map((row, r) => {
+                    // Enough cards to cross a wide screen, then the same again so the loop has no gap.
+                    const run = Array.from({ length: Math.ceil(6 / row.length) }, () => row).flat();
+                    return (
+                        <div key={r} className="nt-marquee nt-recruiter-quotes__row" aria-hidden={(shared && r > 0) || undefined}>
+                            <ul className="nt-marquee__track d-flex list-unstyled m-0" style={{ '--nt-marquee-duration': `${run.length * 11}s` }}>
+                                {[...run, ...run].map((item, i) => (
+                                    <li key={i} aria-hidden={i >= row.length || undefined}>
+                                        <RecruiterQuoteCard item={item} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    );
+                })}
             </div>
             <Carousel label={heading} className="nt-recruiter-quotes__mobile d-lg-none" slideWidth="min(23.5rem, 82vw)" gap="1.5rem" showArrows={false}>
-                {data.items.map((item, i) => <RecruiterQuoteCard item={item} key={i} />)}
+                {items.map((item, i) => <RecruiterQuoteCard item={item} key={i} />)}
             </Carousel>
         </div>
     );

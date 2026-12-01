@@ -17,6 +17,8 @@ export function ReadMore({ html, summary }) {
     );
 }
 
+const SAMPLE_ACHIEVEMENTS = [1, 2, 3].map((n) => ({ year: 'Year', title: `SAMPLE – Achievement ${n}`, text: 'SAMPLE – replace with real content.' }));
+
 export default function Leader({ person, breadcrumbs, hidden }) {
     const show = blockSwitch(hidden);
     return (
@@ -35,35 +37,32 @@ export default function Leader({ person, breadcrumbs, hidden }) {
                 </div>
             </section>
             <Breadcrumbs items={breadcrumbs} />
-            {show('biography') ? (
+            {show('biography') || show('achievements') ? (
                 <section className="nt-section">
                     <div className="container">
-                        <div className="row g-5">
-                            <div className="col-lg-4"><h2 className="nt-h2">Biography</h2></div>
-                            <div className="col-lg-8"><ReadMore html={person.bio} summary={person.summary} /></div>
-                        </div>
-                    </div>
-                </section>
-            ) : null}
-            {person.achievements?.length && show('achievements') ? (
-                <section className="nt-section nt-tone-light">
-                    <div className="container">
-                        <div className="row g-5">
-                            <div className="col-lg-4"><h2 className="nt-h2">Awards & Achievements</h2></div>
-                            <div className="col-lg-8">
-                                <ol className="nt-achievements">
-                                    {person.achievements.map((a, i) => (
-                                        <li key={i}>
-                                            <div className="nt-achievements__value"><strong>{a.year}</strong></div>
-                                            <div className="nt-achievements__text">
-                                                <h3>{a.title}</h3>
-                                                {a.text ? <p>{a.text}</p> : null}
-                                            </div>
-                                            <Icon name="award" strokeWidth={1.1} className="nt-achievements__icon" />
-                                        </li>
-                                    ))}
-                                </ol>
-                            </div>
+                        <div className="row g-5 nt-profile-split">
+                            {show('biography') ? (
+                                <div className="col-lg-6">
+                                    <h2 className="nt-h2">Biography</h2>
+                                    <ReadMore html={person.bio} summary={person.summary || 'SAMPLE – Biography to be added.'} />
+                                </div>
+                            ) : null}
+                            {show('achievements') ? (
+                                <div className="col-lg-6 nt-profile-split__aside">
+                                    <h2 className="nt-h3">Awards & Achievements</h2>
+                                    <ol className="nt-achievements">
+                                        {(person.achievements?.length ? person.achievements : SAMPLE_ACHIEVEMENTS).map((a, i) => (
+                                            <li key={i}>
+                                                <div className="nt-achievements__value"><strong>{a.year}</strong></div>
+                                                <div className="nt-achievements__text">
+                                                    <h3>{a.title}</h3>
+                                                    {a.text ? <p>{a.text}</p> : null}
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            ) : null}
                         </div>
                     </div>
                 </section>
