@@ -8,7 +8,7 @@
 # Installed packages and build output (recreated by composer install / npm run build)
 backend/vendor/
 frontend/node_modules/
-backend/public/build/
+# backend/public/build/ (tracked cleanly for live deployment parity)
 backend/bootstrap/ssr/
 backend/public/hot
 backend/public/storage

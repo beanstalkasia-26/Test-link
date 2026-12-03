@@ -96,6 +96,7 @@ class Presenters
             return null;
         }
 
+        if ($category->slug === 'academic') { return 'Academic Partner'; }
         return ($category->slug === 'industry' ? 'Corporate' : trim((string) preg_replace('/\s+partners?(hips?)?$/i', '', $category->name))).' Partnership';
     }
 

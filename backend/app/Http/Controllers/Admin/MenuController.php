@@ -74,7 +74,8 @@ class MenuController extends Controller
         $request->validate($rules, $messages);
 
         DB::transaction(function () use ($request, $menu): void {
-            $menu->items()->delete();
+            \App\Models\MenuItem::where('menu_id', $menu->id)->update(['parent_id' => null]);
+            \App\Models\MenuItem::where('menu_id', $menu->id)->delete();
             $save = function (array $items, ?int $parentId) use (&$save, $menu): void {
                 foreach (array_values($items) as $index => $item) {
                     $model = $menu->items()->create([

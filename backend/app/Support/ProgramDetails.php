@@ -253,7 +253,7 @@ class ProgramDetails
                 $intro,
                 ['name' => 'providers', 'type' => 'repeater', 'label' => 'Loan partners (tabs)', 'maxItems' => 8, 'fields' => [
                     ['name' => 'name', 'type' => 'text', 'label' => 'Partner name', 'max' => 60, 'help' => 'Shown as a tab when there is more than one partner.'],
-                    ['name' => 'items', 'type' => 'repeater', 'label' => 'Benefits', 'maxItems' => 10, 'fields' => [
+                    ['name' => 'items', 'type' => 'repeater', 'label' => 'Benefits', 'maxItems' => 20, 'fields' => [
                         $icon,
                         ['name' => 'text', 'type' => 'text', 'label' => 'Benefit', 'max' => 200, 'required' => true],
                     ]],

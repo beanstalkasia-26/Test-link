@@ -12,7 +12,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# public/build tracked for live parity
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

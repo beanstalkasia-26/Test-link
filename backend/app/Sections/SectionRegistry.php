@@ -31,7 +31,7 @@ class SectionRegistry
                 'description' => 'Purple split hero with rotating slides and topic badges.',
                 'fields' => [
                     ['name' => 'badges', 'type' => 'repeater', 'label' => 'Topic badges', 'maxItems' => 4, 'fields' => [
-                        ['name' => 'text', 'type' => 'text', 'label' => 'Badge', 'max' => 30, 'required' => true],
+                        ['name' => 'text', 'type' => 'text', 'label' => 'Badge', 'max' => 120, 'required' => true],
                     ]],
                     ['name' => 'slides', 'type' => 'repeater', 'label' => 'Slides', 'minItems' => 1, 'maxItems' => 5, 'fields' => [
                         ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'max' => 90, 'required' => true],
@@ -647,6 +647,8 @@ class SectionRegistry
                     ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'required' => true],
                     ['name' => 'flip_image', 'type' => 'boolean', 'label' => 'Mirror the photo (flip left to right)'],
                     ['name' => 'video_url', 'type' => 'url', 'label' => 'YouTube or Vimeo link (optional)'],
+                    ['name' => 'cta_label', 'type' => 'text', 'label' => 'Button label (shown under the text)', 'max' => 40],
+                    ['name' => 'cta_url', 'type' => 'url', 'label' => 'Button link'],
                 ],
             ],
             'leaders_grid' => [

@@ -1,0 +1,263 @@
+/* ===== NAMTECH fixes – 1 Dec 2026 ===== */
+
+/* 1. Labs page + Pedagogy: when all cards fit, stretch them to full width and hide the dots/arrows */
+@media (min-width:992px){.nt-media-cards--tall .nt-carousel:not(:has(.nt-carousel__track>:nth-child(4))) .nt-carousel__controls{display:none}.nt-media-cards--tall .nt-carousel:not(:has(.nt-carousel__track>:nth-child(4))) .nt-carousel__track>*{flex:1 1 0!important;min-width:0}}
+@media (min-width:1300px){.nt-media-cards--tall .nt-carousel:not(:has(.nt-carousel__track>:nth-child(5))) .nt-carousel__controls{display:none}.nt-media-cards--tall .nt-carousel:not(:has(.nt-carousel__track>:nth-child(5))) .nt-carousel__track>*{flex:1 1 0!important;min-width:0}}
+
+/* 2. Outreach "Partnership Models": keep the full image, stop the text at the page margin */
+/* Outreach "Partnership Models": align panel & image cleanly inside website .container grid */
+.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{width:100%;margin-left:auto;margin-right:auto;padding-left:max(1rem,env(safe-area-inset-left))!important;padding-right:max(1rem,env(safe-area-inset-right))!important}
+@media (min-width:576px){.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{max-width:594px}}
+@media (min-width:768px){.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{max-width:792px}}
+@media (min-width:992px){.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{max-width:1056px}.nt-tabs-media:not(.nt-tabs-media--card) .nt-tab-media__panel{padding:clamp(2rem,4vw,3.75rem)!important}}
+@media (min-width:1200px){.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{max-width:1254px}}
+@media (min-width:1400px){.nt-tabs-media:not(.nt-tabs-media--card)>.container-fluid{max-width:80rem;padding-left:0!important;padding-right:0!important}}
+.nt-tabs-media:not(.nt-tabs-media--card) .nt-tab-media__img{position:relative;overflow:hidden}
+.nt-tabs-media:not(.nt-tabs-media--card) .nt-tab-media__img picture,.nt-tabs-media:not(.nt-tabs-media--card) .nt-tab-media__img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 3. Program Snapshot: box order as in the client design (Duration | Intake / Deadline | Mode / Eligibility) */
+.nt-snapshot__facts>div:nth-child(1){order:4}
+.nt-snapshot__facts>div:nth-child(2){order:2}
+.nt-snapshot__facts>div:nth-child(3){order:1}
+.nt-snapshot__facts>div:nth-child(4):not(.nt-snapshot__wide){order:3}
+.nt-snapshot__facts>.nt-snapshot__wide{order:9}
+
+/* ===== NAMTECH fixes #2 – 1 Dec 2026: Program Snapshot like the client design ===== */
+/* values line up at the same height in every box */
+.nt-snapshot__facts>div{align-content:start}
+/* second box label: "Start date" instead of "Intake" */
+.nt-snapshot__facts>div:nth-child(2):not(.nt-snapshot__wide) dt{font-size:0;letter-spacing:0}
+.nt-snapshot__facts>div:nth-child(2):not(.nt-snapshot__wide) dt::after{content:"Start date";font-size:12px;letter-spacing:.24px}
+/* Labs page: sections with only ONE card (Data Analytics & AI Labs, Automotive Engineering Labs) keep the normal card size, as before */
+.nt-media-cards--tall .nt-carousel:not(:has(.nt-carousel__track>:nth-child(2))) .nt-carousel__track>*{flex:0 0 min(18rem,75%)!important}
+/* Semiconductor & Automotive tall Duration: push MODE right underneath START DATE (eliminate empty gap above MODE) */
+@media (min-width:576px){
+  .nt-snapshot__facts--tall-dur>div:nth-child(3){grid-column:1;grid-row:1 / 3}
+  .nt-snapshot__facts--tall-dur>div:nth-child(2){grid-column:2;grid-row:1}
+  .nt-snapshot__facts--tall-dur>div:nth-child(1){grid-column:2;grid-row:2}
+  .nt-snapshot__facts--tall-dur>div:nth-child(4):not(.nt-snapshot__wide){grid-column:1;grid-row:3}
+  .nt-snapshot__facts--tall-dur>.nt-snapshot__wide{grid-column:1 / -1;grid-row:4}
+}
+/* ===== NAMTECH fixes – 2 Dec 2026: About timeline space, Faculty top space, Website-wide tab bottom highlighter ===== */
+/* 1. About Us Timeline: reduce huge bottom space below 2022-2026 axis */
+.nt-page--about .nt-section.nt-timeline{padding-bottom:1rem!important}
+.nt-page--about .nt-section.nt-timeline .nt-timeline__axis{margin-top:clamp(1.5rem,2.5vw,2.25rem)!important;padding-bottom:1.25rem!important}
+@media (min-width:992px){
+  .nt-page--about .nt-section.nt-timeline.is-pinned{--nt-pin-height:min(35rem,calc(100vh - 10rem - var(--nt-subnav-height,0px)))}
+  .nt-page--about .nt-section.nt-timeline.is-pinned .nt-timeline__pin{height:auto!important;min-height:0!important;padding-bottom:.5rem!important}
+}
+
+/* 2. Faculty & Listing Pages: remove top gap above filter tabs so bar sits cleanly below hero like program pages */
+section.nt-section:has(>.container>.nt-filter-tabs:first-child){padding-top:0!important}
+.nt-breadcrumbs:has(+section.nt-section>.container>.nt-filter-tabs:first-child){margin-bottom:0!important}
+
+/* 3. Website-wide Tab & Subnav Active Bottom Highlighter: crisp, unclipped, high-contrast line */
+.nt-tabs [role=tab]:after,.nt-tabs--links a:after,.nt-tabs button[aria-pressed]:after,.nt-subnav a:after{bottom:0!important;height:2.5px!important;z-index:2}
+.nt-filter-tabs .nt-tabs--links a:after{background:#2e1363!important}
+.nt-filter-tabs .nt-tabs--links a[aria-current],.nt-tabs [role=tab][aria-selected=true],.nt-subnav a[aria-current],.nt-prog-tabs__list a[aria-current=true]{color:#2e1363!important;font-weight:500}
+.nt-prog-tabs__list a[aria-current=true]{border-bottom-width:2.5px!important;border-bottom-color:#2e1363!important}
+
+/* ===== NAMTECH fixes #3 \u2013 2 Dec 2026 ===== */
+/* Outreach "Hub-and-Spoke Model" tabs: a tab with 3 cards fills the full width (Locations keeps its 4) */
+.nt-card-tabs .nt-joined-cards:has(>:nth-child(3):last-child){--cols:3!important}
+.nt-card-tabs .nt-joined-cards:has(>:nth-child(2):last-child){--cols:2!important}
+
+/* ===== NAMTECH fixes #4 \u2013 2 Dec 2026 ===== */
+/* School of Sustainability "Programs Built for Impact": empty "Undergraduate" tab before "Postgraduate".
+   Placeholder only (no programs yet, not clickable). REMOVE this rule once a UG program is published for
+   this school \u2013 the real Undergraduate tab then appears by itself and this one would be a duplicate. */
+.nt-tabs[aria-label="Programs Built for Impact"]::before{content:"Undergraduate";flex:1 1 0;display:block;text-align:center;white-space:nowrap;padding:.9rem 1.25rem;font:400 1.042rem/1.6 Poppins,system-ui,sans-serif;color:#2e1363;border-bottom:1.6px solid transparent;cursor:default;order:-1}
+
+
+/* ===== NAMTECH fixes #5 - 2 Dec 2026 ===== */
+/* 1. Equal 2px active tab/subnav/program highlighter height everywhere (prevent border-bottom + ::after stacking) */
+.nt-tabs [role=tab]{border-bottom-color:transparent!important}
+.nt-tabs [role=tab]:after,.nt-tabs--links a:after,.nt-tabs button[aria-pressed]:after,.nt-subnav a:after{bottom:0!important;height:2px!important;z-index:2}
+.nt-prog-tabs__list a[aria-current=true]{border-bottom-width:2px!important;border-bottom-color:#2e1363!important}
+
+/* 2. About page "Cultivating Talent...": stack paragraph cleanly under wide heading and before 4-col table */
+.nt-page--about .nt-section:has(.nt-joined-cards) .nt-split-head{grid-template-columns:1fr!important;gap:1.25rem!important}
+.nt-page--about .nt-section:has(.nt-joined-cards) .nt-split-head__aside{padding-top:0!important;max-width:68rem}
+.nt-page--about .nt-section:has(.nt-joined-cards) .nt-lead{margin-bottom:0}
+
+/* 3. School of Sustainability "Experiential Learning Centre": larger full-height image aligned with content block */
+@media (min-width:992px){
+  .nt-section:has(a[href*="experiential-learning-center"]) .row{align-items:stretch!important}
+  .nt-section:has(a[href*="experiential-learning-center"]) .nt-zoom{height:100%!important;aspect-ratio:auto!important;min-height:31rem}
+}
+
+/* 4. Director's Desk portrait framing */
+.nt-quote-feature>.nt-media img{object-position:50% 18%}
+/* Stretch About What We Do paragraph to full container width */
+.nt-page--about .nt-section:has(.nt-joined-cards) .nt-split-head__aside,.nt-page--about .nt-section:has(.nt-joined-cards) .nt-lead{max-width:none!important;width:100%!important}
+
+
+/* ===== NAMTECH fixes #5 – 2 Dec 2026 ===== */
+/* Remove the push #4 placeholder "Undergraduate" tab – the real, clickable tab now comes from the updated ListingSections JS */
+.nt-tabs[aria-label="Programs Built for Impact"]::before{content:none!important;display:none!important}
+/* Empty program tab message */
+.nt-prog-soon{color:#2e1363;opacity:.75}
+/* Upcoming Events: when there is only ONE event, the card fills the row (no blank space) */
+.nt-carousel__track:not(:has(>[role=group]:nth-child(2)))>[role=group]:has(>.nt-event-wide){flex:0 0 100%!important}
+/* Programs tabs: sticky tab bar background + line run full width, so peeking slides do not show beside it */
+.nt-tabs-center>.nt-tabs{border-image:linear-gradient(#fff calc(100% - 1px),#e6e6e6 0) fill 0/0/0 100vmax}
+/* Programs tabs: underline only as wide as the tab label */
+.nt-tabs-center>.nt-tabs [role=tab]{flex:0 0 auto!important;margin-inline:auto;padding-inline:0!important}
+.nt-tabs-center>.nt-tabs{gap:1.75rem}
+/* School pages: intro sub-text runs end to end (justified) */
+@media (min-width:768px){.nt-intro--solo:has(+.nt-pillars) .nt-prose p{text-align:justify;text-align-last:left}}
+/* Listing pages: remove the "Filter" heading above sidebar filters */
+.nt-sidebar-filter>summary{display:none!important}
+/* Programs tabs: a tab with ONE program shows a single centred card (no peek/arrows) */
+.nt-tabs-center .nt-carousel__track:has(>[role=group]:only-child){margin-right:0!important;padding-right:0!important}
+.nt-tabs-center .nt-carousel__track>[role=group]:only-child{margin-inline:auto}
+/* Programs tabs: keep the tab labels close together in the centre */
+.nt-tabs-center>.nt-tabs{justify-content:center!important;gap:clamp(2.5rem,7vw,6rem)!important}
+.nt-tabs-center>.nt-tabs [role=tab]{margin-inline:0!important}
+/* Logo marquee with 4 or fewer logos: no half-empty scrolling strip, show them still and centred */
+.nt-logos.nt-marquee__track:not(:has(>li:nth-child(9))){animation:none!important;transform:none!important;justify-content:center;margin-inline:auto!important;width:max-content!important;max-width:100%}
+.nt-logos.nt-marquee__track:not(:has(>li:nth-child(9)))>li[aria-hidden]{display:none!important}
+/* School partner cards: partner logo on top of each card (running logo strip hidden there) */
+.nt-story-card__logo{height:4.5rem;display:flex;align-items:center;margin-bottom:1.25rem}
+.nt-story-card__logo img{max-height:4.5rem;max-width:13rem;width:auto;height:auto;object-fit:contain;object-position:left center}
+.nt-story-card__logo img{mix-blend-mode:multiply}
+
+
+/* School partner logos above the lavender story cards */
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) {
+  background: #fff;
+  padding-block-start: 5.5rem;
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__body {
+  background: #f6f3ff;
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin: 0;
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img {
+  filter: grayscale(1);
+  max-width: min(13rem, 100%);
+}
+
+
+/* School program tabs and homepage partner logo treatment */
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img {
+  width: auto;
+  height: clamp(1.925rem, 3.3vw, 3.025rem);
+  max-width: min(9.9rem, 100%);
+  max-height: none;
+  opacity: .55;
+  filter: grayscale(1);
+  object-position: center;
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/c582eb5e-9cdd-4921-a417-300f4da03ad8/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/c582eb5e-9cdd-4921-a417-300f4da03ad8/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/249567cb-6ba0-4c9b-a232-51758307cf8f/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/249567cb-6ba0-4c9b-a232-51758307cf8f/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/a1cac273-1963-4ffc-a2ed-a716f0b40302/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/a1cac273-1963-4ffc-a2ed-a716f0b40302/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/ac9ce644-f20d-46bb-bac4-57c49b5f4c27/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/ac9ce644-f20d-46bb-bac4-57c49b5f4c27/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/f2ca57bb-ca98-4a39-be79-85a397e6f261/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/f2ca57bb-ca98-4a39-be79-85a397e6f261/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/420aaa8c-10c1-4522-acc4-94b82ee1d567/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/420aaa8c-10c1-4522-acc4-94b82ee1d567/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/50d509e5-5ff6-4db0-9e6d-5c9798cfdb6f/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/50d509e5-5ff6-4db0-9e6d-5c9798cfdb6f/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/51a31c6e-fe6f-4dbb-9317-f26a3ced5a6a/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/51a31c6e-fe6f-4dbb-9317-f26a3ced5a6a/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/ca4221cd-f5b4-493a-8b41-460cb4875484/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/ca4221cd-f5b4-493a-8b41-460cb4875484/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/4a2193ac-8678-48d1-8d77-5107c8fda141/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/4a2193ac-8678-48d1-8d77-5107c8fda141/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/c3600d70-d1e8-49f2-81a2-8a5d1514caed/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/c3600d70-d1e8-49f2-81a2-8a5d1514caed/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/12/93552ffc-8652-4694-8a11-67e00f61a879/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/12/93552ffc-8652-4694-8a11-67e00f61a879/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/5485f268-032c-4d21-9373-8249fd529e82/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/5485f268-032c-4d21-9373-8249fd529e82/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/ddd10b97-f94c-4570-a5a2-0c178ed6116c/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/ddd10b97-f94c-4570-a5a2-0c178ed6116c/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/69bdfebc-0c11-4bd4-91d2-83318613f3d1/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/69bdfebc-0c11-4bd4-91d2-83318613f3d1/mark-v1-left.png") / attr(alt);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img[src="/storage/media/2026/11/beb23569-fb69-4aab-bcdf-b1d5281a5e57/mark-colour-trim.png"] {
+  content: url("/storage/media/2026/11/beb23569-fb69-4aab-bcdf-b1d5281a5e57/mark-v1-left.png") / attr(alt);
+}
+@media (max-width: 767px) {
+  html:has(head link[rel="canonical"][href$="/schools/school-of-technical-education"]) main .nt-tabs-center > .nt-tabs[aria-label="Programs Built for Impact"] {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    padding-inline: 1rem;
+  }
+  html:has(head link[rel="canonical"][href$="/schools/school-of-technical-education"]) main .nt-tabs-center > .nt-tabs[aria-label="Programs Built for Impact"] > [role="tab"] {
+    white-space: nowrap;
+  }
+}
+
+
+/* Keep school partner marks inside the lavender card above the tag. */
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) {
+  background: #f6f3ff;
+  padding-block-start: 0;
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo {
+  position: static;
+  height: auto;
+  inset: auto;
+}
+
+/* School pages only: boost Rockwell Automation + other visually small/narrow partner logos by 8% while keeping pill alignment level */
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo {
+  min-height: calc(clamp(1.925rem, 3.3vw, 3.025rem) * 1.08);
+}
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img:is(
+  [src*="50d509e5-5ff6-4db0-9e6d-5c9798cfdb6f"],
+  [src*="69bdfebc-0c11-4bd4-91d2-83318613f3d1"],
+  [src*="c582eb5e-9cdd-4921-a417-300f4da03ad8"],
+  [src*="ac9ce644-f20d-46bb-bac4-57c49b5f4c27"],
+  [src*="beb23569-fb69-4aab-bcdf-b1d5281a5e57"],
+  [src*="4a2193ac-8678-48d1-8d77-5107c8fda141"],
+  [src*="c3600d70-d1e8-49f2-81a2-8a5d1514caed"]
+) {
+  height: calc(clamp(1.925rem, 3.3vw, 3.025rem) * 1.08);
+  max-width: min(10.7rem, 100%);
+}
+
+/* Left-align card/section logos across all pages */
+.nt-story-card__logo,
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-self: flex-start !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+  text-align: left !important;
+}
+.nt-story-card__logo img,
+html:has(head link[rel="canonical"][href*="/schools/school-of-"]) main .nt-partners--stories .nt-carousel--story-text .nt-story-card--text:has(.nt-story-card__logo) .nt-story-card__logo img,
+.nt-logo-card__logo,
+.nt-center-card__logo,
+.nt-logos--compact img {
+  margin-inline: 0 !important;
+  object-position: left center !important;
+  align-self: flex-start !important;
+}

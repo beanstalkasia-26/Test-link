@@ -1,0 +1,1 @@
+import{r as e,t}from"./app-DfpLlT06-p1202l.js";import{n}from"./usePage-Ddnwstf6-p1202l.js";var r=t();function i({href:t,method:i=`get`,children:a,...o}){if(i.toLowerCase()===`get`&&n(t)){let{as:e,data:n,preserveScroll:i,preserveState:s,only:c,replace:l,...u}=o;return(0,r.jsx)(`a`,{href:t,...u,children:a})}return(0,r.jsx)(e,{href:t,method:i,...o,children:a})}export{i as t};
